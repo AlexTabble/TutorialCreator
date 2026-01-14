@@ -1,0 +1,222 @@
+---
+format: docx
+---
+\begin{center}
+{\Large \textbf{ University of the Free State }}\\[0.3cm]
+{\large Department of Statistics }\\[0.2cm]
+{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
+
+\textbf{Due date:} 22 March 2026\\
+\textbf{Available marks:} 50
+\end{center}
+
+\vspace{0.5cm}### **Memo: Question 1**
+
+a) The power function is:
+
+$$
+\begin{aligned}
+\pi(\mu) &= P(\text{Reject } H_0 \mid \mu) \\
+&=P(\bar{X} > 1.75 \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 5.0 })) \\
+&=P\Big(Z > \frac{ 1.75 - \mu }{ \sqrt{ 4 / 25 }}\Big) \\
+&=P(Z > \frac{ 1.75 - \mu }{ 2.0 / 5.0 }) \\
+&=P(Z > 4.375 - -2.5 \mu | \mu) \\
+&= 1 - P(Z \leq 4.375 -2.5 \mu | \mu) \\
+&= 1- \Phi(4.375 -2.5 \mu) \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+b) For $\mu = 1.6$:
+
+$$
+\begin{aligned}
+\pi(1.6) &= 1 - \Phi(4.375  -2.5(1.6)) \\
+&= 1-\Phi(0.375) \\
+&= 0.354 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+c) For $\mu = 2.2$:
+
+$$
+\begin{aligned}
+\pi(2.2) &= 1- \Phi(4.375 -2.5(2.2)) \\
+&= 1-\Phi(-1.125) \\
+&= 0.87 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+:::{.callout-note}
+ $\Phi(\cdot)$ can be obtained from the standard normal table or with `=NORM.S.DIST(..., TRUE)` in Excel.
+:::
+
+---
+
+### **Memo Question 2**
+
+Let $Y_n = \max(X_1, \dots, X_n)$. The density of $Y_n$ is:
+
+$$
+\begin{aligned}
+f_{Y_n}(y) &= n f_X(y) [F_X(y)]^{n-1} \\
+&= n \frac{1}{\theta}(\int^{y_n}_{0} \frac{1}{\theta} dx)^{n-1} \\
+&= \frac{n y^{n-1}_n}{\theta^n} \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+$Y_n = X_{(n)}$, i.e. the $n^{th}$ order statistic. We need the density of $Y_n$:
+
+for $0 \leq y_n \leq \theta \textcolor{red}{ \checkmark  }$
+
+$X_i \sim Uniform(0, \theta)$
+Thus the power function is:
+
+$$
+\begin{aligned}
+\pi(\theta) &= P(Y_n < 2.8 | \theta) \\  
+&= \int^{ 2.8 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
+&= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 2.8 }_0 \\
+&= (\frac{ 2.8 }{\theta})^n \text{ for } \theta \geq 2.8 \textcolor{red}{ \checkmark  } \text{ for } \theta \geq 2.8 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+Finally:
+
+If $\theta < 2.8 \text{ then } \pi(\theta) = P(Y_n < 2.8 | \theta) =1 \textcolor{red}{ \checkmark  }$  
+
+---
+
+### **Memo Question 3**
+
+The power function is:
+
+$$
+\pi(\theta) = P(\text{Reject } H_0 \mid \theta) 
+= P(X_{(n)} > 2.6 \mid \theta) 
+= P(Y > 2.6 \mid \theta) \textcolor{red}{ \checkmark  }
+$$
+
+where $Y = X_{(n)}$ is the $n$th order statistic. The density of $Y$ is:
+
+$$
+\begin{aligned}
+f(y) &= n fx(y)(F_x(y))^{n-1} \\
+&= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} [\Big( \int^y_0 \frac{x}{\theta} \Big)^{\theta - 1} dx \Big)]^{n-1} \\
+&= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big([ (\frac{1}{\theta^{\theta} -1}) \frac{1}{\theta} x^{\theta} ]_0^y \Big)^{n-1} \\
+&= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big(\Big( \frac{y}{\theta}  \Big)^{\theta}\Big)^{n-1} \\
+&= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} \\
+&= n \Big( \frac{y}{\theta} \Big)^{n \theta - 1} \textcolor{red}{ \checkmark  } \text{ for } 0 \leq y \leq \theta \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+Thus the power function:
+
+$$
+\begin{aligned}
+\pi(\theta) &= 1-P(Y \leq 2.6 | \theta) \\
+&= 1-\int^{ 2.6 }_0 n \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} dy \text{ for } 0 \leq y \leq \theta  \\
+&= 1-\Big[n \Big(\frac{1}{\theta} \Big)^{n \theta - \theta} \Big( \frac{y^{n \theta}}{n \theta} \Big)\Big]^ { 2.6 }_0 \\
+    &= 1-\Big( \frac{ 2.6 }{\theta} \Big)^{n \theta} \textcolor{red}{ \checkmark  } \text{ for } \theta \leq 2.6 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+If $\theta < 2.6$ then $\pi(\theta)=P(Y > 2.6 | \theta) = 0 \textcolor{red}{ \checkmark  }$
+
+---
+
+### **Memo Question 4**
+
+#### a) Minimizing $a\alpha + b\beta$ 
+
+According to Theorem 1.1, the test that minimizes the **linear combination** 
+$a \alpha + b \beta = 3 \alpha + 100 \beta$ **rejects the
+null Hypothesis** $H_0: \theta = 0$ if
+
+$$
+\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} < \frac{b}{a} = \frac{ 100 }{ 3 }
+$$
+
+But
+
+$$
+\frac{L(0 | x)}{L(4 | x)} = \frac{ 1 }{ 12 x - 3 }
+$$
+
+Therefore we reject $H_0$ if 
+
+$$
+\begin{aligned}
+& \frac{1}{ 12 x - 3 } < \frac{ 100 }{ 3 } \textcolor{red}{ \checkmark \checkmark  }\\
+& x > 0.252 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+Now we calculate $3 \alpha + 100 \beta$
+
+#### **Type 1 Error: ** $\alpha$
+
+$$
+\begin{aligned}
+\alpha &= P(\text{Reject} H_0 | H_0 \text{ true}) \\
+&= P(x > \frac{ 100 }{ 3 } | \theta = 0) \textcolor{red}{ \checkmark  } \\
+&= P(x > 0.252 | \theta = 0) \\
+&= \int^1_{ 0.252 } f(x|\theta=0)dx \\
+&= 1 - 0.252
+&= 0.748 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+#### **Type 2 Error: ** $\beta$
+
+$$
+\begin{aligned}
+\beta &= P(\text{Do not reject } H_0 | H_1 \text{ true}) \\
+&= P(x \leq 0.252 | \theta = 2) \textcolor{red}{ \checkmark  }\\
+&= \int^{ 0.252 }_0 (12 x - 3) dx \\
+&= \int^{ 0.252 }_0 1 dx \\
+&= -0.375 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+Therefore $3 \alpha + 100 \beta = 3(0.748)+100(-0.375) = -35.254 \textcolor{red}{ \checkmark  }$
+
+#### b) Neyman–Pearson Most Powerful Test (MPT)
+
+$$
+\begin{aligned}
+\frac{L(\theta_0 | x)}{L(\theta_1 | x)} &< k \textcolor{red}{ \checkmark \checkmark  }\\
+\frac{1}{ 12 x - 3 } &< k \\
+\frac{1}{k} &< 12 x - 3 \\ 
+x > \frac{3 k + 1}{12 k} &= c \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+
+Now we must find c such that $\alpha = 0.6$:
+
+$$
+\begin{aligned}
+0.6 &= P(\text{Reject} H_0 | H_0 true) \\
+&= P(x > c | \theta =0) \textcolor{red}{ \checkmark \checkmark  }\\
+&= \int^1_c f(x|\theta = 0) dx \\
+&- \int^1_c 1 dx \\
+&= 1 - c \textcolor{red}{ \checkmark  }
+&= 0.4 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+Finally we calculate $\beta$ for this test (with $c = 0.4$)
+
+$$
+\begin{aligned}
+\beta &= P(\text{Do not reject} H_0 | H_1 \text{ true}) \\
+&= P(x \leq 0.4 | \theta = 4) \textcolor{red}{ \checkmark  }\\
+&= \int_0^{ 0.4 } f(x|\theta = 4) dx \\
+&= \int_0^{ 0.4 } 12 x - 3 dx \\
+&= -0.240 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+Thus the power of the test is $1 - \beta$ = 1.240 $\textcolor{red}{ \checkmark  }$
+
+---

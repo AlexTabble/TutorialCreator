@@ -1,0 +1,11 @@
+{#------------------ memo_macros.jinja ------------------#}
+
+{# Red checkmarks macro: outputs `n` checkmarks in a single line #}
+{% macro ticks(n) -%}
+\textcolor{red}{ {{ '\\checkmark ' * n }} }
+{%- endmacro %}
+
+{# Blue tag macro: outputs a tag next to a line #}
+{% macro tag(text) -%}
+\textcolor{blue}{\text{ {{ text }} }}
+{%- endmacro %}

@@ -1,0 +1,100 @@
+---
+format: pdf
+---
+\begin{center}
+{\Large \textbf{ University of the Free State }}\\[0.3cm]
+{\large Department of Statistics }\\[0.2cm]
+{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
+
+\textbf{Due date:} 22 March 2026\\
+\textbf{Available marks:} 50
+\end{center}
+
+\vspace{0.5cm}1. Suppose than $X_1, \dots, X_n$ forms a random sample from an $Exp(\theta)$ distribution.
+
+The hypothesis are:
+$$
+\begin{aligned}
+H_0&: \theta = \theta_0 \\
+H_1&: \theta = \theta_1
+\end{aligned}
+$$
+Prove that the value $2 \alpha + 2 \beta$ is minimized
+by a test procedure which rejects $H_0$ when $\bar{X} > RHS$ and derive the formula
+for RHS.
+
+---
+
+2. Let X be a single observation from: $f(x| \theta)=\frac{\theta 2^{\theta}}{x^{\theta+1}}$, $2 \leq x < \infty$.
+
+a) For the hypothesis $H_0: \theta =2$ vs $H_1: \theta = 1$, find the **MPT** of size $\alpha$
+b) Find the size and the power of the test for:
+    1) $\frac{3a}{b} > 2$
+    2) $\frac{3a}{b} \leq 2$
+
+
+
+---
+
+3.) Consider a random sample of size n from a normal distribuition with mean zero and unknown variance $\sigma^2$. We want to test the hypotheses: 
+$$
+\begin{aligned}
+H_0:& \sigma^2= 2 
+H_1:& \sigma^2 = 4
+\end{aligned}
+$$
+
+a) Find the most powerful test (MPT) of size $\alpha = 3$ or smaller.
+b) Determine the test in (a) when $n = 9$. 
+c) Find the probability of the Type II error.
+
+:::{.callout-tip}
+$$
+\begin{aligned}
+\text{If }  X_1 \sim N(\mu, \sigma^2) \text{ then } \sum (X_i - \mu)^2 / \sigma^2 ~ X^2_n \\
+\text{So if } X_i \sim N(0, \sigma^2) \text{ then } \sum X_i^2 / \sigma^2 \sim  X_n^2
+\end{aligned}
+$$
+:::
+
+
+---
+
+4.) Let $X_1, \dots, X_{ 6 }$ be a random sample from a Geometric distribution with unkown parameter $\lambda$.
+For the hypotheses: 
+$$
+\begin{aligned}
+H_0: p= 1 \\
+H_1: p= 3
+\end{aligned}
+$$
+
+Determine the size of the test, and the minimum value of $2 \alpha + 3 \beta$ that can be attained.
+
+::: {.callout-tip}
+If $X_i \sim Geo(p)\text{ then } \sum^r_{i=1}X_i \sim NBin(r,p)$
+:::
+
+
+
+---
+
+5.) Suppose we have a random sample from a normal distribution with unkown mean $\mu$ and $\sigma^2=2$.
+We want to test:
+$$
+\begin{aligned}
+H_0: \mu = 1 \\
+H_1: \mu = 2
+\end{aligned}
+$$
+Determine the minimum value of $3 \alpha + 1 \beta$ that can be attained for
+a) $n=10$
+b) $n=8$
+c) $n=19$
+
+**Instruction**: Use a sufficient statistic's density function to get your rejection rule.
+::: {.callout-note}
+For MPT's, we got th1.3 form th1.2. You can get a similar result from th1.1
+:::
+
+---
