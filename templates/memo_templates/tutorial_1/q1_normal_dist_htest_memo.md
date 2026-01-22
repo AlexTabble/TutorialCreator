@@ -1,4 +1,4 @@
-### **Memo: Question 1**
+#### **Question 1**
 
 a) The power function is:
 
@@ -8,7 +8,7 @@ $$
 &=P(\bar{X} > {{ x_crit }} \mid \bar{X} \sim N(\mu, \frac{ {{ sqrt_variance }} }{ {{ sqrt_n }} })) \\
 &=P\Big(Z > \frac{ {{ x_crit }} - \mu }{ \sqrt{ {{ variance }} / {{ n }} }}\Big) \\
 &=P(Z > \frac{ {{x_crit}} - \mu }{ {{sqrt_variance}} / {{sqrt_n}} }) \\
-&=P(Z > {{x_divdom}} - {{mu_coeff}} \mu | \mu) \\
+&=P(Z > {{x_divdom}}  {{mu_coeff}} \mu | \mu) \\
 &= 1 - P(Z \leq {{x_divdom}} {{mu_coeff}} \mu | \mu) \\
 &= 1- \Phi({{x_divdom}} {{mu_coeff}} \mu) {{ticks(1)}}
 \end{aligned}
@@ -34,6 +34,5 @@ $$
 \end{aligned}
 $$
 
-:::{.callout-note}
+**Note**
  $\Phi(\cdot)$ can be obtained from the standard normal table or with `=NORM.S.DIST(..., TRUE)` in Excel.
-:::

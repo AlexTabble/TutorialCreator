@@ -10,7 +10,7 @@ format: pdf
 \textbf{Available marks:} 50
 \end{center}
 
-\vspace{0.5cm}#### Question 1
+\vspace{0.5cm}#### **Question 1**
 
 Reject $H_0$ if:
 $$
@@ -26,14 +26,14 @@ $$
 
 ---
 
-#### Question 2
+#### **Question 2**
 
 a.)Reject $H_0$ if:
 $$
 \begin{aligned}
 \frac{L(\theta_0 | x)}{L(\theta_1 |x)} &< \frac{b}{a} \\
-\frac{ \frac{8}{x^{3}} }{ \frac{2}{x^{2}} } &< \frac{b}{a} \\
-&=x < \frac{4 a}{b}
+\frac{ \frac{8}{x^{3}} }{ \frac{24}{x^{4}} } &< \frac{b}{a} \\
+&>\frac{3 b}{a}
 \end{aligned}
 $$
 
@@ -43,19 +43,21 @@ $$
 \begin{aligned}
 \alpha &= P(\text{Reject }H_0 | H_0\text{ true}) = P(x > \frac{3a}{b} | \theta = 2) \\
 &= \int^{\infty}_{\frac{3a}{b}} \frac{8}{x^{3}} dx \\
+&= \left[- \frac{4}{x^{2}}\right]_{ 3a/b}^{\infty}\\
 &= \frac{4 b^{2}}{9 a^{2}}
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-\beta &= P(\text{Reject }H_0 | H_1\text{ true}) = P(x \leq \frac{3a}{b} | \theta = 1) \\
-&= \int_{ 1 }^{\frac{3a}{b}} \frac{2}{x^{2}} dx \\
-&= 2 - \frac{2 b}{3 a}
+\beta &= P(\text{Reject }H_0 | H_1\text{ true}) = P(x \leq \frac{3a}{b} | \theta = 3) \\
+&= \int_{ 3 }^{\frac{3a}{b}} \frac{24}{x^{4}} dx \\
+&= \left[- \frac{8}{x^{3}}\right]_{3}^{3a/b}\\
+&= \frac{8}{27} - \frac{8 b^{3}}{27 a^{3}}
 \end{aligned}
 $$
 
-Power of the test is $1-\beta = \text{None}$
+Power of the test is $1-\beta = \frac{19}{27} + \frac{8 b^{3}}{27 a^{3}}$
 
 b.ii)
 
@@ -65,20 +67,22 @@ $$
 $$
 
 $$
-\beta = P(\text{Do not reject }H_0 | H_1\text{ true}) = P(x \leq \frac{3a}{b} | \theta = 1) = 0
+\beta = P(\text{Do not reject }H_0 | H_1\text{ true}) = P(x \leq \frac{3a}{b} | \theta = 3) = 0
 $$
 
 Power of the test is: $1-\beta = 1-0=1$
 
 ---
 
-3.) We must reject H_0 if:
+#### **Question 3**
+
+We must reject H_0 if:
 $$
 \begin{aligned}
 \frac{L(\sigma^2_0 | x)}{L(\sigma^2_1 | x)} &< k \\
-\frac{(2\pi 2)^{-n/2} exp(\frac{-1}{2(2)}\sum (x_i-0^2))}{(2\pi 4)^{-n/2} exp(\frac{-1}{2(4)} \sum (x_i-0)^2 )} &< k \textcolor{red}{ \checkmark  } \\
-2^{\frac{n}{2}} e^{ -0.125 \sum x_i^2} &< k \\
-\sum x_i^2 < - 0.125 \log{\left(2^{- \frac{n}{2}} k \right)} = c \textcolor{red}{ \checkmark  }
+\frac{(2\pi 3)^{-n/2} exp(\frac{-1}{2(3)}\sum (x_i-0^2))}{(2\pi 4)^{-n/2} exp(\frac{-1}{2(4)} \sum (x_i-0)^2 )} &< k \textcolor{red}{ \checkmark  } \\
+2^{n} 3^{- \frac{n}{2}} e^{ -0.0416666666666667 \sum x_i^2} &< k \\
+\sum x_i^2 < - 0.0416666666666667 \ln{\left(2^{- n} 3^{\frac{n}{2}} k \right)} = c \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
@@ -86,9 +90,9 @@ then
 
 $$
 \begin{aligned}
-0.05 = \alpha = P(\text{Reject} H_0 | H_0 \text{ true}) &= P(\sum x_i^2 > c | \sigma^2 = 2) \textcolor{red}{ \checkmark  } \\
-&= P(\frac{\sum x_i^2}{\sigma^2} > \frac{c}{\sigma^2} | \sigma^2 = 2) \\
-&= P(T > \frac{c}{ 2 } | T ~ \chi^2_n) \\
+0.05 = \alpha = P(\text{Reject} H_0 | H_0 \text{ true}) &= P(\sum x_i^2 > c | \sigma^2 = 3) \textcolor{red}{ \checkmark  } \\
+&= P(\frac{\sum x_i^2}{\sigma^2} > \frac{c}{\sigma^2} | \sigma^2 = 3) \\
+&= P(T > \frac{c}{ 3 } | T ~ \chi^2_n) \\
 &= 1 - P( T \leq T ~ \chi^2_n) \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
@@ -97,42 +101,138 @@ which means
 
 $$
 \begin{aligned}
-F_T(\frac{c}{ 2 }) &= 0.95 \\
-\frac{c}{ 2 } = F_T^{-1}(0.95)
-&= 2 F_T^{-1}(0.95)
+F_T(\frac{c}{ 3 }) &= 0.95 \\
+\frac{c}{ 3 } = F_T^{-1}(0.95)
+&= 3 F_T^{-1}(0.95)
 \end{aligned}
 $$
 
-Reject $H_0$ if $\sum x_i^2 > 2 \chi^{-1}(0.95)$
+Reject $H_0$ if $\sum x_i^2 > 3 \chi^{-1}(0.95)$
 
-b) Reject $H_0$ if $\sum x_i^2 > 2 \chi^2_{ 9 ,0.95)}$
+b) Reject $H_0$ if $\sum x_i^2 > 2 \chi^2_{ 7 ,0.95)}$
 
-thus $\sum x_i^2 > 2( 16.919 ) = 33.838$
+thus $\sum x_i^2 > 2( 14.067 ) = 42.201$
 
-:::{.callout-note}
-Get chi-val either using F-table or by using 2CHISQ.INV(0.95,9) in Excel
-:::
+**Note**
+Get chi-val either using F-table or by using 3CHISQ.INV(0.95,9) in Excel
 
 c) $$
 \begin{aligned}
 \beta = P(\text{Do not reject }H_0 | H_1 \text{ true}) &= P(\sum x_i^2 \leq 4 | \sigma^2 = 4) \\
-&= P(T \leq \frac{ 33.838 }{ 4 } | \sigma^2 = 4) \\
-&= F_T(8.459) \text{ where } T ~ \chi^2_{ 9 } \\
-&= 0.511
+&= P(T \leq \frac{ 42.201 }{ 4 } | \sigma^2 = 4) \\
+&= F_T(10.55) \text{ where } T ~ \chi^2_{ 7 } \\
+&= 0.841
 \end{aligned}
 $$
 
 ---
 
-<!-- 4.) $f(x|\lamda)$ so $L(p|x)=p^n (1-p)^{\sum x_i}$ -->
-<!---->
-<!-- Reject $H_0$ if:  -->
-<!-- $$\frac{L(1|x)}{L(3|x)} &< 3$$ -->
-<!---->
-<!-- $$\frac{ 1^{ 6 } ^{\sum x_i} }{ 3^{ 6 } }$$tutorial -->
+#### **Question 4**
+
+$f(x | \lambda) = p(1-p)^x$ so $L(p|x)=p^n(1-p)^{\sum x_i}$
+
+Reject $H_0$ if:
+$$
+\begin{aligned}
+\frac{L(0.5 | x)}{L(0.22 | x)} &< 99 \\
+\frac{ 0.5^{ 6 } 0.5^{\sum x_i} }{ 0.22^{ 6 } 0.78^{\sum x_i} } &< 99 \textcolor{red}{ \checkmark  }\\
+137.81102(0.64103)^{\sum x_i} &< 99 \\
+\sum x_i &> 0.7438 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+Size of the test $\alpha$ is:
+$$
+\begin{aligned}
+\alpha &= P(\text{Reject} H_0 | H_0 \text{true}) = P(\sum x_i > 0.7438 | p = 0.5) \textcolor{red}{ \checkmark  }\\
+&= 1-P(\sum x_i \leq 0.7438 | \sum x \sim N Bin(6,0.5)) \\
+&= 1-P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.5)) \\
+&= 1-F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.5) = 0.9375 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+Size of the test $\beta$ is:
+
+$$
+\begin{aligned}
+\beta &= P(\text{Reject} H_0 | H_1 \text{true}) = P(\sum x_i \leq 0.7438 | p = 0.5) \textcolor{red}{ \checkmark  }\\
+&= P(\sum x_i \leq 0.7438 | \sum x \sim N Bin(6,0.5)) \\
+&= P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.5)) \\
+&= F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.5) = 0.0006 \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+Finally:
+$$
+1 \alpha + 99 \beta = 1(0.9375) + 99(0.0006)=1.0013 \textcolor{red}{ \checkmark  }
+$$
 
 ---
 
+#### **Question 5**
 
+$\bar{X} \sim N(\mu, 4/n$ has pdf $g(\bar{x}|\mu)=\frac{1}{\sqrt{ 4/n \sqrt{2\pi}}} e^{-\frac{(\bar{x}-\mu)^2}{2 \times 4 / n}}$
+
+Reject $H_0$ if: 
+$$
+\begin{aligned}
+\frac{g(\bar{x} | -2)}{g(\bar{x} | 2)} &< k \\
+\frac{ \frac{1}{ \sqrt{ 4/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} -2)^2}{2\times 4/n}} }{\frac{1}{ \sqrt{ 4/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} 2)^2}{2\times 4/n}}} &< k \textcolor{red}{ \checkmark  }\\
+e^{ \frac{(x -2)^2}{2\times4/n} - \frac{x +2}{2\times4/n} } &< k \\
+(\bar{x} -2)^2 + (\bar{x} + 2)^2 &< \frac{ 8 }{n} ln(k) \\
+-8\bar{x} &< \frac{ 8 }{n} ln(k) \\
+\bar{x} &> -\frac{ 1.0 }{n} ln(k) = c \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+You can't stop here i.t.o finding the rejection rule because k(and c) is unkown
+
+$$
+\begin{aligned}
+\pi(\mu) &= P(\text{Reject }H_0 | \mu) = P_{\mu}(\bar{X} > c) \\
+&= P_{\mu}(\frac{\bar{X}-\mu}{2/\sqrt{n}} > \frac{c-\mu}{2/\sqrt{n}}) \\
+&= 1 - P_{\mu}( Z \leq \frac{c-\mu}{2/\sqrt{n}}) \\
+&= 1 - \Phi(\frac{c-\mu}{2/\sqrt{n}}) \textcolor{red}{ \checkmark  }
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\alpha &= \pi(-2) = 1 - \Phi(\frac{c + -2 }{2 / \sqrt{n}})  \\
+1 - \alpha &= \Phi(\frac{c + -2 }{2/\sqrt{n}}) \textcolor{red}{ \checkmark  }\\
+\Phi^{-1}(1-\alpha) &= \frac{c+ -2 }{2/\sqrt{n}} = z_{1-\alpha} \\
+c &= \frac{2}{\sqrt{n}} z_{1-\alpha}^{-1} 
+\end{aligned}
+$$
+
+Reject $H_0$ if $\bar{x} > \frac{2}{\sqrt{n}} z_{1-\alpha}^{-1} -1 \textcolor{red}{ \checkmark  }$
+
+$$
+\begin{aligned}
+\beta &= 1 - \pi(2) = 1 - \Big[ 1-\Phi(\frac{2/\sqrt{n}z_{1-\alpha}^{-1 -2}}{2/\sqrt{n}}) \Big] \\
+&= \Phi(z_{1-\alpha} - \sqrt{n} )
+\end{aligned}
+$$
+
+a) $n=18$ and $\alpha = 0.1$, 
+$$
+\beta = \Phi(z_{ 0.1 }- \sqrt{ 18 }) = 0.001533 \textcolor{red}{ \checkmark  }
+$$
+
+
+b) $n=24$ and $\alpha = 0.05$, 
+$$
+\beta = \Phi(z_{ 0.05 }- \sqrt{ 24 }) = 0.000569 \textcolor{red}{ \checkmark  }
+$$
+
+
+c) $n=18$ and $\alpha = 0.005$, 
+$$
+\beta = \Phi(z_{ 0.005 }- \sqrt{ 18 }) = 0.047776 \textcolor{red}{ \checkmark  }
+$$
+
+**Note**
+You can either use table C and D or use excel with the following command:
+`NORM.S.DIST(NORM.S.INV(1-alpha)-SQRT(n))`
 
 ---

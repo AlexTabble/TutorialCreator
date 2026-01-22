@@ -12,7 +12,7 @@ tutorial:
     due_date: "22 March 2026"
     total_marks: 50
   metadata:
-    seed: 42
+    seed: 45
 
 questions:
   Q1:
@@ -22,32 +22,32 @@ questions:
 
   Q2:
     params:
-      theta_0: 2
-      theta_1: 1
+      # theta_0: 2
+      # theta_1: 1
       b_val: 2
   Q3:
     params:
-      sigma_1: 2
-      sigma_2: 4
-      n: 9
+      # sigma_1: 2
+      # sigma_2: 4
+      # n: 9
       alpha_max: 3
     
   Q4:
     params:
       n: 6
-      lambda0: 1
-      lambda1: 3
-      alpha_coeff: 2
-      beta_coeff: 3
+      # lambda0: 0.5
+      # lambda1: 0.2
+      alpha_coeff: 1
+      # beta_coeff: 100
 
   Q5:
     params:
-      sigma2: 2
-      mu0: 1
-      mu1: 2
+      sigma2: 4
+      # mu0: -1
+      # mu1: 1
       alpha_coeff: 3
       beta_coeff: 1
-      n_a: 10
-      n_b: 8
-      n_c: 19
+      # n_a: 10
+      # n_b: 20
+      # n_c: 30
 

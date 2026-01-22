@@ -1,4 +1,6 @@
-3.) We must reject H_0 if:
+#### **Question 3**
+
+We must reject H_0 if:
 $$
 \begin{aligned}
 \frac{L(\sigma^2_0 | x)}{L(\sigma^2_1 | x)} &< k \\
@@ -35,9 +37,8 @@ b) Reject $H_0$ if $\sum x_i^2 > 2 \chi^2_{ {{n}} ,0.95)}$
 
 thus $\sum x_i^2 > 2( {{chi_val}} ) = {{ two_chi_val }}$
 
-:::{.callout-note}
+**Note**
 Get chi-val either using F-table or by using {{sigma_1}}CHISQ.INV(0.95,9) in Excel
-:::
 
 c) $$
 \begin{aligned}

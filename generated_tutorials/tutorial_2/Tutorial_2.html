@@ -78,9 +78,9 @@ window.Quarto = {
 
 
 
-<ol type="1">
-<li>Suppose than <span class="math inline">\(X_1, \dots, X_n\)</span> forms a random sample from an <span class="math inline">\(Exp(\theta)\)</span> distribution.</li>
-</ol>
+<section id="question-1" class="level4">
+<h4 class="anchored" data-anchor-id="question-1"><strong>Question 1</strong></h4>
+<p>Suppose than <span class="math inline">\(X_1, \dots, X_n\)</span> forms a random sample from an <span class="math inline">\(Exp(\theta)\)</span> distribution.</p>
 <p>The hypothesis are: <span class="math display">\[
 \begin{aligned}
 H_0&amp;: \theta = \theta_0 \\
@@ -88,11 +88,12 @@ H_1&amp;: \theta = \theta_1
 \end{aligned}
 \]</span> Prove that the value <span class="math inline">\(2 \alpha + 2 \beta\)</span> is minimized by a test procedure which rejects <span class="math inline">\(H_0\)</span> when <span class="math inline">\(\bar{X} &gt; RHS\)</span> and derive the formula for RHS.</p>
 <hr>
-<ol start="2" type="1">
-<li>Let X be a single observation from: <span class="math inline">\(f(x| \theta)=\frac{\theta 2^{\theta}}{x^{\theta+1}}\)</span>, <span class="math inline">\(2 \leq x &lt; \infty\)</span>.</li>
-</ol>
+</section>
+<section id="question-2" class="level4">
+<h4 class="anchored" data-anchor-id="question-2"><strong>Question 2</strong></h4>
+<p>Let X be a single observation from: <span class="math inline">\(f(x| \theta)=\frac{\theta 2^{\theta}}{x^{\theta+1}}\)</span>, <span class="math inline">\(2 \leq x &lt; \infty\)</span>.</p>
 <ol type="a">
-<li>For the hypothesis <span class="math inline">\(H_0: \theta =2\)</span> vs <span class="math inline">\(H_1: \theta = 1\)</span>, find the <strong>MPT</strong> of size <span class="math inline">\(\alpha\)</span></li>
+<li>For the hypothesis <span class="math inline">\(H_0: \theta =2\)</span> vs <span class="math inline">\(H_1: \theta = 3\)</span>, find the <strong>MPT</strong> of size <span class="math inline">\(\alpha\)</span></li>
 <li>Find the size and the power of the test for:
 <ol type="1">
 <li><span class="math inline">\(\frac{3a}{b} &gt; 2\)</span></li>
@@ -100,65 +101,51 @@ H_1&amp;: \theta = \theta_1
 </ol></li>
 </ol>
 <hr>
-<p>3.) Consider a random sample of size n from a normal distribuition with mean zero and unknown variance <span class="math inline">\(\sigma^2\)</span>. We want to test the hypotheses: <span class="math display">\[
+</section>
+<section id="question-3" class="level4">
+<h4 class="anchored" data-anchor-id="question-3"><strong>Question 3</strong></h4>
+<p>Consider a random sample of size n from a normal distribuition with mean zero and unknown variance <span class="math inline">\(\sigma^2\)</span>. We want to test the hypotheses: <span class="math display">\[
 \begin{aligned}
-H_0:&amp; \sigma^2= 2
+H_0:&amp; \sigma^2= 3
 H_1:&amp; \sigma^2 = 4
 \end{aligned}
 \]</span></p>
 <ol type="a">
 <li>Find the most powerful test (MPT) of size <span class="math inline">\(\alpha = 3\)</span> or smaller.</li>
-<li>Determine the test in (a) when <span class="math inline">\(n = 9\)</span>.</li>
+<li>Determine the test in (a) when <span class="math inline">\(n = 7\)</span>.</li>
 <li>Find the probability of the Type II error.</li>
 </ol>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><span class="math display">\[
+<p><strong>Hint</strong> <span class="math display">\[
 \begin{aligned}
 \text{If }  X_1 \sim N(\mu, \sigma^2) \text{ then } \sum (X_i - \mu)^2 / \sigma^2 ~ X^2_n \\
 \text{So if } X_i \sim N(0, \sigma^2) \text{ then } \sum X_i^2 / \sigma^2 \sim  X_n^2
 \end{aligned}
 \]</span></p>
-</div>
-</div>
 <hr>
-<p>4.) Let <span class="math inline">\(X_1, \dots, X_{ 6 }\)</span> be a random sample from a Geometric distribution with unkown parameter <span class="math inline">\(\lambda\)</span>. For the hypotheses: <span class="math display">\[
+</section>
+<section id="question-4" class="level4">
+<h4 class="anchored" data-anchor-id="question-4"><strong>Question 4</strong></h4>
+<p>Let <span class="math inline">\(X_1, \dots, X_{ 6 }\)</span> be a random sample from a Geometric distribution with unkown parameter <span class="math inline">\(\lambda\)</span>. For the hypotheses: <span class="math display">\[
 \begin{aligned}
-H_0: p= 1 \\
-H_1: p= 3
+H_0: p= 0.5 \\
+H_1: p= 0.22
 \end{aligned}
 \]</span></p>
-<p>Determine the size of the test, and the minimum value of <span class="math inline">\(2 \alpha + 3 \beta\)</span> that can be attained.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>If <span class="math inline">\(X_i \sim Geo(p)\text{ then } \sum^r_{i=1}X_i \sim NBin(r,p)\)</span></p>
-</div>
-</div>
+<p>Determine the size of the test, and the minimum value of <span class="math inline">\(1 \alpha + 99 \beta\)</span> that can be attained.</p>
+<p><strong>Hint</strong> If <span class="math inline">\(X_i \sim Geo(p)\text{ then } \sum^r_{i=1}X_i \sim NBin(r,p)\)</span></p>
 <hr>
-<p>5.) Suppose we have a random sample from a normal distribution with unkown mean <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2=2\)</span>. We want to test: <span class="math display">\[
+</section>
+<section id="question-5" class="level4">
+<h4 class="anchored" data-anchor-id="question-5"><strong>Question 5</strong></h4>
+<p>Suppose we have a random sample from a normal distribution with unkown mean <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2=4\)</span>. We want to test: <span class="math display">\[
 \begin{aligned}
-H_0: \mu = 1 \\
+H_0: \mu = -2 \\
 H_1: \mu = 2
 \end{aligned}
-\]</span> Determine the minimum value of <span class="math inline">\(3 \alpha + 1 \beta\)</span> that can be attained for a) <span class="math inline">\(n=10\)</span> b) <span class="math inline">\(n=8\)</span> c) <span class="math inline">\(n=19\)</span></p>
-<p><strong>Instruction</strong>: Use a sufficient statistic’s density function to get your rejection rule. ::: {.callout-note} For MPT’s, we got th1.3 form th1.2. You can get a similar result from th1.1 :::</p>
+\]</span> Determine the minimum value of <span class="math inline">\(3 \alpha + 1 \beta\)</span> that can be attained for a) <span class="math inline">\(n=18\)</span>, <span class="math inline">\(\alpha=0.1\)</span> b) <span class="math inline">\(n=24\)</span>, <span class="math inline">\(\alpha=0.05\)</span> c) <span class="math inline">\(n=18\)</span>, <span class="math inline">\(\alpha=0.005\)</span></p>
+<p><strong>Instruction</strong>: Use a sufficient statistic’s density function to get your rejection rule. For MPT’s, we got th1.3 form th1.2. You can get a similar result from th1.1</p>
 <hr>
+</section>
 
 </main>
 <!-- /main column -->

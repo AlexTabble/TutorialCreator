@@ -51,19 +51,29 @@ class Integrate_Loader(Loader):
         return integrate(expr, Symbol(symbol))
 
 
-conf = TutorialConfig("tests/test.yaml", 'tut_header.tex')
+p = {
+    'seed':42,
+    'mu_true': 2,
+    'sigma_true':3.3,
+    'n': 10
+}
 
-tut = Tutorial(name="Tutorial_Test", output_dir="test_output_dir", config=conf)
+mle = MLE_Loader()
+mle.compute(p)
 
-
-questions = [
-    ("Q1", "q1_mle.md", "q1_mle_memo.md", MLE_Loader()),
-    ("Q2", "q2_loglik.md", "q2_loglik_memo.md",MLE_Loader()),
-    ("Q3", "q3_bias.md", "q3_bias_memo.md",MLE_Loader()),
-    ("Q4", "q4_variance.md", "q4_variance_memo.md",MLE_Loader()),
-    ("Q5", "q5_consistency.md", "q5_consistency_memo.md",MLE_Loader()),
-    ("Q6", "q6_integral_test.md", "q6_integral_test_memo.md",Integrate_Loader()),
-]
-
-tut.add_questions(questions)
-tut.preview()
+# conf = TutorialConfig("tests/test.yaml", 'tut_header.tex')
+#
+# tut = Tutorial(name="Tutorial_Test", output_dir="test_output_dir", config=conf)
+#
+#
+# questions = [
+#     ("Q1", "q1_mle.md", "q1_mle_memo.md", MLE_Loader()),
+#     ("Q2", "q2_loglik.md", "q2_loglik_memo.md",MLE_Loader()),
+#     ("Q3", "q3_bias.md", "q3_bias_memo.md",MLE_Loader()),
+#     ("Q4", "q4_variance.md", "q4_variance_memo.md",MLE_Loader()),
+#     ("Q5", "q5_consistency.md", "q5_consistency_memo.md",MLE_Loader()),
+#     ("Q6", "q6_integral_test.md", "q6_integral_test_memo.md",Integrate_Loader()),
+# ]
+#
+# tut.add_questions(questions)
+# tut.preview()

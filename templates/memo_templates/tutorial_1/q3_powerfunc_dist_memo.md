@@ -1,4 +1,4 @@
-### **Memo Question 3**
+#### **Question 3**
 
 The power function is:
 

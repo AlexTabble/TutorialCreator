@@ -1,3 +1,5 @@
+#### **Question 3**
+
 Suppose that $X_1, \dots, X_n$ form a random sample from a distribution with density:
 
 $$

@@ -1,0 +1,117 @@
+---
+format: pdf
+---
+\begin{center}
+{\Large \textbf{ University of the Free State }}\\[0.3cm]
+{\large Department of Statistics }\\[0.2cm]
+{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
+
+\textbf{Due date:} 22 March 2026\\
+\textbf{Available marks:} 50
+\end{center}
+
+\vspace{0.5cm}### **Question 1**
+
+a) A metallurgist made five determinations of the melting point of manganese:
+1280.0, 1275.0, 1277.0, 1269.0, 1272.0.
+
+Test the hypothesis that the mean $\mu$ is equal to the published value of 1260.
+**Assume normality**. Use $\alpha=0.1$
+
+**Hint**
+See the "Rejection Rule". Important results to memorize.pdf
+
+b) The metallurgist in (a) decided that his measurements should have a standard deviation of 5 degrees or less. Are the data consistent with this supposition at a 10% level?
+
+**Hint**
+Use the results of ch2 exercise 1 - see Practice Questions 3
+
+
+
+---
+
+Let $X_1, \dots, X_{ 9 }$ be a sample from a distribution with pdf:
+$$
+f(x|\theta)= \frac{2 \theta^2}{x^3}, 0 < \theta < \infty
+$$
+
+We want to test the following hypotheses:
+$$
+\begin{aligned}
+H_0 &: \theta \leq 3 \\
+H_1 &: \theta > 3
+\end{aligned}
+$$
+
+Suppose $\alpha = 0.01$ and our sample is given by the following data:
+
+4.0,  4.6,  3.9,  5.3,  5.8999999999999995,  3.9000000000000004,  4.1,  4.3,  5.0
+
+a) Do we reject $H_0$? (Use the result of ch2 exercise 9 - see Practice Q3)
+b) What is the probability that we reject $H_0$ if $\theta$ is actually 2.6999999999999997?
+
+---
+
+### Question 3
+
+Suppose the following two samples are drawn from exponential distributions:
+
+$$
+X = \{ 12.5, 16.3, 12.4, 13.2, 12.6, 14.9 \}
+$$
+
+$$
+Y = \{ 13.4, 13.8, 15.3, 12.6, 12.8, 14.3, 12.4 \}
+$$
+
+Test whether the variances of the two populations are equal at significance level  
+$\alpha = 0.1$
+
+:::{.callout-tip}
+## Hint
+ Use the result of ch2 exercise 9 — see Practice Questions .)
+:::
+
+
+---
+
+### **Question 4**
+
+Two drugs for high blood pressure, $A$ and $B$, must be compared.  
+12 patients are treated with drug $A$ and the decrease in blood pressure is measured.  
+Later, the same 12 patients are treated with drug $B$ and blood pressure is measured.  
+Assume normality. The paired results are as follows:
+
+#### Decrease in Blood Pressure
+
+| Patient | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---------|---|---|---|---|---|---|---|---|---|---|---|---|
+| Drug A  | 8 | 4 | -1 | 1 | 4 | 3 | 9 | 5 | 9 | 6 | -3 | 3 |
+| Drug B  | -1 | 1 | -5 | 6 | 4 | 3 | 3 | -1 | 5 | 1 | 5 | -4 |
+
+Copy the table at the top of the next page. Do the following tests.
+
+**a)** Test the null hypothesis that there is no difference in the effects of the two drugs:  
+(i) using the Data Analysis tool in Microsoft Excel – simply complete the column in the table.  
+(ii) without the computer (hint: see “Rejection Rule Important results to memorize.pdf”).
+
+**b)** The test in (a), except assume that 24 patients were randomly assigned to the two drugs, and that the variances are equal.  
+(i) using the Data Analysis tool in Microsoft Excel – simply complete the column in the table.  
+(ii) without the computer (hint: see “Rejection Rule Important results to memorize.pdf”).
+
+**c)** The test in (b), except assume that the variances are unequal.  
+(i) using the Data Analysis tool in Microsoft Excel – simply complete the column in the table.
+
+**d)** The test in (b), except that the variance of the first sample is $\sigma_1^2 = 20$, and the variance of the second sample is $\sigma_2^2 = 4$.  
+(i) using the Data Analysis tool in Microsoft Excel – simply complete the column in the table.
+
+For the parts done using Data Analysis in Microsoft Excel, write down and fill in the following table:
+
+|                         | Test (a) (i) | Test (b) (i) | Test (c) (i) | Test (d) (i) |
+|-------------------------|--------------|--------------|--------------|--------------|
+| Test Statistic          |              |              |              |              |
+| Critical Value          |              |              |              |              |
+| P-value                 |              |              |              |              |
+| Do we reject $H_0$?   |              |              |              |              |
+
+---

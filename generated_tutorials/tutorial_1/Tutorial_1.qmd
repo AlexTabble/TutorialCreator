@@ -1,5 +1,5 @@
 ---
-format: docx
+format: pdf
 ---
 \begin{center}
 {\Large \textbf{ University of the Free State }}\\[0.3cm]
@@ -10,7 +10,9 @@ format: docx
 \textbf{Available marks:} 50
 \end{center}
 
-\vspace{0.5cm}Suppose that $(X_1, \dots, X_{ 25 })$ form a random sample from a **normal distribution** $N(\mu, 4)$. The hypotheses are:
+\vspace{0.5cm}#### **Question 1**
+
+Suppose that $(X_1, \dots, X_{ 22 })$ form a random sample from a **normal distribution** $N(\mu, 4)$. The hypotheses are:
 
 $$
 H_0: \mu \geq 2 \quad \text{versus} \quad H_1: \mu < 2
@@ -19,14 +21,16 @@ $$
 Consider the test procedure with critical region:
 
 $$
-\bar{X} > 1.75
+\bar{X} > -0.26
 $$
 
 1. Find the **power function** of this test.  
-2. What is the probability of (correctly) rejecting $H_0$ if $\mu = 1.6$?  
-3. What is the probability of (incorrectly) rejecting $H_0$ if $\mu = 2.2$?  
+2. What is the probability of (correctly) rejecting $H_0$ if $\mu = 1.4$?  
+3. What is the probability of (incorrectly) rejecting $H_0$ if $\mu = 2.6$?  
 
 ---
+
+#### **Question 2**
 
 Suppose that $X_1, \dots, X_n$ form a random sample from a **uniform distribution**
 on the interval  $(0, \theta)$ .
@@ -34,9 +38,9 @@ on the interval  $(0, \theta)$ .
 The following hypotheses are to be tested:
 
 $$
-H_0 : \theta \ge 3
+H_0 : \theta \ge 2
 \quad \text{versus} \quad
-H_1 : \theta > 3
+H_1 : \theta > 2
 $$
 
 Let
@@ -48,12 +52,14 @@ $$
 and consider the test procedure with critical region:
 
 $$
-Y_n < 2.8
+Y_n < 2.5
 $$
 
 Find the **power function** of this test.
 
 ---
+
+#### **Question 3**
 
 Suppose that $X_1, \dots, X_n$ form a random sample from a distribution with density:
 
@@ -64,19 +70,20 @@ $$
 Let $Y = X_{(n)}$ be the maximum order statistic. Consider the hypotheses:
 
 $$
-H_0: \theta \le 3 \quad \text{versus} \quad H_1: \theta > 3 
+H_0: \theta \le 4 \quad \text{versus} \quad H_1: \theta > 4 
 $$
 
 and the test procedure with critical region:
 
 $$
-R = \{ x : Y > 2.6 \} 
+R = \{ x : Y > 2.5 \} 
 $$
 
 1. Derive the **power function** of this test.
 
 ---
 
+#### **Question 4**
 
 Let $X$ be a single observation from the density:
 
@@ -84,17 +91,17 @@ $$
 f(x | \theta) = 3 \theta +1 - \theta, \quad 0 \le x \le 1 
 $$
 
-where $0 \le \theta \le 4$.
+where $0 \le \theta \le 2$.
 
 We want to test:
 
 $$
-H_0: \theta = 0 \quad \text{versus} \quad H_1: \theta = 4
+H_0: \theta = 0 \quad \text{versus} \quad H_1: \theta = 2
 $$
 
 
-1. Determine a test for which the value of $2 \alpha + 3 \beta$ is minimized, and find that minimum value.  
-2. Find a test $\Gamma^*$ for which $\alpha^* \le 0.6$ and $\beta^*$ is minimized. What is the power of this test?
+1. Determine a test for which the value of $3 \alpha + 3\beta$ is minimized, and find that minimum value.  
+2. Find a test $\Gamma^*$ for which $\alpha^* \le 0.1$ and $\beta^*$ is minimized. What is the power of this test?
 
 This is some test text with bad params: UNDEFINED and UNDEFINED
 

@@ -192,8 +192,8 @@
 
 \vspace{0.5cm}
 
-\subsubsection{\texorpdfstring{\textbf{Memo: Question
-1}}{Memo: Question 1}}\label{memo-question-1}
+\paragraph{\texorpdfstring{\textbf{Question
+1}}{Question 1}}\label{question-1}
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi})}
@@ -205,12 +205,12 @@
 \[
 \begin{aligned}
 \pi(\mu) &= P(\text{Reject } H_0 \mid \mu) \\
-&=P(\bar{X} > 1.75 \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 5.0 })) \\
-&=P\Big(Z > \frac{ 1.75 - \mu }{ \sqrt{ 4 / 25 }}\Big) \\
-&=P(Z > \frac{ 1.75 - \mu }{ 2.0 / 5.0 }) \\
-&=P(Z > 4.375 - -2.5 \mu | \mu) \\
-&= 1 - P(Z \leq 4.375 -2.5 \mu | \mu) \\
-&= 1- \Phi(4.375 -2.5 \mu) 
+&=P(\bar{X} > 1.75 \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 4.69 })) \\
+&=P\Big(Z > \frac{ 1.75 - \mu }{ \sqrt{ 4 / 22 }}\Big) \\
+&=P(Z > \frac{ 1.75 - \mu }{ 2.0 / 4.69 }) \\
+&=P(Z > 4.104  -2.345 \mu | \mu) \\
+&= 1 - P(Z \leq 4.104 -2.345 \mu | \mu) \\
+&= 1- \Phi(4.104 -2.345 \mu) 
 \end{aligned}
 \]
 
@@ -219,14 +219,14 @@
 \setcounter{enumi}{1}
 \tightlist
 \item
-  For \(\mu = 1.6\):
+  For \(\mu = 1.4\):
 \end{enumerate}
 
 \[
 \begin{aligned}
-\pi(1.6) &= 1 - \Phi(4.375  -2.5(1.6)) \\
-&= 1-\Phi(0.375) \\
-&= 0.354 
+\pi(1.4) &= 1 - \Phi(4.104  -2.345(1.4)) \\
+&= 1-\Phi(0.821) \\
+&= 0.206 
 \end{aligned}
 \]
 
@@ -235,18 +235,18 @@
 \setcounter{enumi}{2}
 \tightlist
 \item
-  For \(\mu = 2.2\):
+  For \(\mu = 2.6\):
 \end{enumerate}
 
 \[
 \begin{aligned}
-\pi(2.2) &= 1- \Phi(4.375 -2.5(2.2)) \\
-&= 1-\Phi(-1.125) \\
-&= 0.87 
+\pi(2.6) &= 1- \Phi(4.104 -2.345(2.6)) \\
+&= 1-\Phi(-1.993) \\
+&= 0.977 
 \end{aligned}
 \]
 
-\begin{tcolorbox}[enhanced jigsaw, colframe=quarto-callout-note-color-frame, bottomrule=.15mm, titlerule=0mm, toptitle=1mm, toprule=.15mm, breakable, leftrule=.75mm, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, arc=.35mm, colback=white, opacityback=0, bottomtitle=1mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Note}, rightrule=.15mm, left=2mm, opacitybacktitle=0.6]
+\begin{tcolorbox}[enhanced jigsaw, colbacktitle=quarto-callout-note-color!10!white, coltitle=black, colframe=quarto-callout-note-color-frame, colback=white, opacityback=0, titlerule=0mm, opacitybacktitle=0.6, rightrule=.15mm, leftrule=.75mm, arc=.35mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Note}, breakable, toprule=.15mm, bottomtitle=1mm, toptitle=1mm, bottomrule=.15mm, left=2mm]
 
 \(\Phi(\cdot)\) can be obtained from the standard normal table or with
 \texttt{=NORM.S.DIST(...,\ TRUE)} in Excel.
@@ -255,8 +255,8 @@
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsubsection{\texorpdfstring{\textbf{Memo Question
-2}}{Memo Question 2}}\label{memo-question-2}
+\paragraph{\texorpdfstring{\textbf{Question
+2}}{Question 2}}\label{question-2}
 
 Let \(Y_n = \max(X_1, \dots, X_n)\). The density of \(Y_n\) is:
 
@@ -277,29 +277,29 @@ for \$0 \leq y\_n \leq \theta \$
 
 \[
 \begin{aligned}
-\pi(\theta) &= P(Y_n < 2.8 | \theta) \\  
-&= \int^{ 2.8 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
-&= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 2.8 }_0 \\
-&= (\frac{ 2.8 }{\theta})^n \text{ for } \theta \geq 2.8  \text{ for } \theta \geq 2.8 
+\pi(\theta) &= P(Y_n < 2.5 | \theta) \\  
+&= \int^{ 2.5 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
+&= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 2.5 }_0 \\
+&= (\frac{ 2.5 }{\theta})^n \text{ for } \theta \geq 2.5  \text{ for } \theta \geq 2.5 
 \end{aligned}
 \]
 
 Finally:
 
-If \$\theta \textless{} 2.8 \text{ then } \pi(\theta) = P(Y\_n
-\textless{} 2.8 \textbar{} \theta) =1 \$
+If \$\theta \textless{} 2.5 \text{ then } \pi(\theta) = P(Y\_n
+\textless{} 2.5 \textbar{} \theta) =1 \$
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsubsection{\texorpdfstring{\textbf{Memo Question
-3}}{Memo Question 3}}\label{memo-question-3}
+\paragraph{\texorpdfstring{\textbf{Question
+3}}{Question 3}}\label{question-3}
 
 The power function is:
 
 \[
 \pi(\theta) = P(\text{Reject } H_0 \mid \theta) 
-= P(X_{(n)} > 2.6 \mid \theta) 
-= P(Y > 2.6 \mid \theta) 
+= P(X_{(n)} > 2.5 \mid \theta) 
+= P(Y > 2.5 \mid \theta) 
 \]
 
 where \(Y = X_{(n)}\) is the \(n\)th order statistic. The density of
@@ -320,48 +320,48 @@ Thus the power function:
 
 \[
 \begin{aligned}
-\pi(\theta) &= 1-P(Y \leq 2.6 | \theta) \\
-&= 1-\int^{ 2.6 }_0 n \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} dy \text{ for } 0 \leq y \leq \theta  \\
-&= 1-\Big[n \Big(\frac{1}{\theta} \Big)^{n \theta - \theta} \Big( \frac{y^{n \theta}}{n \theta} \Big)\Big]^ { 2.6 }_0 \\
-    &= 1-\Big( \frac{ 2.6 }{\theta} \Big)^{n \theta}  \text{ for } \theta \leq 2.6 
+\pi(\theta) &= 1-P(Y \leq 2.5 | \theta) \\
+&= 1-\int^{ 2.5 }_0 n \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} dy \text{ for } 0 \leq y \leq \theta  \\
+&= 1-\Big[n \Big(\frac{1}{\theta} \Big)^{n \theta - \theta} \Big( \frac{y^{n \theta}}{n \theta} \Big)\Big]^ { 2.5 }_0 \\
+    &= 1-\Big( \frac{ 2.5 }{\theta} \Big)^{n \theta}  \text{ for } \theta \leq 2.5 
 \end{aligned}
 \]
 
-If \(\theta < 2.6\) then \$\pi(\theta)=P(Y \textgreater{} 2.6 \textbar{}
+If \(\theta < 2.5\) then \$\pi(\theta)=P(Y \textgreater{} 2.5 \textbar{}
 \theta) = 0 \$
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsubsection{\texorpdfstring{\textbf{Memo Question
-4}}{Memo Question 4}}\label{memo-question-4}
+\paragraph{\texorpdfstring{\textbf{Question
+4}}{Question 4}}\label{question-4}
 
 \paragraph{\texorpdfstring{a) Minimizing
 \(a\alpha + b\beta\)}{a) Minimizing a\textbackslash alpha + b\textbackslash beta}}\label{a-minimizing-aalpha-bbeta}
 
 According to Theorem 1.1, the test that minimizes the \textbf{linear
-combination} \(a \alpha + b \beta = 3 \alpha + 100 \beta\)
-\textbf{rejects the null Hypothesis} \(H_0: \theta = 0\) if
+combination} \(a \alpha + b \beta = 3 \alpha + 3 \beta\) \textbf{rejects
+the null Hypothesis} \(H_0: \theta = 0\) if
 
 \[
-\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} < \frac{b}{a} = \frac{ 100 }{ 3 }
+\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} < \frac{b}{a} = \frac{ 3 }{ 3 }
 \]
 
 But
 
 \[
-\frac{L(0 | x)}{L(4 | x)} = \frac{ 1 }{ 12 x - 3 }
+\frac{L(0 | x)}{L(2 | x)} = \frac{ 1 }{ 6 x - 1 }
 \]
 
 Therefore we reject \(H_0\) if
 
 \[
 \begin{aligned}
-& \frac{1}{ 12 x - 3 } < \frac{ 100 }{ 3 } \\
-& x > 0.252 
+& \frac{1}{ 6 x - 1 } < \frac{ 3 }{ 3 } \\
+& x > 0.333 
 \end{aligned}
 \]
 
-Now we calculate \(3 \alpha + 100 \beta\)
+Now we calculate \(3 \alpha + 3 \beta\)
 
 \paragraph{\texorpdfstring{\textbf{Type 1 Error: }
 \(\alpha\)}{Type 1 Error:  \textbackslash alpha}}\label{type-1-error-alpha}
@@ -369,11 +369,11 @@ Now we calculate \(3 \alpha + 100 \beta\)
 \[
 \begin{aligned}
 \alpha &= P(\text{Reject} H_0 | H_0 \text{ true}) \\
-&= P(x > \frac{ 100 }{ 3 } | \theta = 0)  \\
-&= P(x > 0.252 | \theta = 0) \\
-&= \int^1_{ 0.252 } f(x|\theta=0)dx \\
-&= 1 - 0.252
-&= 0.748 
+&= P(x > \frac{ 3 }{ 3 } | \theta = 0)  \\
+&= P(x > 0.333 | \theta = 0) \\
+&= \int^1_{ 0.333 } f(x|\theta=0)dx \\
+&= 1 - 0.333
+&= 0.667 
 \end{aligned}
 \]
 
@@ -383,14 +383,14 @@ Now we calculate \(3 \alpha + 100 \beta\)
 \[
 \begin{aligned}
 \beta &= P(\text{Do not reject } H_0 | H_1 \text{ true}) \\
-&= P(x \leq 0.252 | \theta = 2) \\
-&= \int^{ 0.252 }_0 (12 x - 3) dx \\
-&= \int^{ 0.252 }_0 1 dx \\
-&= -0.375 
+&= P(x \leq 0.333 | \theta = 2) \\
+&= \int^{ 0.333 }_0 (6 x - 1) dx \\
+&= \int^{ 0.333 }_0 1 dx \\
+&= 0 
 \end{aligned}
 \]
 
-Therefore \$3 \alpha + 100 \beta = 3(0.748)+100(-0.375) = -35.254 \$
+Therefore \$3 \alpha + 3 \beta = 3(0.667)+3(0) = 2 \$
 
 \paragraph{b) Neyman--Pearson Most Powerful Test
 (MPT)}\label{b-neymanpearson-most-powerful-test-mpt}
@@ -398,38 +398,38 @@ Therefore \$3 \alpha + 100 \beta = 3(0.748)+100(-0.375) = -35.254 \$
 \[
 \begin{aligned}
 \frac{L(\theta_0 | x)}{L(\theta_1 | x)} &< k \\
-\frac{1}{ 12 x - 3 } &< k \\
-\frac{1}{k} &< 12 x - 3 \\ 
-x > \frac{3 k + 1}{12 k} &= c 
+\frac{1}{ 6 x - 1 } &< k \\
+\frac{1}{k} &< 6 x - 1 \\ 
+x > \frac{k + 1}{6 k} &= c 
 \end{aligned}
 \]
 
-Now we must find c such that \(\alpha = 0.6\):
+Now we must find c such that \(\alpha = 0.1\):
 
 \[
 \begin{aligned}
-0.6 &= P(\text{Reject} H_0 | H_0 true) \\
+0.1 &= P(\text{Reject} H_0 | H_0 true) \\
 &= P(x > c | \theta =0) \\
 &= \int^1_c f(x|\theta = 0) dx \\
 &- \int^1_c 1 dx \\
 &= 1 - c 
-&= 0.4 
+&= 0.9 
 \end{aligned}
 \]
 
-Finally we calculate \(\beta\) for this test (with \(c = 0.4\))
+Finally we calculate \(\beta\) for this test (with \(c = 0.9\))
 
 \[
 \begin{aligned}
 \beta &= P(\text{Do not reject} H_0 | H_1 \text{ true}) \\
-&= P(x \leq 0.4 | \theta = 4) \\
-&= \int_0^{ 0.4 } f(x|\theta = 4) dx \\
-&= \int_0^{ 0.4 } 12 x - 3 dx \\
-&= -0.240 
+&= P(x \leq 0.9 | \theta = 2) \\
+&= \int_0^{ 0.9 } f(x|\theta = 2) dx \\
+&= \int_0^{ 0.9 } 6 x - 1 dx \\
+&= 1.530 
 \end{aligned}
 \]
 
-Thus the power of the test is \(1 - \beta\) = 1.240 \$\$
+Thus the power of the test is \(1 - \beta\) = -0.530 \$\$
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 

@@ -2,6 +2,7 @@ import os
 import subprocess
 import webbrowser
 from os.path import join
+from pathlib import Path
 from typing import Optional
 
 from jinja2 import DebugUndefined, Environment
@@ -15,8 +16,8 @@ import re
 class Tutorial:
 
     def __init__(self, name: str, output_dir: Optional[str], config: TutorialConfig):
-        self.tut_path = os.path.join(output_dir, name + ".qmd")
-        self.memo_path = os.path.join(output_dir, name + "_memo" + ".qmd")
+        self.tut_path = join(output_dir, name + ".qmd")
+        self.memo_path = join(output_dir, name + "_memo" + ".qmd")
         if output_dir is None:
             self.output_dir = os.getcwd()
         else:
@@ -40,8 +41,8 @@ class Tutorial:
             question = q.render_question()
             answer = q.render_memo()
             if self.__is_docx:
-                pattern = r"\\textcolor\{red\}\{\s*\\checkmark[^\}]*\}"
-                answer = re.sub(pattern, '', answer)
+                pattern=r"\\textcolor\{(?:red|blue)\}\{.*?\}"
+                answer = re.sub(pattern, '', answer,flags=re.DOTALL)
 
             tutorial.append(question)
             tutorial.append("\n---\n")
@@ -61,8 +62,9 @@ class Tutorial:
 
     # TODO: Add support for custom headers
     def create_header(self) -> str:
+        HEADER_ROOT = Path('templates') / 'header_templates'
         env = Environment(
-            loader=FileSystemLoader(join("templates", "header_templates")),
+            loader=FileSystemLoader(HEADER_ROOT),
             autoescape=False,
             trim_blocks=True,
             lstrip_blocks=True,

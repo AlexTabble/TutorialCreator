@@ -1,4 +1,4 @@
-#### Question 1
+#### **Question 1**
 
 Reject $H_0$ if:
 $$

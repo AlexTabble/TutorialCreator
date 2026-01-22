@@ -1,4 +1,4 @@
-### **Memo Question 2**
+#### **Question 2**
 
 Let $Y_n = \max(X_1, \dots, X_n)$. The density of $Y_n$ is:
 

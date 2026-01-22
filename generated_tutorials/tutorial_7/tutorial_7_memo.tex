@@ -1,0 +1,466 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\author{}
+\date{}
+\begin{document}
+
+
+\begin{center}
+{\Large \textbf{ University of the Free State }}\\[0.3cm]
+{\large Department of Statistics }\\[0.2cm]
+{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
+
+\textbf{Due date:} 22 March 2026\\
+\textbf{Available marks:} 50
+\end{center}
+
+\vspace{0.5cm}
+
+\paragraph{\texorpdfstring{\textbf{Question
+1}}{Question 1}}\label{question-1}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+\end{enumerate}
+
+\[
+\begin{aligned}
+H_0&: \text{the probability for an accident is the same for all days of the week} 
+\quad \text{or} \quad \\
+H_0&: p_i = \frac{1}{7}, \quad i = 1, \dots, 7
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+H_1&: \text{the probability for an accident is not the same for all days of the week} 
+\quad \text{or} \quad \\
+H_1&: \text{not } H_0 
+\end{aligned}
+\]
+
+\textbf{Expected counts under H\_0:}\\
+Under \(H_0\), all days are equally likely. The expected count for each
+day is:
+
+\[
+E_i = n p_i = n \cdot \frac{1}{7} = \frac{n}{7}, \quad i = 1, \dots, 7 
+\]
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+\end{enumerate}
+
+\[
+\begin{aligned}
+H_0&: \text{an accident is twice as likely on a Saturday than on any other day} 
+\quad \text{or} \quad \\
+H_0&: p_i = \frac{1}{8}, \ i = 1, \dots, 6; \quad p_7 = \frac{2}{8}
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+H_1&: \text{an accident is not twice as likely on a Saturday than on any other day} 
+\quad \text{or} \quad  \\
+H_1&: \text{not } H_0 
+\end{aligned}
+\]
+
+\textbf{Expected counts under \} H\_0:}
+
+\begin{itemize}
+\item
+  For days 1--6:\\
+  \[
+  E_i = n p_i = n \cdot \frac{1}{8} = \frac{n}{8}, \quad i = 1, \dots, 6  
+  \]
+\item
+  For Saturday (day 7):\\
+  \[
+  E_i = n p_i = n \frac{2}{8} = \frac{2n}{8} 
+  \]
+\end{itemize}
+
+We use the formulas from \((1)\text{ and } (2)\) to get:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1014}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1014}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1304}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1159}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1449}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1449}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1304}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1304}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Day
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sunday
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Monday
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tuesday
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Wednesday
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Thursday
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Friday
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Saturday
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(O_i\) & -2 & -1 & -3 & 2 & 2 & 2 & 1 \\
+\(E_i\)(a) & 0.1429 & 0.1429 & 0.1429 & 0.1429 & 0.1429 & 0.1429 &
+0.1429 \\
+\(E_i\)(b) & 0.125 & 0.125 & 0.125 & 0.125 & 0.125 & 0.125 & 0.25 \\
+\end{longtable}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  Reject \(H_0\) if \$Q\_a \textgreater{} \chi\^{}2\_\{6, 0.99 \} \$
+\end{enumerate}
+
+Calculated value: \$Q\_a = 187.9436 \textless{} 16.81189 =
+\chi\^{}2\_\{6, 0.99 \} \quad \$
+
+Reject \(H_0\)
+
+At a 1.0\% significance level we can reject the model that assumes that
+the probability for an accident is the same for all days of the week
+\$\$
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Reject \(H_0\) if\$Q\_b \textgreater{} \chi\^{}2\_\{6, 0.95\} \quad \$
+\end{enumerate}
+
+\$Q\_b = 211.0 \textless{} 16.81189 = \chi\^{}2\_\{6, 0.95\} \quad \$
+
+Reject \(H_0\) At a 1.0\% significance level we can reject the model
+that assumes that an accident is twice as likely on a Saturday than on
+any other day \$\$
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\paragraph{\texorpdfstring{\textbf{Question
+2}}{Question 2}}\label{question-2}
+
+\[
+\begin{aligned}
+H_0 &: p_1 = \frac{ 9 }{16}, p_2 = \frac{ 3 }{16}, p_3=\frac{ 4 }{16} \\
+H_1 &: H_0 \text{ is not true} 
+\end{aligned}
+\]
+
+we calculate \(E_j = n p_{j0}, j=1,2,3\)
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+& Red & Black & White \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(O_i\) & 35 & 11 & 19 \\
+\(E_i\) & 36.5625 & 12.1875 & 16.25 \\
+\end{longtable}
+
+Reject \(H_0\) if \(Q_2 > \chi^2_{2, 0.9 }\)
+
+\[
+\begin{aligned}
+Q_2 &= 2 \sum^k_{j=1} O_j ln(\frac{O_j}{E_j}) \\
+&= 0.6286 \\ \\
+\chi^2_{2, 0.9 } &= 4.6052 
+\end{aligned}
+\]
+
+Do not reject \(H_0\)
+
+At a 10.0\% significance level we have insufficient evidence to say that
+the genetic model doesn't hold
+
+\textbf{Note} The degrees of freedom are \(k-1=2\) since the dimension
+of \(\Omega\) is 2, and the dimension of \(\Omega_0\) is zero
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{\textbf{Question
+3}}{Question 3}}\label{question-3}
+
+The hypotheses in an \(r \times c\) contingency tables:
+
+\[
+\begin{aligned}
+H_0 &: p_{ij} = p_i p_j, i=1,\dots,r \text{ and } j=1,\dots,c  \\
+H_1 &: \text{not } H_1 
+\end{aligned} 
+\]
+
+or
+
+\[
+\begin{aligned}
+H_0 &: \text{Intelligence and economic level are independent} \\
+H_1 &: \text{Intelligence and economic level are dependent}
+\end{aligned}
+\]
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2836}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1194}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2239}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2388}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1343}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Dull
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Intelligent
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Very Capable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(N_i\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Very Well Clother & 92 & 243 & 190 & 374 \\
+Well Clothed & 147 & 310 & 297 & 744 \\
+Poorly Clothed & 135 & 191 & 266 & 753 \\
+\(N_j\) & 374 & 744 & 753 & 1871 \\
+\end{longtable}
+
+Under the null hypotheses, the expected counts are given by: \[
+E_{i} = \frac{N_i N_j}{n}
+\]
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+& Dull & Intelligent & Very Capable \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Very Well Clother & 104.944 & 208.765 & 211.291 \\
+Well Clothed & 150.719 & 299.827 & 303.454 \\
+Poorly Clothed & 118.337 & 235.408 & 238.255 \\
+\end{longtable}
+
+Then we use \(O_{ij} ln(\frac{O_{i}}{E_{ij}})\) to get:
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+& Dull & Intelligent & Very Capable \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Very Well Clother & -12.1106 & 36.8997 & -20.1801 \\
+Well Clothed & -3.67313 & 10.3438 & -6.38465 \\
+Poorly Clothed & 17.785 & -39.9278 & 29.3006 \\
+\end{longtable}
+
+Reject \(H_0\) if \$Q\_4 \textgreater{} \chi\^{}2\_\{4, 0.99 \} \$
+
+\[
+\begin{aligned}
+Q4 &= 2 \sum^r_{i=1} \sum^c_{j=1} O_{i} ln(\frac{O_{ij}}{E_{ij}}) \\
+&= 2 \times 12.052861798922919 \\ 
+&= 24.105723597845838
+\end{aligned}
+\]
+
+\$\chi\^{}2\_\{4, 0.99 \}= 13.276704135987622 \$
+
+The degrees of freedom are \((r-1)(c-1)=(3-1)(3-1)=4\)
+
+Reject \(H_0\) \$\$
+
+At a 1.0\% level, we have insufficient evidence to say that there is a
+relationship between Intelligence and economic level \$\$
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+
+
+
+\end{document}

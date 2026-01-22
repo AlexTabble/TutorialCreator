@@ -1,4 +1,4 @@
-### **Memo Question 4**
+#### **Question 4**
 
 #### a) Minimizing $a\alpha + b\beta$ 
 

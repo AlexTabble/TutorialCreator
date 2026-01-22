@@ -1,4 +1,6 @@
-1. Suppose than $X_1, \dots, X_n$ forms a random sample from an $Exp(\theta)$ distribution.
+#### **Question 1**
+
+Suppose than $X_1, \dots, X_n$ forms a random sample from an $Exp(\theta)$ distribution.
 
 The hypothesis are:
 $$

@@ -1,3 +1,5 @@
+#### **Question 1**
+
 Suppose that $(X_1, \dots, X_{ {{n}} })$ form a random sample from a **normal distribution** $N(\mu, {{variance}})$. The hypotheses are:
 
 $$

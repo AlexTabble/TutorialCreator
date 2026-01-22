@@ -1,0 +1,456 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\author{}
+\date{}
+\begin{document}
+
+
+\begin{center}
+{\Large \textbf{ University of the Free State }}\\[0.3cm]
+{\large Department of Statistics }\\[0.2cm]
+{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
+
+\textbf{Due date:} 22 March 2026\\
+\textbf{Available marks:} 50
+\end{center}
+
+\vspace{0.5cm}
+
+\subsubsection{Question 1}\label{question-1}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\tightlist
+\item
+  This is a situation of example 2.4 i.e.~the on sample test on the mean
+  of a normal distribution (variance unkown) (known as a
+  \textbf{t-test})
+\end{enumerate}
+
+\[
+\begin{aligned}
+H_0 &: \mu = \mu_0 \\
+H_1 &: \mu \neq \mu_1  
+\end{aligned}
+\] or \[
+\begin{aligned}
+H_0 &: \mu = 1260\\
+H_1 &: \mu \neq 1260
+\end{aligned}
+\]
+
+Let \(t=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}\). Reject \(H_0\) if
+\(|t| \geq t_{n-1, 1-\alpha/2}\).
+
+n = 5, \(\mu_0 = 1260\), \(\bar{x}=1274.6\), \(s^2=18.3\)
+
+\[
+|t| = \left| \frac{ 1274.6 - 1260 }{ \sqrt{ 18.3 } / \sqrt{ 5 }}  \right| = 7.6315 
+\]
+
+\$t\_\{ 4, 0.1 \} = 2.1318 \$
+
+Reject \(H_0\) \$\$
+
+At a 10\% significance level, we have sufficient evidence to say that
+the mean \(\mu\) is is not to the published value of 1260
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  This is the situation of exercise 1 of chapter 2 \[
+  \begin{aligned}
+  H_0 &: \sigma^2 \leq \sigma^2_0 \\
+  H_1 &: \sigma^2 > \sigma^2_1
+  \end{aligned}
+  \] or \[
+  \begin{aligned}
+  H_0 &: \sigma^2 \leq 25\\
+  H_1 &: \sigma^2 > 25
+  \end{aligned}
+  \]
+\end{enumerate}
+
+Let: \[
+U = \frac{ \sum (x_i - \bar{x})^2}{\sigma_0^2} = \frac{(n-1)s^2}{\sigma_0^2}
+\]
+
+Reject \(H_0\) if \(U > \chi^2_{n-1, 1-\alpha/2}\)
+
+n = 5, \(\sigma_0^2 = 25\), \(s^2=18.3\)
+
+\$U= \frac{ 73.2 }{ 25 } = 2.928 \$
+
+\$\chi\^{}2\_\{ 5, 0.95 \}= 9.4877 \$
+
+Do not reject \(H_0\) \$\$
+
+At a 10\% significance level, we have sufficient evidence to say that
+his measurements do not have a standard deviation of 5 degrees or less
+\$\$
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\paragraph{\texorpdfstring{\textbf{Question
+2}}{Question 2}}\label{question-2}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\tightlist
+\item
+  This is the situation of ch2 exercise 9 \[
+  \begin{aligned}
+  H_0 &: \theta \leq 3 \\
+  H_1 &: \theta > 3 
+  \end{aligned}
+  \]
+\end{enumerate}
+
+Reject \(H_0\) if \$y\_1 \geq \frac{\theta_0}{\alpha^{ \frac{1}{2n} }}
+\$
+
+\$y\_1 = Min(x\_i) = 3.9 \$
+
+\(\theta_0 = 3,n=9\)
+
+\[
+\frac{\theta_0}{\alpha^{\frac{1}{2n}}} = \frac{ 3 }{ 0.01^{\frac{1}{ 18} } }= 3.8746
+\]
+
+Reject \(H_0\) \$\$
+
+At a 1\% significance level, we have sufficient evidence to say that
+\(\theta\) is not greater than than 3 \$\$
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  In ch2 exercise 9 we also found the power function, which is the
+  probability of rejecting \(H_0\) as a function of \(\theta\).
+\end{enumerate}
+
+\[
+\begin{aligned}
+\pi(\theta) &= \alpha (\theta/\theta_0)^{2n}=0.01(\theta/3)^{ 18 } \\
+\pi(2.6999999999999997) &= 0.01(2.6999999999999997 / 3)^{ 18 } = 0.0015
+\end{aligned}
+\]
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\paragraph{\texorpdfstring{\textbf{Question
+3}}{Question 3}}\label{question-3}
+
+\[
+\begin{aligned}
+H_0 &: 1/\theta^2 = 1/\mu^2 \text{ vs } H_1: 1/\theta^2 \neq 1/\mu^2  \text{ is the same as } \\
+H_0 &: 1/\theta = 1/\mu \text{ vs } H_1: 1/\theta \neq 1/\mu \\
+H_0 &: \theta = \mu \text{ vs } H_1: \theta \neq \mu \text{ as in ch2 exercise 7}
+\end{aligned}
+\]
+
+Let \$t= \frac{\sum x_i}{(\sum x_i + \sum y_i)} \$
+
+t = \(\frac{ 81.9 }{ 81.9 + 94.6 } = 0.464\)
+
+Reject \(H_0\) if \(t<Beta(n,m)_{\alpha/2}\) or \$t \textgreater{}
+Beta(n,m)\_\{1-\alpha/2\} \$
+
+\$Beta(6, 7)\emph{\{ 0.1 \}=0.2882 \$ \$Beta(6, 7)}\{1- 0.1 \}=0.6377 \$
+
+UNDEFINED
+
+At 10\% significance level, we have UNDEFINED to say that the variance
+of the two populations are not equal \$\$
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\paragraph{\texorpdfstring{\textbf{Question
+4}}{Question 4}}\label{question-4}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumii{(\roman{enumii})}
+  \setcounter{enumii}{1}
+  \tightlist
+  \item
+    This is the situation of ch2 exercise 9 i.e.~the two sample
+    (dependent samples) tests on the means of normal distribution
+    (variances equal but known)
+  \end{enumerate}
+\end{enumerate}
+
+\[
+\begin{aligned}
+H_0 &: \mu_1 = \mu_2 \\
+H_1 &: \mu_1 \neq \mu_2 
+\end{aligned}
+\]
+
+Let \(t=\frac{\bar{d}-0}{s_d / \sqrt{n}}\). Reject \(H_0\) if
+\$\textbar t\textbar{} \textgreater{} t\_\{n-1, 1-\alpha/2\} \$
+
+\[
+|t| = \frac{ 2.58 - 0}{ 5.02 / \sqrt{ 12 }} = 1.7835811170123397 
+\]
+
+\(t_{ 11, 0.95 }=1.7835811170123397\)
+
+Do not reject \(H_0\)
+
+At a 5\% significance level, there is Insufficient evidence to say that
+the mean for drug A is not equal to the mean of drug B
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumii{(\roman{enumii})}
+  \setcounter{enumii}{1}
+  \tightlist
+  \item
+  \end{enumerate}
+\end{enumerate}
+
+This is the situation of example 2.6 i.e.~the two sample (independent
+samples) test on the mean of normal distributions (variances equal but
+unkown)
+
+\[
+\begin{aligned}
+H_0 &: \mu_1 = \mu_2 \\
+H_1 &: \mu_1 \neq \mu_2 
+\end{aligned}
+\]
+
+\[
+t = \frac{ \bar{x} - \bar{y}}{\sqrt{\frac{1}{n}+\frac{1}{m}} s_p}
+\] Reject \(H_0\) if \$\textbar t\textbar{} \textgreater{} t\_\{n+m-2,
+1-\alpha/2\} \$
+
+\[
+\begin{aligned}
+s_p^2 &= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
+&= 13.49621212121212
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+|t| &= \frac{|4.0 - 1.4166666666666667|}{\sqrt{(\frac{1}{ 12 }+\frac{1}{ 12 }) 13.49621212121212}} \\
+&= 1.7224640221069158
+\end{aligned}
+\]
+
+\(t_{ 22, 0.975 } = 1.7224638867462803\)
+
+Reject \(H_0\)
+
+At a 5\% significane level there is Sufficient evidence to say that the
+mean for drug A is nog equal to the mean of drug B
+
+((ii))
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3158}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1711}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1711}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1711}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1711}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statistic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Test (a)(i)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Test (b)(i)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Test (c)(i)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Test (d)(i)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Test statistic & 1.7836 & 1.7225 & 1.7225 & 6.364 \\
+Critical value & 1.7836 & 1.7225 & 2.0742 & 1.96 \\
+P-value & 0.1021 & 0.099 & 0.0991 & 0.0 \\
+Reject \(H_0\)? & Yes & Yes & Yes & No \\
+\end{longtable}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+
+
+
+\end{document}
