@@ -12,18 +12,18 @@ format: pdf
 
 \vspace{0.5cm}## **Question 1**
 
-How large a sample must be taken from a normal distribution if the length of a 90% confidence interval must be not larger than 1/3? Assume $\sigma^2$ is known.
+How large a sample must be taken from a normal distribution if the length of a 95% confidence interval must be not larger than 1/2? Assume $\sigma^2$ is known.
 
 ---
 
 ## **Question 2**
 
 The breaking strengths in kg of five specimens of manila rope were found to be:  
-[320, 210, 260, 2890, 255]
+[323, 209, 258, 2890, 252]
 
 **a)** Find a  90%  confidence interval for the mean breaking strength, assuming normality.
 
-**b)** Estimate the point at which only 10% of such specimens are expected to break.
+**b)** Estimate the point at which only 5% of such specimens are expected to break.
 
 **c)** Find a 90% confidence interval for $\mu$ and $\sigma$.
 
@@ -33,8 +33,8 @@ The breaking strengths in kg of five specimens of manila rope were found to be:
 
 To test two new lines of hybrid corn under normal farming conditions, a seed company selected eight farms at random and planted both lines in experimental plots on each farm. The yield for the eight locations were:  
 
-Line A :  85   86   55   94   85   92   78   75  
-Line B :  81   78   59   92   78   85   76   68  
+Line A :  85   83   53   91   86   90   75   73  
+Line B :  82   78   56   93   76   84   74   69  
 
 Assuming joint normality, estimate the difference between the mean yields by a 90% confidence interval.
 
@@ -42,9 +42,9 @@ Assuming joint normality, estimate the difference between the mean yields by a 9
 
 ## **Question 4**
 
-One side of a square field is measured 16 times. The measuring instrument has a measurement error that is normally distributed with standard deviation one when the true distance is approximately 15 meters. The mean length obtained from the 16 measurements is 15 meters.  
+One side of a square field is measured 19 times. The measuring instrument has a measurement error that is normally distributed with standard deviation one when the true distance is approximately 17 meters. The mean length obtained from the 19 measurements is 19 meters.  
 
-Find an approximate 95% confidence interval for the area of the field.
+Find an approximate 90% confidence interval for the area of the field.
 
 ---
 
@@ -59,11 +59,11 @@ Give an example of a pivotal quantity for $\sigma^2$ that has a $\chi^2$-distrib
 ## **Question 6**
 
 Suppose the following data was obtained from a Poisson population:  
-[0, 1, 0, 2]
+[1, 2, 1, 2]
 
-**a)** Find a 90% confidence interval for the mean.
+**a)** Find a 99% confidence interval for the mean.
 
-**b)** Find an approximate 90% confidence interval for the mean using an exact method.
+**b)** Find an approximate 99% confidence interval for the mean using an exact method.
 
 ---
 

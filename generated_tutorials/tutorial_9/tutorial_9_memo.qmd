@@ -12,25 +12,25 @@ format: pdf
 
 \vspace{0.5cm}## **Question 1**
 
-We have a sample $X_1,\dots,X_n \sim N(\mu,\sigma^2)$ and want to calculate the sample size $n$ to ensure that the $1-\alpha$ confidence interval for $\mu$ has length at most $\frac{\sigma}{ 3 }$. When $\sigma^2$ is known, the $1-\alpha$ confidence interval for $\mu$ if:
+We have a sample $X_1,\dots,X_n \sim N(\mu,\sigma^2)$ and want to calculate the sample size $n$ to ensure that the $1-\alpha$ confidence interval for $\mu$ has length at most $\frac{\sigma}{ 2 }$. When $\sigma^2$ is known, the $1-\alpha$ confidence interval for $\mu$ if:
 
 $$
 C_{1-\alpha}(X)=\left\{\mu :\bar{X} - z_{1-\alpha/2}\,\frac{\sigma}{\sqrt{n}}\le \mu \le\bar{X} + z_{1-\alpha/2}\,\frac{\sigma}{\sqrt{n}}\right\}
 $$
 
-where $z_{1-\alpha/2}=1.6448536269514722$ for $\alpha=0.1$. Therefore, the length $L$ of the interval is:
+where $z_{1-\alpha/2}=1.959963984540054$ for $\alpha=0.05$. Therefore, the length $L$ of the interval is:
 
 $$
 \begin{aligned}
-L &=2 z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \frac{\sigma}{ 3 } \textcolor{red}{ \checkmark  } \\
-&= \sqrt{n} \geq 6 z_{1-\alpha/2} \\
-&= n \geq 36 z^2_{1-\alpha/2} \\
-&= n \geq 36 \times 1.6448536269514722^2 \\
-&= n \geq 97.39956434743486 \textcolor{red}{ \checkmark  }
+L &=2 z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \frac{\sigma}{ 2 } \textcolor{red}{ \checkmark  } \\
+&= \sqrt{n} \geq 4 z_{1-\alpha/2} \\
+&= n \geq 16 z^2_{1-\alpha/2} \\
+&= n \geq 16 \times 1.959963984540054^2 \\
+&= n \geq 61.463341131106006 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
-Because $n$ must be an integer, we have $n \geq 98.0 \textcolor{red}{ \checkmark  }$ to ensure that the $1-\alpha$ confidence interval for $\mu$ has length at most $\frac{\sigma}{ 3 }$.
+Because $n$ must be an integer, we have $n \geq 62.0 \textcolor{red}{ \checkmark  }$ to ensure that the $1-\alpha$ confidence interval for $\mu$ has length at most $\frac{\sigma}{ 2 }$.
 
 ---
 
@@ -45,17 +45,17 @@ as a $100(1-\alpha)\%$ CI for $\mu$:
 For our sample this gives:
 $$
 \begin{aligned}
-C(320,210,260,2890,255) &= \{ \mu:  - t_{4,0.1 } \frac{ 1176.2631508297793 }{ \sqrt{ 5 }} \leq \mu \leq  + t_{4, 0.1 } \frac{ 1176.2631508297793 }{ \sqrt{ 5 }} \textcolor{red}{ \checkmark  }\\
-&= \mu: -334.43854444655835 \leq \mu \leq 1908.4385444465584 \textcolor{red}{ \checkmark  }
+C(323,209,258,2890,252) &= \{ \mu:  - t_{4,0.1 } \frac{ 1176.6534324090505 }{ \sqrt{ 5 }} \leq \mu \leq  + t_{4, 0.1 } \frac{ 1176.6534324090505 }{ \sqrt{ 5 }} \textcolor{red}{ \checkmark  }\\
+&= \mu: -335.4106353395472 \leq \mu \leq 1908.210635339547 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
-b) An estimate of the 10th percentile is 
+b) An estimate of the 5th percentile is 
 $$
 \begin{aligned}
-p_{ 10 } &= \bar{x} + t_{n-1,1-\alpha} \frac{s}{\sqrt{n}} \\
-&=  + t_{4, 0.9 } \frac{ 1176.2631508297793 }{ \sqrt{ 5 }} \\
-&= 787.1197015193264 \textcolor{red}{ \checkmark  }
+p_{ 5 } &= \bar{x} + t_{n-1,1-\alpha} \frac{s}{\sqrt{n}} \\
+&=  + t_{4, 0.95 } \frac{ 1176.6534324090505 }{ \sqrt{ 5 }} \\
+&= 786.4596837800748 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
@@ -75,16 +75,16 @@ $$
 for our sample this implies:
 
 $$
-C(x)_{ 0.1 } = \{ \sigma : \sqrt{ \frac{ 5534380.000000001 }{\chi^2_{4, 0.95  }} } \leq \sigma^2 \leq \sqrt{ \frac{ 5534380.000000001 }{\chi^2_{4,0.05 }} } \} \textcolor{red}{ \checkmark  }
+C(x)_{ 0.1 } = \{ \sigma : \sqrt{ \frac{ 5538053.2 }{\chi^2_{4, 0.95  }} } \leq \sigma^2 \leq \sqrt{ \frac{ 5538053.2 }{\chi^2_{4,0.05 }} } \} \textcolor{red}{ \checkmark  }
 $$
 
 In other words,
 $$
-C(x)_{ 0.1 } = \{ \sigma^2: 583319.7784785829 \leq \sigma^2 \leq 7786971.623796679 \} \textcolor{red}{ \checkmark  }
+C(x)_{ 0.1 } = \{ \sigma^2: 583706.9311877042 \leq \sigma^2 \leq 7792139.8818795215 \} \textcolor{red}{ \checkmark  }
 $$
 and
 $$
-C(x)_{ 0.1 }= \sigma : 763.7537420390049 \leq \sigma \leq 2790.514580466599
+C(x)_{ 0.1 }= \sigma : 764.0071538851611 \leq \sigma \leq 2791.4404671924353
 $$
 
 ---
@@ -93,14 +93,14 @@ $$
 
 Since we're working with paired samples, we first obtain the differences:
 $$
-d = \{ 4,8,-4,2,7,7,2,7 \}
+d = \{ 3,5,-3,-2,10,6,1,4 \}
 $$
-Then we calculate $\bar{d}=4.125$ and $s=4.051013982414068$. So our interval is:
+Then we calculate $\bar{d}=3.0$ and $s=4.27617987059879$. So our interval is:
 
 $$
 \begin{aligned}
-C(d)_{  } &= \{ \mu_d : 4.125 - t_{7, 0.95 } \frac{ 4.051013982414068 }{\sqrt{n}} \leq \mu \leq 4.125 + t_{7, 0.95 } \frac{ 4.051013982414068 }{\sqrt{8}}  \} \textcolor{red}{ \checkmark  } \\
-&= \{ \mu_d : 1.4114903066254993 \leq \mu \leq 6.838509693374501 \textcolor{red}{ \checkmark  }\}
+C(d)_{  } &= \{ \mu_d : 3.0 - t_{7, 0.95 } \frac{ 4.27617987059879 }{\sqrt{n}} \leq \mu \leq 3.0 + t_{7, 0.95 } \frac{ 4.27617987059879 }{\sqrt{8}}  \} \textcolor{red}{ \checkmark  } \\
+&= \{ \mu_d : 0.13566638381039597 \leq \mu \leq 5.8643336161896045 \textcolor{red}{ \checkmark  }\}
 \end{aligned}
 $$
 
@@ -120,7 +120,7 @@ $$
 
 For this sample, the interval is:
 $$
-C_{ 0.95 } = \mu^2: 210.54036129224298 \leq \mu^2 \leq 239.93982106034377 \textcolor{red}{ \checkmark  }
+C_{ 0.9 } = \mu^2: 346.80289555030413 \leq \mu^2 \leq 375.4818984974954 \textcolor{red}{ \checkmark  }
 $$
 
 ---
@@ -143,43 +143,43 @@ $$
 
 ## **Question 6**
 
-a) Now $n=4$ and $y_0=\sum x_i = 3$. According to (3.20), a 90 confidence interval for $\lambda$ is:
+a) Now $n=4$ and $y_0=\sum x_i = 6$. According to (3.20), a 99 confidence interval for $\lambda$ is:
 
 $$
 \begin{aligned}
-C(y_0)_{ 0.9 } &= \{ \lambda: \frac{1}{2n} \chi^2_{2y_0, \alpha/2} \leq \lambda \leq \frac{1}{2n} \chi^2_{2(y_0+1),1-\alpha/2}\} \\
-&= \{ \lambda : \frac{1}{8} \chi^2_{ 6,  } \leq \lambda \leq \frac{1}{8} \chi^2_{ 8,  }\} \textcolor{red}{ \checkmark  }\\ 
-&= \{ \lambda : 0.20442286179098834 \leq \lambda \leq 1.9384141319831814 \} \textcolor{red}{ \checkmark  }
+C(y_0)_{ 0.99 } &= \{ \lambda: \frac{1}{2n} \chi^2_{2y_0, \alpha/2} \leq \lambda \leq \frac{1}{2n} \chi^2_{2(y_0+1),1-\alpha/2}\} \\
+&= \{ \lambda : \frac{1}{8} \chi^2_{ 12,  } \leq \lambda \leq \frac{1}{8} \chi^2_{ 14,  }\} \textcolor{red}{ \checkmark  }\\ 
+&= \{ \lambda : 0.3842279547611666 \leq \lambda \leq 3.91491870282441 \} \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
 b) Using the Poisson tables, we want to find $\lambda_1$  so that  
 
-$P[Y \le 3 \mid n\lambda_1] = 0.05$
+$P[Y \le 6 \mid n\lambda_1] = 0.005$
 
-From the available table we see that the closest we can get to the required probability is when  $n\lambda_1 = 0.8$ , i.e.  
+From the available table we see that the closest we can get to the required probability is when  $n\lambda_1 = 1.5$ , i.e.  
 
-$P[Y \le 3 \mid n\lambda_1 = 0.8] = 0.05$
+$P[Y \le 6 \mid n\lambda_1 = 1.5] = 0.005$
 
 Similarly, we want $\lambda_2$ so that  
 
-$P[Y \ge 3 \mid n\lambda_2] = 0.05$
+$P[Y \ge 6 \mid n\lambda_2] = 0.005$
 
 i.e.
 
-$P[Y \le 2 \mid n\lambda_2] = 0.95$
+$P[Y \le 5 \mid n\lambda_2] = 0.995$
 
 and from the tables follows  
 
-$P[Y \le 2 \mid n\lambda_2 = 8.0] = 0.95$
+$P[Y \le 5 \mid n\lambda_2 = 16.0] = 0.995$
 
-So our confidence interval is not 90, but 0.8999974211, and  
+So our confidence interval is not 99, but 0.9900000613, and  
 
 $$
 \begin{aligned}
-C(y_0)_90 &= \{\lambda : 0.8 \le n\lambda \le 8.0 \} \\
-&= \{ \lambda : 0.8 \le 4 \lambda \le 8.0 \} \\
-&= \{ \lambda : 0.2 \le \lambda \le 2.0 \}
+C(y_0)_99 &= \{\lambda : 1.5 \le n\lambda \le 16.0 \} \\
+&= \{ \lambda : 1.5 \le 4 \lambda \le 16.0 \} \\
+&= \{ \lambda : 0.4 \le \lambda \le 4.0 \}
 \end{aligned}
 $$
 

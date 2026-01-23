@@ -15,14 +15,16 @@ tut = Tutorial(
     name="tutorial_9", output_dir="generated_tutorials/tutorial_9", config=conf
 )
 
+np.random.seed(conf.get_tutorial_metadata()['seed'])
+
 
 class Q1Loader(Loader):
     def compute(self, p):
 
         # RANDOMIZED VALS
         # ------
-        confidence_level = 90
-        ci_length = Rational(1, 3)
+        confidence_level = np.random.choice([90, 95, 99])
+        ci_length = np.random.choice([Rational(1, 3), Rational(1, 4), Rational(1, 2)])
         # -----
 
         denominator = ci_length.denominator
@@ -51,9 +53,11 @@ class Q2Loader(Loader):
 
         # RANDOMIZED VALS
         # ------
-        data_list = [320, 210, 260, 2890, 255]
-        confidence_level = 90
-        percentile = 10
+        data_list = np.array([320, 210, 260, 2890, 255])
+        data_list += np.random.randint(-5,5, size=5)
+        data_list = data_list.tolist()
+        confidence_level = np.random.choice([90,95])
+        percentile = np.random.choice([1,5,10])
         # ------
 
         alpha = (100 - confidence_level) / 100
@@ -104,14 +108,16 @@ class Q3Loader(Loader):
         # RANDOMIZED VALS
         # ------
         yield_data = {
-            "A": [85, 86, 55, 94, 85, 92, 78, 75],
-            "B": [81, 78, 59, 92, 78, 85, 76, 68],
+            "A": np.array([85, 86, 55, 94, 85, 92, 78, 75]),
+            "B": np.array([81, 78, 59, 92, 78, 85, 76, 68]),
         }
-        confidence_level = 90
-        alpha = (100 - confidence_level) / 100
+        yield_data['A'] += np.random.randint(-3,3,8)
+        yield_data['B'] += np.random.randint(-3,3,8)
+        confidence_level = np.random.choice([95,90])
         n = 8
         # ------
 
+        alpha = (100 - confidence_level) / 100
         sig = 1 - alpha / 2
         d = np.array(yield_data["A"]) - np.array(yield_data["B"])
         d_mean = np.mean(d)
@@ -136,10 +142,10 @@ class Q4Loader(Loader):
 
         # RANDOMIZED VALS
         # ------
-        num_measurements = 16
-        true_length = 15
-        mean_length = 15
-        confidence_level = 95
+        num_measurements = np.random.randint(12,20)
+        true_length = np.random.randint(12,20)
+        mean_length = num_measurements
+        confidence_level = np.random.choice([90,95,99])
         # ------
 
         alpha = (100 - confidence_level) / 100
@@ -173,8 +179,9 @@ class Q6Loader(Loader):
 
         # RANDOMIZED VALS
         # ------
-        poisson_data = [0, 1, 0, 2]
-        confidence_level = 90
+        poisson_data = np.array([0, 1, 0, 2]) + np.random.randint(0,2,size=4)
+        poisson_data = poisson_data.tolist()
+        confidence_level = np.random.choice([90,95,99])
         # ------
 
         alpha = (100 - confidence_level) / 100

@@ -80,21 +80,21 @@ window.Quarto = {
 
 <section id="question-1" class="level2">
 <h2 class="anchored" data-anchor-id="question-1"><strong>Question 1</strong></h2>
-<p>We have a sample <span class="math inline">\(X_1,\dots,X_n \sim N(\mu,\sigma^2)\)</span> and want to calculate the sample size <span class="math inline">\(n\)</span> to ensure that the <span class="math inline">\(1-\alpha\)</span> confidence interval for <span class="math inline">\(\mu\)</span> has length at most <span class="math inline">\(\frac{\sigma}{ 3 }\)</span>. When <span class="math inline">\(\sigma^2\)</span> is known, the <span class="math inline">\(1-\alpha\)</span> confidence interval for <span class="math inline">\(\mu\)</span> if:</p>
+<p>We have a sample <span class="math inline">\(X_1,\dots,X_n \sim N(\mu,\sigma^2)\)</span> and want to calculate the sample size <span class="math inline">\(n\)</span> to ensure that the <span class="math inline">\(1-\alpha\)</span> confidence interval for <span class="math inline">\(\mu\)</span> has length at most <span class="math inline">\(\frac{\sigma}{ 2 }\)</span>. When <span class="math inline">\(\sigma^2\)</span> is known, the <span class="math inline">\(1-\alpha\)</span> confidence interval for <span class="math inline">\(\mu\)</span> if:</p>
 <p><span class="math display">\[
 C_{1-\alpha}(X)=\left\{\mu :\bar{X} - z_{1-\alpha/2}\,\frac{\sigma}{\sqrt{n}}\le \mu \le\bar{X} + z_{1-\alpha/2}\,\frac{\sigma}{\sqrt{n}}\right\}
 \]</span></p>
-<p>where <span class="math inline">\(z_{1-\alpha/2}=1.6448536269514722\)</span> for <span class="math inline">\(\alpha=0.1\)</span>. Therefore, the length <span class="math inline">\(L\)</span> of the interval is:</p>
+<p>where <span class="math inline">\(z_{1-\alpha/2}=1.959963984540054\)</span> for <span class="math inline">\(\alpha=0.05\)</span>. Therefore, the length <span class="math inline">\(L\)</span> of the interval is:</p>
 <p><span class="math display">\[
 \begin{aligned}
-L &amp;=2 z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \frac{\sigma}{ 3 } \textcolor{red}{ \checkmark  } \\
-&amp;= \sqrt{n} \geq 6 z_{1-\alpha/2} \\
-&amp;= n \geq 36 z^2_{1-\alpha/2} \\
-&amp;= n \geq 36 \times 1.6448536269514722^2 \\
-&amp;= n \geq 97.39956434743486 \textcolor{red}{ \checkmark  }
+L &amp;=2 z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \frac{\sigma}{ 2 } \textcolor{red}{ \checkmark  } \\
+&amp;= \sqrt{n} \geq 4 z_{1-\alpha/2} \\
+&amp;= n \geq 16 z^2_{1-\alpha/2} \\
+&amp;= n \geq 16 \times 1.959963984540054^2 \\
+&amp;= n \geq 61.463341131106006 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
-<p>Because <span class="math inline">\(n\)</span> must be an integer, we have <span class="math inline">\(n \geq 98.0 \textcolor{red}{ \checkmark  }\)</span> to ensure that the <span class="math inline">\(1-\alpha\)</span> confidence interval for <span class="math inline">\(\mu\)</span> has length at most <span class="math inline">\(\frac{\sigma}{ 3 }\)</span>.</p>
+<p>Because <span class="math inline">\(n\)</span> must be an integer, we have <span class="math inline">\(n \geq 62.0 \textcolor{red}{ \checkmark  }\)</span> to ensure that the <span class="math inline">\(1-\alpha\)</span> confidence interval for <span class="math inline">\(\mu\)</span> has length at most <span class="math inline">\(\frac{\sigma}{ 2 }\)</span>.</p>
 <hr>
 </section>
 <section id="question-2" class="level2">
@@ -106,16 +106,16 @@ C(X)=\left\{\mu :\bar{X} - t_{n-1,\,1-\alpha/2}\,\frac{s}{\sqrt{n}}\le \mu \le\b
 </ol>
 <p>For our sample this gives: <span class="math display">\[
 \begin{aligned}
-C(320,210,260,2890,255) &amp;= \{ \mu:  - t_{4,0.1 } \frac{ 1176.2631508297793 }{ \sqrt{ 5 }} \leq \mu \leq  + t_{4, 0.1 } \frac{ 1176.2631508297793 }{ \sqrt{ 5 }} \textcolor{red}{ \checkmark  }\\
-&amp;= \mu: -334.43854444655835 \leq \mu \leq 1908.4385444465584 \textcolor{red}{ \checkmark  }
+C(323,209,258,2890,252) &amp;= \{ \mu:  - t_{4,0.1 } \frac{ 1176.6534324090505 }{ \sqrt{ 5 }} \leq \mu \leq  + t_{4, 0.1 } \frac{ 1176.6534324090505 }{ \sqrt{ 5 }} \textcolor{red}{ \checkmark  }\\
+&amp;= \mu: -335.4106353395472 \leq \mu \leq 1908.210635339547 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
 <ol start="2" type="a">
-<li><p>An estimate of the 10th percentile is <span class="math display">\[
+<li><p>An estimate of the 5th percentile is <span class="math display">\[
 \begin{aligned}
-p_{ 10 } &amp;= \bar{x} + t_{n-1,1-\alpha} \frac{s}{\sqrt{n}} \\
-&amp;=  + t_{4, 0.9 } \frac{ 1176.2631508297793 }{ \sqrt{ 5 }} \\
-&amp;= 787.1197015193264 \textcolor{red}{ \checkmark  }
+p_{ 5 } &amp;= \bar{x} + t_{n-1,1-\alpha} \frac{s}{\sqrt{n}} \\
+&amp;=  + t_{4, 0.95 } \frac{ 1176.6534324090505 }{ \sqrt{ 5 }} \\
+&amp;= 786.4596837800748 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p></li>
 <li><p>We know that: <span class="math display">\[
@@ -130,24 +130,24 @@ C_{1-\alpha}(\sigma)&amp;=\left\{\sigma :\sqrt{\frac{(n-1)S^{2}}{\chi^{2}_{n-1,\
 \]</span></p>
 <p>for our sample this implies:</p>
 <p><span class="math display">\[
-C(x)_{ 0.1 } = \{ \sigma : \sqrt{ \frac{ 5534380.000000001 }{\chi^2_{4, 0.95  }} } \leq \sigma^2 \leq \sqrt{ \frac{ 5534380.000000001 }{\chi^2_{4,0.05 }} } \} \textcolor{red}{ \checkmark  }
+C(x)_{ 0.1 } = \{ \sigma : \sqrt{ \frac{ 5538053.2 }{\chi^2_{4, 0.95  }} } \leq \sigma^2 \leq \sqrt{ \frac{ 5538053.2 }{\chi^2_{4,0.05 }} } \} \textcolor{red}{ \checkmark  }
 \]</span></p>
 <p>In other words, <span class="math display">\[
-C(x)_{ 0.1 } = \{ \sigma^2: 583319.7784785829 \leq \sigma^2 \leq 7786971.623796679 \} \textcolor{red}{ \checkmark  }
+C(x)_{ 0.1 } = \{ \sigma^2: 583706.9311877042 \leq \sigma^2 \leq 7792139.8818795215 \} \textcolor{red}{ \checkmark  }
 \]</span> and <span class="math display">\[
-C(x)_{ 0.1 }= \sigma : 763.7537420390049 \leq \sigma \leq 2790.514580466599
+C(x)_{ 0.1 }= \sigma : 764.0071538851611 \leq \sigma \leq 2791.4404671924353
 \]</span></p>
 <hr>
 </section>
 <section id="question-3" class="level2">
 <h2 class="anchored" data-anchor-id="question-3"><strong>Question 3</strong></h2>
 <p>Since we’re working with paired samples, we first obtain the differences: <span class="math display">\[
-d = \{ 4,8,-4,2,7,7,2,7 \}
-\]</span> Then we calculate <span class="math inline">\(\bar{d}=4.125\)</span> and <span class="math inline">\(s=4.051013982414068\)</span>. So our interval is:</p>
+d = \{ 3,5,-3,-2,10,6,1,4 \}
+\]</span> Then we calculate <span class="math inline">\(\bar{d}=3.0\)</span> and <span class="math inline">\(s=4.27617987059879\)</span>. So our interval is:</p>
 <p><span class="math display">\[
 \begin{aligned}
-C(d)_{  } &amp;= \{ \mu_d : 4.125 - t_{7, 0.95 } \frac{ 4.051013982414068 }{\sqrt{n}} \leq \mu \leq 4.125 + t_{7, 0.95 } \frac{ 4.051013982414068 }{\sqrt{8}}  \} \textcolor{red}{ \checkmark  } \\
-&amp;= \{ \mu_d : 1.4114903066254993 \leq \mu \leq 6.838509693374501 \textcolor{red}{ \checkmark  }\}
+C(d)_{  } &amp;= \{ \mu_d : 3.0 - t_{7, 0.95 } \frac{ 4.27617987059879 }{\sqrt{n}} \leq \mu \leq 3.0 + t_{7, 0.95 } \frac{ 4.27617987059879 }{\sqrt{8}}  \} \textcolor{red}{ \checkmark  } \\
+&amp;= \{ \mu_d : 0.13566638381039597 \leq \mu \leq 5.8643336161896045 \textcolor{red}{ \checkmark  }\}
 \end{aligned}
 \]</span></p>
 <hr>
@@ -161,7 +161,7 @@ C_{1-\alpha}(x) = \{ \mu: \bar{x}-z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \m
 C_{1-\alpha}(x) = \{ \mu: \big[\bar{x}-z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}}\big]^2 \leq \mu^2 \leq \big[\bar{x}+z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}}\big]^2 \}
 \]</span></p>
 <p>For this sample, the interval is: <span class="math display">\[
-C_{ 0.95 } = \mu^2: 210.54036129224298 \leq \mu^2 \leq 239.93982106034377 \textcolor{red}{ \checkmark  }
+C_{ 0.9 } = \mu^2: 346.80289555030413 \leq \mu^2 \leq 375.4818984974954 \textcolor{red}{ \checkmark  }
 \]</span></p>
 <hr>
 </section>
@@ -181,33 +181,33 @@ C_{ 0.95 } = \mu^2: 210.54036129224298 \leq \mu^2 \leq 239.93982106034377 \textc
 <section id="question-6" class="level2">
 <h2 class="anchored" data-anchor-id="question-6"><strong>Question 6</strong></h2>
 <ol type="a">
-<li>Now <span class="math inline">\(n=4\)</span> and <span class="math inline">\(y_0=\sum x_i = 3\)</span>. According to (3.20), a 90 confidence interval for <span class="math inline">\(\lambda\)</span> is:</li>
+<li>Now <span class="math inline">\(n=4\)</span> and <span class="math inline">\(y_0=\sum x_i = 6\)</span>. According to (3.20), a 99 confidence interval for <span class="math inline">\(\lambda\)</span> is:</li>
 </ol>
 <p><span class="math display">\[
 \begin{aligned}
-C(y_0)_{ 0.9 } &amp;= \{ \lambda: \frac{1}{2n} \chi^2_{2y_0, \alpha/2} \leq \lambda \leq \frac{1}{2n} \chi^2_{2(y_0+1),1-\alpha/2}\} \\
-&amp;= \{ \lambda : \frac{1}{8} \chi^2_{ 6,  } \leq \lambda \leq \frac{1}{8} \chi^2_{ 8,  }\} \textcolor{red}{ \checkmark  }\\
-&amp;= \{ \lambda : 0.20442286179098834 \leq \lambda \leq 1.9384141319831814 \} \textcolor{red}{ \checkmark  }
+C(y_0)_{ 0.99 } &amp;= \{ \lambda: \frac{1}{2n} \chi^2_{2y_0, \alpha/2} \leq \lambda \leq \frac{1}{2n} \chi^2_{2(y_0+1),1-\alpha/2}\} \\
+&amp;= \{ \lambda : \frac{1}{8} \chi^2_{ 12,  } \leq \lambda \leq \frac{1}{8} \chi^2_{ 14,  }\} \textcolor{red}{ \checkmark  }\\
+&amp;= \{ \lambda : 0.3842279547611666 \leq \lambda \leq 3.91491870282441 \} \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
 <ol start="2" type="a">
 <li>Using the Poisson tables, we want to find <span class="math inline">\(\lambda_1\)</span> so that</li>
 </ol>
-<p><span class="math inline">\(P[Y \le 3 \mid n\lambda_1] = 0.05\)</span></p>
-<p>From the available table we see that the closest we can get to the required probability is when <span class="math inline">\(n\lambda_1 = 0.8\)</span> , i.e.&nbsp;</p>
-<p><span class="math inline">\(P[Y \le 3 \mid n\lambda_1 = 0.8] = 0.05\)</span></p>
+<p><span class="math inline">\(P[Y \le 6 \mid n\lambda_1] = 0.005\)</span></p>
+<p>From the available table we see that the closest we can get to the required probability is when <span class="math inline">\(n\lambda_1 = 1.5\)</span> , i.e.&nbsp;</p>
+<p><span class="math inline">\(P[Y \le 6 \mid n\lambda_1 = 1.5] = 0.005\)</span></p>
 <p>Similarly, we want <span class="math inline">\(\lambda_2\)</span> so that</p>
-<p><span class="math inline">\(P[Y \ge 3 \mid n\lambda_2] = 0.05\)</span></p>
+<p><span class="math inline">\(P[Y \ge 6 \mid n\lambda_2] = 0.005\)</span></p>
 <p>i.e.</p>
-<p><span class="math inline">\(P[Y \le 2 \mid n\lambda_2] = 0.95\)</span></p>
+<p><span class="math inline">\(P[Y \le 5 \mid n\lambda_2] = 0.995\)</span></p>
 <p>and from the tables follows</p>
-<p><span class="math inline">\(P[Y \le 2 \mid n\lambda_2 = 8.0] = 0.95\)</span></p>
-<p>So our confidence interval is not 90, but 0.8999974211, and</p>
+<p><span class="math inline">\(P[Y \le 5 \mid n\lambda_2 = 16.0] = 0.995\)</span></p>
+<p>So our confidence interval is not 99, but 0.9900000613, and</p>
 <p><span class="math display">\[
 \begin{aligned}
-C(y_0)_90 &amp;= \{\lambda : 0.8 \le n\lambda \le 8.0 \} \\
-&amp;= \{ \lambda : 0.8 \le 4 \lambda \le 8.0 \} \\
-&amp;= \{ \lambda : 0.2 \le \lambda \le 2.0 \}
+C(y_0)_99 &amp;= \{\lambda : 1.5 \le n\lambda \le 16.0 \} \\
+&amp;= \{ \lambda : 1.5 \le 4 \lambda \le 16.0 \} \\
+&amp;= \{ \lambda : 0.4 \le \lambda \le 4.0 \}
 \end{aligned}
 \]</span></p>
 <hr>
