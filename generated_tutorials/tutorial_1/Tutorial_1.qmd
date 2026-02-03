@@ -1,16 +1,17 @@
 ---
 format: pdf
 ---
-\begin{center}
-{\Large \textbf{ University of the Free State }}\\[0.3cm]
-{\large adsadsklfasd }\\[0.2cm]
-{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
+### STSM3714 - Statistical Power and Hypothesis Testing - Due: 22 March 2026
 
-\textbf{Due date:} 22 March 2026\\
-\textbf{Available marks:} 50
-\end{center}
+- Start working on the tutorials before the tutorial period.
+- The tutorial session will be held 14:10-17:00 in Modlec Lab B4. 
+- Attend the tutorial from the start i.e. 14:10 (or 16:10 for those with clashes), as the student assistants may leave when the last student leaves. (If you finish the tutorial at home and have no questions to ask, then you can just hand your tutorial in at 14:10 at the tutorial session and then leave.) 
+- Hand your completed tutorial in to the student assistant before the end of the tutorial session. 
 
-\vspace{0.5cm}#### **Question 1**
+
+---
+
+#### **Question 1**
 
 Suppose that $(X_1, \dots, X_{ 22 })$ form a random sample from a **normal distribution** $N(\mu, 4)$. The hypotheses are:
 

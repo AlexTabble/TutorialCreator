@@ -2,12 +2,12 @@
 format: pdf
 ---
 \begin{center}
-{\Large \textbf{ UFS }}\\[0.3cm]
-{\large Department of Testing  }\\[0.2cm]
-{\large \textbf{ STSM3714 -- A test }}\\[0.3cm]
+{\Large \textbf{ University of the Free State }}\\[0.3cm]
+{\large Department of Statistics }\\[0.2cm]
+{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
 
 \textbf{Due date:} 22 March 2026\\
-\textbf{Available marks:} 40
+\textbf{Available marks:} 69
 \end{center}
 
 \vspace{0.5cm}## **Section A**

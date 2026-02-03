@@ -44,15 +44,6 @@ with st.container():
         selected_seed = st.text_input("Seed", value=seed["seed"])
         selected_meta.cfg.set_seed(seed=int(selected_seed))
 
-        selected_folder_path = st.session_state.get("folder_path", None)
-        folder_select_button = st.button("Select Folder")
-        if folder_select_button:
-            selected_folder_path = select_folder()
-            st.session_state.folder_path = selected_folder_path
-
-        if selected_folder_path:
-            selected_meta.tut.output_dir = selected_folder_path
-            st.write(selected_meta.tut.output_dir)
 
         def render_click() -> None:
 
@@ -98,3 +89,4 @@ with st.container():
         with col2.container():
 
             st.write(selected_meta.cfg.get_tutorial_header())
+            st.write(selected_meta.cfg.get_tutorial_metadata())
