@@ -1,8 +1,7 @@
 import math
-from os.path import join
 from pathlib import Path
-import numpy as np
 
+import numpy as np
 from scipy.stats import norm
 from sympy import Rational, integrate, latex, parse_expr, simplify, solve, symbols
 
@@ -10,41 +9,43 @@ from tutorialcreator.question import Loader
 from tutorialcreator.tutorial import Tutorial
 from tutorialcreator.tutorialconfig import TutorialConfig
 
-
 tut_one_conf = TutorialConfig(
-    config_path=Path("tutorial_code")/"tutorial_1"/"config.yaml",
+    config_path=Path("tutorial_code") / 'STSM3714'/"tutorial_1" / "config.yaml",
     header_template_path="tut_header.tex",
 )
 
 tut_one = Tutorial(
-    name="Tutorial_1", output_dir=Path("generated_tutorials")/"tutorial_1", config=tut_one_conf
+    name="Tutorial_1",
+    output_dir=Path("generated_tutorials") / "tutorial_1",
+    config=tut_one_conf,
 )
 
-np.random.seed(tut_one_conf.get_tutorial_metadata()['seed'])
+np.random.seed(tut_one_conf.get_tutorial_metadata()["seed"])
+
 
 class Q1Loader(Loader):
 
     def __init__(self):
-        self.n = np.random.randint(16,36)
+        self.n = np.random.randint(16, 36)
 
-        self.hvalue = np.random.randint(2,5)
+        self.hvalue = np.random.randint(2, 5)
 
-        mu_b = 1.6 - np.round(np.random.uniform(0.1,0.5),1)
+        mu_b = 1.6 - np.round(np.random.uniform(0.1, 0.5), 1)
         self.mu_b = np.float32(mu_b)
 
-        mu_c = 2.2 + np.round(np.random.uniform(0.1,0.5),1)
+        mu_c = 2.2 + np.round(np.random.uniform(0.1, 0.5), 1)
         self.mu_c = np.float32(mu_c)
 
-        self.crit_region = -np.round(np.random.uniform(0.2,0.3),2)
-    
+        self.crit_region = -np.round(np.random.uniform(0.2, 0.3), 2)
+
     def compute(self, params):
 
         return {
-            'n' : self.n,
-            'hvalue' : self.hvalue,
-            'mu_b' : self.mu_b,
-            'mu_c' : self.mu_c,
-            'crit_region' : self.crit_region,
+            "n": self.n,
+            "hvalue": self.hvalue,
+            "mu_b": self.mu_b,
+            "mu_c": self.mu_c,
+            "crit_region": self.crit_region,
             "sqrt_n": round(math.sqrt(self.n), 3),
             "sqrt_variance": round(math.sqrt(params["variance"]), 3),
             "x_divdom": round(self.xdivdom(params), 3),
@@ -79,30 +80,23 @@ class Q1Loader(Loader):
         return 1 - norm.cdf(self.mu_c_input(params))
 
 
-
 class Q2Loader(Loader):
 
     def compute(self, params):
 
-        htest_uniform = np.random.randint(2,5)
-        yn_crit_reg = 2.8 -np.random.uniform(0.1,0.5)
+        htest_uniform = np.random.randint(2, 5)
+        yn_crit_reg = 2.8 - np.random.uniform(0.1, 0.5)
 
-        return {
-            'htest_uniform' : htest_uniform,
-            'yn_crit_reg' : round(yn_crit_reg,1)
-        }
+        return {"htest_uniform": htest_uniform, "yn_crit_reg": round(yn_crit_reg, 1)}
 
 
 class Q3Loader(Loader):
 
     def compute(self, params):
-        hvalue = np.random.randint(2,5)
-        y_crit = 2.6 - np.random.uniform(0.1,0.5)
+        hvalue = np.random.randint(2, 5)
+        y_crit = 2.6 - np.random.uniform(0.1, 0.5)
 
-        return {
-            'hvalue' : hvalue,
-            'y_crit' : round(y_crit,1)
-        }
+        return {"hvalue": hvalue, "y_crit": round(y_crit, 1)}
 
     def latex_pdf(self, params) -> str:
         x = symbols("x")
@@ -116,18 +110,18 @@ class Q3Loader(Loader):
 class Q4Loader(Loader):
 
     def __init__(self):
-        self.theta_1 = np.random.randint(1,4)
-        self.alpha_coeff = np.random.randint(1,5)
-        self.beta_coeff = np.random.randint(1,5)
-        self.alpha_max = round(np.random.uniform(0.05,0.35),1)
-        
+        self.theta_1 = np.random.randint(1, 4)
+        self.alpha_coeff = np.random.randint(1, 5)
+        self.beta_coeff = np.random.randint(1, 5)
+        self.alpha_max = round(np.random.uniform(0.05, 0.35), 1)
+
     def compute(self, params):
 
         return {
-            'theta_1' : self.theta_1,
-            'alpha_coeff' : self.alpha_coeff,
-            'beta_coeff' : self.beta_coeff,
-            'alpha_max' : self.alpha_max,
+            "theta_1": self.theta_1,
+            "alpha_coeff": self.alpha_coeff,
+            "beta_coeff": self.beta_coeff,
+            "alpha_max": self.alpha_max,
             "lr_denom": latex(self.get_lr_denom(params)),
             "lr_result": latex(round(self.get_lr_result(params), 3)),
             "alpha_val": round(self.get_alpha_val(params), 3),
@@ -200,14 +194,28 @@ class Q4Loader(Loader):
 TUT_ROOT = Path("tutorial_1")
 
 questions = [
-    ("Q1", TUT_ROOT / "q1_normal_dist_htest.md", TUT_ROOT / "q1_normal_dist_htest_memo.md", Q1Loader()),
-    ("Q2", TUT_ROOT / "q2_powerfunc_uniform.md", TUT_ROOT / "q2_powerfunc_uniform_memo.md", Q2Loader()),
-    ("Q3", TUT_ROOT / "q3_powerfunc_dist.md", TUT_ROOT / "q3_powerfunc_dist_memo.md", Q3Loader()),
+    (
+        "Q1",
+        TUT_ROOT / "q1_normal_dist_htest.md",
+        TUT_ROOT / "q1_normal_dist_htest_memo.md",
+        Q1Loader(),
+    ),
+    (
+        "Q2",
+        TUT_ROOT / "q2_powerfunc_uniform.md",
+        TUT_ROOT / "q2_powerfunc_uniform_memo.md",
+        Q2Loader(),
+    ),
+    (
+        "Q3",
+        TUT_ROOT / "q3_powerfunc_dist.md",
+        TUT_ROOT / "q3_powerfunc_dist_memo.md",
+        Q3Loader(),
+    ),
     ("Q4", TUT_ROOT / "q4_density.md", TUT_ROOT / "q4_density_memo.md", Q4Loader()),
 ]
 
 tut_one.add_questions(questions)
-tut_one.render()
-tut_one.render_docx()
+# tut_one.render()
+# tut_one.render_docx()
 tut_one.preview()
-

@@ -26,3 +26,18 @@ class TutorialConfig:
 
     def get_tutorial_header(self) -> dict:
         return self.__conf.get("tutorial")["header"]
+
+    def get_config(self) -> dict:
+        return self.__conf
+
+    def set_seed(self,seed=42) -> None:
+        metadata = self.__conf.get('tutorial')['metadata']
+        metadata['seed'] = seed
+
+    def set_header(self,**kwargs) -> None:
+        for key,value in kwargs.items():
+            if self.__conf['tutorial']['header'].get(key) is None:
+                continue
+            
+            self.__conf.get('tutorial')['header'][key] = value
+            print(self.__conf.get('tutorial')['header'][key])

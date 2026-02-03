@@ -90,18 +90,18 @@ H_1 &amp;: \mu \neq \mu_1  \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span> or <span class="math display">\[
 \begin{aligned}
-H_0 &amp;: \mu = 1260\\
-H_1 &amp;: \mu \neq 1260
+H_0 &amp;: \mu = 1280\\
+H_1 &amp;: \mu \neq 1280
 \end{aligned}
 \]</span></p>
 <p>Let <span class="math inline">\(t=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}\)</span>. Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(|t| \geq t_{n-1, 1-\alpha/2}\)</span>.</p>
-<p>n = 5, <span class="math inline">\(\mu_0 = 1260\)</span>, <span class="math inline">\(\bar{x}=1274.6\)</span>, <span class="math inline">\(s^2=18.3\)</span></p>
+<p>n = 5, <span class="math inline">\(\mu_0 = 1280\)</span>, <span class="math inline">\(\bar{x}=1274.4\)</span>, <span class="math inline">\(s^2=51.3\)</span></p>
 <p><span class="math display">\[
-|t| = \left| \frac{ 1274.6 - 1260 }{ \sqrt{ 18.3 } / \sqrt{ 5 }}  \right| = 7.6315 \textcolor{red}{ \checkmark  }
+|t| = \left| \frac{ 1274.4 - 1280 }{ \sqrt{ 51.3 } / \sqrt{ 5 }}  \right| = 1.7483 \textcolor{red}{ \checkmark  }
 \]</span></p>
-<p><span class="math inline">\(t_{ 4, 0.1 } = 2.1318 \textcolor{red}{ \checkmark  }\)</span></p>
-<p>Reject <span class="math inline">\(H_0\)</span> <span class="math inline">\(\textcolor{red}{ \checkmark  }\)</span></p>
-<p>At a 10% significance level, we have sufficient evidence to say that the mean <span class="math inline">\(\mu\)</span> is is not to the published value of 1260</p>
+<p><span class="math inline">\(t_{ 4, 0.05 } = 2.1318 \textcolor{red}{ \checkmark  }\)</span></p>
+<p>Do not reject <span class="math inline">\(H_0\)</span> <span class="math inline">\(\textcolor{red}{ \checkmark  }\)</span></p>
+<p>At a 10% significance level, we have sufficient evidence to say that the mean <span class="math inline">\(\mu\)</span> is is to the published value of 1280</p>
 <ol start="2" type="a">
 <li>This is the situation of exercise 1 of chapter 2 <span class="math display">\[
 \begin{aligned}
@@ -119,8 +119,8 @@ H_1 &amp;: \sigma^2 &gt; 25
 U = \frac{ \sum (x_i - \bar{x})^2}{\sigma_0^2} = \frac{(n-1)s^2}{\sigma_0^2}
 \]</span></p>
 <p>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(U &gt; \chi^2_{n-1, 1-\alpha/2}\)</span></p>
-<p>n = 5, <span class="math inline">\(\sigma_0^2 = 25\)</span>, <span class="math inline">\(s^2=18.3\)</span></p>
-<p><span class="math inline">\(U= \frac{ 73.2 }{ 25 } = 2.928 \textcolor{red}{ \checkmark  }\)</span></p>
+<p>n = 5, <span class="math inline">\(\sigma_0^2 = 25\)</span>, <span class="math inline">\(s^2=51.3\)</span></p>
+<p><span class="math inline">\(U= \frac{ 205.2 }{ 25 } = 8.208 \textcolor{red}{ \checkmark  }\)</span></p>
 <p><span class="math inline">\(\chi^2_{ 5, 0.95 }= 9.4877 \textcolor{red}{ \checkmark  }\)</span></p>
 <p>Do not reject <span class="math inline">\(H_0\)</span> <span class="math inline">\(\textcolor{red}{ \checkmark  }\)</span></p>
 <p>At a 10% significance level, we have sufficient evidence to say that his measurements do not have a standard deviation of 5 degrees or less <span class="math inline">\(\textcolor{red}{ \checkmark  }\)</span></p>
@@ -130,26 +130,26 @@ U = \frac{ \sum (x_i - \bar{x})^2}{\sigma_0^2} = \frac{(n-1)s^2}{\sigma_0^2}
 <ol type="a">
 <li>This is the situation of ch2 exercise 9 <span class="math display">\[
 \begin{aligned}
-H_0 &amp;: \theta \leq 3 \\
-H_1 &amp;: \theta &gt; 3 \textcolor{red}{ \checkmark  }
+H_0 &amp;: \theta \leq 4 \\
+H_1 &amp;: \theta &gt; 4 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></li>
 </ol>
 <p>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(y_1 \geq \frac{\theta_0}{\alpha^{ \frac{1}{2n} }} \textcolor{red}{ \checkmark  }\)</span></p>
-<p><span class="math inline">\(y_1 = Min(x_i) = 3.9 \textcolor{red}{ \checkmark  }\)</span></p>
-<p><span class="math inline">\(\theta_0 = 3,n=9\)</span></p>
+<p><span class="math inline">\(y_1 = Min(x_i) = 3.5 \textcolor{red}{ \checkmark  }\)</span></p>
+<p><span class="math inline">\(\theta_0 = 4,n=9\)</span></p>
 <p><span class="math display">\[
-\frac{\theta_0}{\alpha^{\frac{1}{2n}}} = \frac{ 3 }{ 0.01^{\frac{1}{ 18} } }= 3.8746
+\frac{\theta_0}{\alpha^{\frac{1}{2n}}} = \frac{ 4 }{ 0.01^{\frac{1}{ 18} } }= 5.1662
 \]</span></p>
-<p>Reject <span class="math inline">\(H_0\)</span> <span class="math inline">\(\textcolor{red}{ \checkmark  }\)</span></p>
-<p>At a 1% significance level, we have sufficient evidence to say that <span class="math inline">\(\theta\)</span> is not greater than than 3 <span class="math inline">\(\textcolor{red}{ \checkmark  }\)</span></p>
+<p>Do not reject <span class="math inline">\(H_0\)</span> <span class="math inline">\(\textcolor{red}{ \checkmark  }\)</span></p>
+<p>At a 1% significance level, we have sufficient evidence to say that <span class="math inline">\(\theta\)</span> is greater than than 4 <span class="math inline">\(\textcolor{red}{ \checkmark  }\)</span></p>
 <ol start="2" type="a">
 <li>In ch2 exercise 9 we also found the power function, which is the probability of rejecting <span class="math inline">\(H_0\)</span> as a function of <span class="math inline">\(\theta\)</span>.</li>
 </ol>
 <p><span class="math display">\[
 \begin{aligned}
-\pi(\theta) &amp;= \alpha (\theta/\theta_0)^{2n}=0.01(\theta/3)^{ 18 } \\
-\pi(2.6999999999999997) &amp;= 0.01(2.6999999999999997 / 3)^{ 18 } = 0.0015
+\pi(\theta) &amp;= \alpha (\theta/\theta_0)^{2n}=0.01(\theta/4)^{ 18 } \\
+\pi(2.6999999999999997) &amp;= 0.01(2.6999999999999997 / 4)^{ 18 } = 0.0
 \end{aligned}
 \]</span></p>
 <hr>
@@ -164,9 +164,9 @@ H_0 &amp;: \theta = \mu \text{ vs } H_1: \theta \neq \mu \text{ as in ch2 exerci
 \end{aligned}
 \]</span></p>
 <p>Let <span class="math inline">\(t= \frac{\sum x_i}{(\sum x_i + \sum y_i)} \textcolor{red}{ \checkmark  }\)</span></p>
-<p>t = <span class="math inline">\(\frac{ 81.9 }{ 81.9 + 94.6 } = 0.464\)</span></p>
+<p>t = <span class="math inline">\(\frac{ 79.9 }{ 79.9 + 94.6 } = 0.4579\)</span></p>
 <p>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(t&lt;Beta(n,m)_{\alpha/2}\)</span> or <span class="math inline">\(t &gt; Beta(n,m)_{1-\alpha/2} \textcolor{red}{ \checkmark  }\)</span></p>
-<p><span class="math inline">\(Beta(6, 7)_{ 0.1  }=0.2882 \textcolor{red}{ \checkmark  }\)</span> <span class="math inline">\(Beta(6, 7)_{1- 0.1 }=0.6377 \textcolor{red}{ \checkmark  }\)</span></p>
+<p><span class="math inline">\(Beta(6, 7)_{ 0.05  }=0.2453 \textcolor{red}{ \checkmark  }\)</span> <span class="math inline">\(Beta(6, 7)_{1- 0.05 }=0.6848 \textcolor{red}{ \checkmark  }\)</span></p>
 <p>UNDEFINED</p>
 <p>At 10% significance level, we have UNDEFINED to say that the variance of the two populations are not equal <span class="math inline">\(\textcolor{red}{ \checkmark  }\)</span></p>
 <hr>
@@ -186,11 +186,11 @@ H_1 &amp;: \mu_1 \neq \mu_2 \textcolor{red}{ \checkmark  }
 \]</span></p>
 <p>Let <span class="math inline">\(t=\frac{\bar{d}-0}{s_d / \sqrt{n}}\)</span>. Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(|t| &gt; t_{n-1, 1-\alpha/2} \textcolor{red}{ \checkmark  }\)</span></p>
 <p><span class="math display">\[
-|t| = \frac{ 2.58 - 0}{ 5.02 / \sqrt{ 12 }} = 1.7835811170123397 \textcolor{red}{ \checkmark  }
+|t| = \frac{ 4.33 - 0}{ 4.71 / \sqrt{ 9 }} = 2.7588139204551347 \textcolor{red}{ \checkmark  }
 \]</span></p>
-<p><span class="math inline">\(t_{ 11, 0.95 }=1.7835811170123397\)</span></p>
-<p>Do not reject <span class="math inline">\(H_0\)</span></p>
-<p>At a 5% significance level, there is Insufficient evidence to say that the mean for drug A is not equal to the mean of drug B</p>
+<p><span class="math inline">\(t_{ 8, 0.95 }=2.3892029394282885\)</span></p>
+<p>Reject <span class="math inline">\(H_0\)</span></p>
+<p>At a 5% significance level, there is Sufficient evidence to say that the mean for drug A is not equal to the mean of drug B</p>
 <ol start="2" type="a">
 <li><ol start="2" type="i">
 <li></li>
@@ -209,18 +209,18 @@ t = \frac{ \bar{x} - \bar{y}}{\sqrt{\frac{1}{n}+\frac{1}{m}} s_p}
 <p><span class="math display">\[
 \begin{aligned}
 s_p^2 &amp;= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
-&amp;= 13.49621212121212
+&amp;= 11.420454545454547
 \end{aligned}
 \]</span></p>
 <p><span class="math display">\[
 \begin{aligned}
-|t| &amp;= \frac{|4.0 - 1.4166666666666667|}{\sqrt{(\frac{1}{ 12 }+\frac{1}{ 12 }) 13.49621212121212}} \\
-&amp;= 1.7224640221069158
+|t| &amp;= \frac{|4.75 - 1.5|}{\sqrt{(\frac{1}{ 9 }+\frac{1}{ 9 }) 11.420454545454547}} \\
+&amp;= 2.0400838107788055
 \end{aligned}
 \]</span></p>
-<p><span class="math inline">\(t_{ 22, 0.975 } = 1.7224638867462803\)</span></p>
-<p>Reject <span class="math inline">\(H_0\)</span></p>
-<p>At a 5% significane level there is Sufficient evidence to say that the mean for drug A is nog equal to the mean of drug B</p>
+<p><span class="math inline">\(t_{ 16, 0.975 } = 2.3556854058518266\)</span></p>
+<p>Do not reject <span class="math inline">\(H_0\)</span></p>
+<p>At a 5% significane level there is Insufficient evidence to say that the mean for drug A is nog equal to the mean of drug B</p>
 <p>((ii))</p>
 <table class="caption-top table">
 <colgroup>
@@ -242,30 +242,30 @@ s_p^2 &amp;= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
 <tbody>
 <tr class="odd">
 <td>Test statistic</td>
-<td>1.7836</td>
-<td>1.7225</td>
-<td>1.7225</td>
-<td>6.364</td>
+<td>2.7588</td>
+<td>2.0401</td>
+<td>2.3557</td>
+<td>6.1237</td>
 </tr>
 <tr class="even">
 <td>Critical value</td>
-<td>1.7836</td>
-<td>1.7225</td>
-<td>2.0742</td>
+<td>2.3892</td>
+<td>2.3557</td>
+<td>2.092</td>
 <td>1.96</td>
 </tr>
 <tr class="odd">
 <td>P-value</td>
-<td>0.1021</td>
-<td>0.099</td>
-<td>0.0991</td>
+<td>0.0359</td>
+<td>0.0278</td>
+<td>0.0293</td>
 <td>0.0</td>
 </tr>
 <tr class="even">
 <td>Reject <span class="math inline">\(H_0\)</span>?</td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
 <td>No</td>
 </tr>
 </tbody>

@@ -3,7 +3,7 @@ format: pdf
 ---
 \begin{center}
 {\Large \textbf{ University of the Free State }}\\[0.3cm]
-{\large Department of Statistics }\\[0.2cm]
+{\large adsadsklfasd }\\[0.2cm]
 {\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
 
 \textbf{Due date:} 22 March 2026\\
@@ -102,8 +102,5 @@ $$
 
 1. Determine a test for which the value of $3 \alpha + 3\beta$ is minimized, and find that minimum value.  
 2. Find a test $\Gamma^*$ for which $\alpha^* \le 0.1$ and $\beta^*$ is minimized. What is the power of this test?
-
-This is some test text with bad params: UNDEFINED and UNDEFINED
-
 
 ---

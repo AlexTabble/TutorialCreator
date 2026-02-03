@@ -3,7 +3,7 @@ format: pdf
 ---
 \begin{center}
 {\Large \textbf{ University of the Free State }}\\[0.3cm]
-{\large Department of Statistics }\\[0.2cm]
+{\large adsadsklfasd }\\[0.2cm]
 {\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
 
 \textbf{Due date:} 22 March 2026\\
@@ -46,9 +46,8 @@ $$
 \end{aligned}
 $$
 
-:::{.callout-note}
+**Note**
  $\Phi(\cdot)$ can be obtained from the standard normal table or with `=NORM.S.DIST(..., TRUE)` in Excel.
-:::
 
 ---
 

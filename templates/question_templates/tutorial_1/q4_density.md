@@ -17,6 +17,3 @@ $$
 
 1. Determine a test for which the value of ${{alpha_coeff}} \alpha + {{beta_coeff}}\beta$ is minimized, and find that minimum value.  
 2. Find a test $\Gamma^*$ for which $\alpha^* \le {{alpha_max}}$ and $\beta^*$ is minimized. What is the power of this test?
-
-This is some test text with bad params: {{param1 or u}} and {{param2 or u}}
-

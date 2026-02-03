@@ -223,8 +223,12 @@ X_i \sim Bernoulli(p), i=1, \dots, n \text{ and } X= \sum X_i \sim Bernoulli(n,p
 <p>So let <span class="math inline">\(h(p)=p(1-p)=p-p^2\)</span>, then <span class="math inline">\(h'(p)=1-2p \textcolor{red}{ \checkmark  }\)</span></p>
 <p><span class="math display">\[
 \begin{aligned}
-ln(L(\theta | x)) &amp;= \sum x_i ln(p)+ (n-\sum x_i)ln(1-p) \\
-&amp;= \frac{n \hat{p}}{p} - \frac{n(1-\hat{p})}{1-p} - \frac{\partial^2}{\partial^2 p^2}
+ln(L(\theta | x)) &amp;=  \sum x_i ln(p) + (n - \sum x_i) ln(1-p) \\
+&amp;= n\hat{y}ln(np)+n(1-\hat{p})ln(1-p) \\
+\frac{\partial}{\partial p} &amp;= \frac{n\hat{p}}{p} - \frac{n(1-\hat{p})}{1-p} \\
+\frac{\partial^2}{\partial^2 p} ln(L(\theta | x)) &amp;= \frac{n\hat{p}}{p^2} + \frac{n(1-\hat{p})}{(1-p)^2} \\
+-\frac{\partial^2}{\partial p^2} ln(L(\theta|x)) |_{p=\hat{p}} &amp;= \frac{n}{\hat{p}} + \frac{n}{1-\hat{p}} \\
+&amp;= \frac{n}{\hat{p}(1-\hat{p})}
 \end{aligned}
 \]</span></p>
 <p><span class="math display">\[

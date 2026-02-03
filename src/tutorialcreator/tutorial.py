@@ -5,7 +5,7 @@ from os.path import join
 from pathlib import Path
 from typing import Optional
 
-from jinja2 import DebugUndefined, Environment
+from jinja2 import Environment
 from jinja2.loaders import FileSystemLoader
 
 from .loader import Loader

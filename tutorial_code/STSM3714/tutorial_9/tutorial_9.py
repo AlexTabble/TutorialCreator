@@ -7,7 +7,7 @@ from sympy import Rational
 from tutorialcreator import Loader, Tutorial, TutorialConfig
 
 conf = TutorialConfig(
-    config_path="tutorial_code/tutorial_9/config.yaml",
+    config_path=Path("tutorial_code")/'STSM3714'/"tutorial_9"/"config.yaml",
     header_template_path="tut_header.tex",
 )
 
