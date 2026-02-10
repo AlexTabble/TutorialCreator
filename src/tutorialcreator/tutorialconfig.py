@@ -1,10 +1,12 @@
 import yaml
+from pathlib import Path
+import numpy as np
 
 class TutorialConfig:
 
-    def __init__(self, config_path: str, header_template_path: str):
+    def __init__(self, config_path: str|Path, header_template_path: str):
 
-        self.path = config_path
+        self.path :str|Path = config_path
         self.__conf: dict = self.__load()
         self.header_template = header_template_path
 
@@ -19,25 +21,25 @@ class TutorialConfig:
         return params
 
     def get_tutorial_yaml(self) -> dict:
-        return self.__conf.get("tutorial")["yaml"]
+        return self.__conf["tutorial"]["yaml"]
 
     def get_tutorial_metadata(self) -> dict:
-        return self.__conf.get("tutorial")["metadata"]
+        return self.__conf["tutorial"]["metadata"]
 
     def get_tutorial_header(self) -> dict:
-        return self.__conf.get("tutorial")["header"]
+        return self.__conf["tutorial"]["header"]
 
     def get_config(self) -> dict:
         return self.__conf
 
     def set_seed(self,seed=42) -> None:
-        metadata = self.__conf.get('tutorial')['metadata']
+        metadata = self.__conf['tutorial']['metadata']
         metadata['seed'] = seed
+        np.random.seed(seed)
+        
 
     def set_header(self,**kwargs) -> None:
         for key,value in kwargs.items():
             if self.__conf['tutorial']['header'].get(key) is None:
                 continue
-            
-            self.__conf.get('tutorial')['header'][key] = value
-            print(self.__conf.get('tutorial')['header'][key])
+            self.__conf['tutorial']['header'][key] = value

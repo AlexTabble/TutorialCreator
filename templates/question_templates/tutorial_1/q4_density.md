@@ -3,7 +3,7 @@
 Let $X$ be a single observation from the density:
 
 $$
-f(x | \theta) = {{theta_coeff}} \theta +1 - \theta, \quad 0 \le x \le 1 
+f(x | \theta) = {{theta_coeff}} \theta x +1 - \theta, \quad 0 \le x \le 1 
 $$
 
 where ${{theta_0}} \le \theta \le {{theta_1}}$.

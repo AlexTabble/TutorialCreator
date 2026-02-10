@@ -9,7 +9,7 @@ $$
 Consider the test procedure with critical region:
 
 $$
-\bar{X} > {{crit_region}}
+\bar{X} < {{crit_region}}
 $$
 
 1. Find the **power function** of this test.  

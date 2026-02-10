@@ -134,7 +134,7 @@ class Tutorial:
         webbrowser.open_new_tab(str(self.tut_path).replace(".qmd", ".html"))
         webbrowser.open_new_tab(str(self.memo_path).replace(".qmd", ".html"))
 
-    def add_questions(self, questions: list[tuple[str, str, str, Loader]]) -> None:
+    def add_questions(self, questions: list[tuple[str, str|Path, str|Path, Loader]]) -> None:
 
         for qid, question_template, memo_template, loader in questions:
             q = Question(

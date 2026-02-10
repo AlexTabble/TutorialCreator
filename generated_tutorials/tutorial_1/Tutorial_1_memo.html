@@ -78,8 +78,8 @@ window.Quarto = {
 
 
 
-<section id="stsm3714---statistical-power-and-hypothesis-testing---due-22-march-2026" class="level3">
-<h3 class="anchored" data-anchor-id="stsm3714---statistical-power-and-hypothesis-testing---due-22-march-2026">STSM3714 - Statistical Power and Hypothesis Testing - Due: 22 March 2026</h3>
+<section id="stsm3714---tutorial-1---due-22-march-2026" class="level3">
+<h3 class="anchored" data-anchor-id="stsm3714---tutorial-1---due-22-march-2026">STSM3714 - Tutorial 1 - Due: 22 March 2026</h3>
 <ul>
 <li>Start working on the tutorials before the tutorial period.</li>
 <li>The tutorial session will be held 14:10-17:00 in Modlec Lab B4.</li>
@@ -95,32 +95,32 @@ window.Quarto = {
 <p><span class="math display">\[
 \begin{aligned}
 \pi(\mu) &amp;= P(\text{Reject } H_0 \mid \mu) \\
-&amp;=P(\bar{X} &gt; 1.75 \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 4.69 })) \\
-&amp;=P\Big(Z &gt; \frac{ 1.75 - \mu }{ \sqrt{ 4 / 22 }}\Big) \\
-&amp;=P(Z &gt; \frac{ 1.75 - \mu }{ 2.0 / 4.69 }) \\
-&amp;=P(Z &gt; 4.104  -2.345 \mu | \mu) \\
-&amp;= 1 - P(Z \leq 4.104 -2.345 \mu | \mu) \\
-&amp;= 1- \Phi(4.104 -2.345 \mu) \textcolor{red}{ \checkmark  }
+&amp;=P(\bar{X} &lt; 1.75 \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 5.099 })) \\
+&amp;=P\Big(Z &lt; \frac{ 1.76 - \mu }{ \sqrt{ 4 / 26 }}\Big) \\
+&amp;=P(Z &lt; \frac{ 1.76 - \mu }{ 2.0 / 5.099 }) \\
+&amp;=P(Z &lt; 4.487  -2.55 \mu | \mu) \\
+&amp;= P(Z &lt; 4.487 -2.55 \mu | \mu) \\
+&amp;= \Phi(4.487 -2.55 \mu) \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
 <ol start="2" type="a">
-<li>For <span class="math inline">\(\mu = 1.4\)</span>:</li>
+<li>For <span class="math inline">\(\mu = 1.5\)</span>:</li>
 </ol>
 <p><span class="math display">\[
 \begin{aligned}
-\pi(1.4) &amp;= 1 - \Phi(4.104  -2.345(1.4)) \\
-&amp;= 1-\Phi(0.821) \\
-&amp;= 0.206 \textcolor{red}{ \checkmark  }
+\pi(1.5) &amp;= \Phi(4.487  -2.55(1.5)) \\
+&amp;= \Phi(0.663) \\
+&amp;= 0.746 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
 <ol start="3" type="a">
-<li>For <span class="math inline">\(\mu = 2.6\)</span>:</li>
+<li>For <span class="math inline">\(\mu = 2.4\)</span>:</li>
 </ol>
 <p><span class="math display">\[
 \begin{aligned}
-\pi(2.6) &amp;= 1- \Phi(4.104 -2.345(2.6)) \\
-&amp;= 1-\Phi(-1.993) \\
-&amp;= 0.977 \textcolor{red}{ \checkmark  }
+\pi(2.4) &amp;= \Phi(4.487 -2.55(2.4)) \\
+&amp;= \Phi(-1.632) \\
+&amp;= 0.051 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
 <p><strong>Note</strong> <span class="math inline">\(\Phi(\cdot)\)</span> can be obtained from the standard normal table or with <code>=NORM.S.DIST(..., TRUE)</code> in Excel.</p>
@@ -133,7 +133,8 @@ window.Quarto = {
 \begin{aligned}
 f_{Y_n}(y) &amp;= n f_X(y) [F_X(y)]^{n-1} \\
 &amp;= n \frac{1}{\theta}(\int^{y_n}_{0} \frac{1}{\theta} dx)^{n-1} \\
-&amp;= \frac{n y^{n-1}_n}{\theta^n} \textcolor{red}{ \checkmark  }
+&amp;= n \frac{1}{\theta}(\frac{1}{\theta})^{n-1}(\left[x \right]^{y_n}_0)^{n-1} \\
+&amp;= \frac{ny_n^{n-1}}{\theta^n} \textcolor{red}{ \checkmark  } \text{ for } 0 \leq y_n \leq \theta
 \end{aligned}
 \]</span></p>
 <p><span class="math inline">\(Y_n = X_{(n)}\)</span>, i.e.&nbsp;the <span class="math inline">\(n^{th}\)</span> order statistic. We need the density of <span class="math inline">\(Y_n\)</span>:</p>
@@ -141,14 +142,14 @@ f_{Y_n}(y) &amp;= n f_X(y) [F_X(y)]^{n-1} \\
 <p><span class="math inline">\(X_i \sim Uniform(0, \theta)\)</span> Thus the power function is:</p>
 <p><span class="math display">\[
 \begin{aligned}
-\pi(\theta) &amp;= P(Y_n &lt; 2.5 | \theta) \\  
-&amp;= \int^{ 2.5 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
-&amp;= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 2.5 }_0 \\
-&amp;= (\frac{ 2.5 }{\theta})^n \text{ for } \theta \geq 2.5 \textcolor{red}{ \checkmark  } \text{ for } \theta \geq 2.5 \textcolor{red}{ \checkmark  }
+\pi(\theta) &amp;= P(Y_n &lt; 1.8 | \theta) \\  
+&amp;= \int^{ 1.8 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
+&amp;= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 1.8 }_0 \\
+&amp;= (\frac{ 1.8 }{\theta})^n \text{ for } \theta \geq 1.8 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
 <p>Finally:</p>
-<p>If <span class="math inline">\(\theta &lt; 2.5 \text{ then } \pi(\theta) = P(Y_n &lt; 2.5 | \theta) =1 \textcolor{red}{ \checkmark  }\)</span></p>
+<p>If <span class="math inline">\(\theta &lt; 1.8 \text{ then } \pi(\theta) = P(Y_n &lt; 1.8 | \theta) =1 \textcolor{red}{ \checkmark  }\)</span></p>
 <hr>
 </section>
 <section id="question-3" class="level4">
@@ -156,14 +157,14 @@ f_{Y_n}(y) &amp;= n f_X(y) [F_X(y)]^{n-1} \\
 <p>The power function is:</p>
 <p><span class="math display">\[
 \pi(\theta) = P(\text{Reject } H_0 \mid \theta)
-= P(X_{(n)} &gt; 2.5 \mid \theta)
-= P(Y &gt; 2.5 \mid \theta) \textcolor{red}{ \checkmark  }
+= P(X_{(n)} &gt; 2.1 \mid \theta)
+= P(Y &gt; 2.1 \mid \theta) \textcolor{red}{ \checkmark  }
 \]</span></p>
 <p>where <span class="math inline">\(Y = X_{(n)}\)</span> is the <span class="math inline">\(n\)</span>th order statistic. The density of <span class="math inline">\(Y\)</span> is:</p>
 <p><span class="math display">\[
 \begin{aligned}
 f(y) &amp;= n fx(y)(F_x(y))^{n-1} \\
-&amp;= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} [\Big( \int^y_0 \frac{x}{\theta} \Big)^{\theta - 1} dx \Big)]^{n-1} \\
+&amp;= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big[\int^y_0  \Big( \frac{x}{\theta} \Big)^{\theta - 1} dx \Big)\Big]^{n-1} \\
 &amp;= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big([ (\frac{1}{\theta^{\theta} -1}) \frac{1}{\theta} x^{\theta} ]_0^y \Big)^{n-1} \\
 &amp;= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big(\Big( \frac{y}{\theta}  \Big)^{\theta}\Big)^{n-1} \\
 &amp;= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} \\
@@ -173,13 +174,13 @@ f(y) &amp;= n fx(y)(F_x(y))^{n-1} \\
 <p>Thus the power function:</p>
 <p><span class="math display">\[
 \begin{aligned}
-\pi(\theta) &amp;= 1-P(Y \leq 2.5 | \theta) \\
-&amp;= 1-\int^{ 2.5 }_0 n \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} dy \text{ for } 0 \leq y \leq \theta  \\
-&amp;= 1-\Big[n \Big(\frac{1}{\theta} \Big)^{n \theta - \theta} \Big( \frac{y^{n \theta}}{n \theta} \Big)\Big]^ { 2.5 }_0 \\
-    &amp;= 1-\Big( \frac{ 2.5 }{\theta} \Big)^{n \theta} \textcolor{red}{ \checkmark  } \text{ for } \theta \leq 2.5 \textcolor{red}{ \checkmark  }
+\pi(\theta) &amp;= 1-P(Y \leq 2.1 | \theta) \\
+&amp;= 1-\int^{ 2.1 }_0 n \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} dy \text{ for } 0 \leq y \leq \theta  \\
+&amp;= 1-\Big[n \Big(\frac{1}{\theta} \Big)^{n \theta - \theta} \Big( \frac{y^{n \theta}}{n \theta} \Big)\Big]^ { 2.1 }_0 \\
+    &amp;= 1-\Big( \frac{ 2.1 }{\theta} \Big)^{n \theta} \textcolor{red}{ \checkmark  } \text{ for } \theta \geq 2.1 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
-<p>If <span class="math inline">\(\theta &lt; 2.5\)</span> then <span class="math inline">\(\pi(\theta)=P(Y &gt; 2.5 | \theta) = 0 \textcolor{red}{ \checkmark  }\)</span></p>
+<p>If <span class="math inline">\(\theta &lt; 2.1\)</span> then <span class="math inline">\(\pi(\theta)=P(Y &gt; 2.1 | \theta) = 0 \textcolor{red}{ \checkmark  }\)</span></p>
 <hr>
 </section>
 <section id="question-4" class="level4">
@@ -187,33 +188,34 @@ f(y) &amp;= n fx(y)(F_x(y))^{n-1} \\
 </section>
 <section id="a-minimizing-aalpha-bbeta" class="level4">
 <h4 class="anchored" data-anchor-id="a-minimizing-aalpha-bbeta">a) Minimizing <span class="math inline">\(a\alpha + b\beta\)</span></h4>
-<p>According to Theorem 1.1, the test that minimizes the <strong>linear combination</strong> <span class="math inline">\(a \alpha + b \beta = 3 \alpha + 3 \beta\)</span> <strong>rejects the null Hypothesis</strong> <span class="math inline">\(H_0: \theta = 0\)</span> if</p>
+<p>According to Theorem 1.1, the test that minimizes the <strong>linear combination</strong> <span class="math inline">\(a \alpha + b \beta = 4 \alpha + 3 \beta\)</span> <strong>rejects the null Hypothesis</strong> <span class="math inline">\(H_0: \theta = 0\)</span> if</p>
 <p><span class="math display">\[
-\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} &lt; \frac{b}{a} = \frac{ 3 }{ 3 }
+\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} &lt; \frac{b}{a} = \frac{ 3 }{ 4 }
 \]</span></p>
 <p>But</p>
 <p><span class="math display">\[
-\frac{L(0 | x)}{L(2 | x)} = \frac{ 1 }{ 6 x - 1 }
+\frac{L(0 | x)}{L(0.7 | x)} = \frac{ 1 }{ 1.4 x + 0.3 }
 \]</span></p>
 <p>Therefore we reject <span class="math inline">\(H_0\)</span> if</p>
 <p><span class="math display">\[
 \begin{aligned}
-&amp; \frac{1}{ 6 x - 1 } &lt; \frac{ 3 }{ 3 } \textcolor{red}{ \checkmark \checkmark  }\\
-&amp; x &gt; 0.333 \textcolor{red}{ \checkmark  }
+&amp; \frac{1}{ 1.4 x + 0.3 } &lt; \frac{ 3 }{ 4 } \textcolor{red}{ \checkmark \checkmark  }\\
+&amp; x &gt; 0.738 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
-<p>Now we calculate <span class="math inline">\(3 \alpha + 3 \beta\)</span></p>
+<p>Now we calculate <span class="math inline">\(4 \alpha + 3 \beta\)</span></p>
 </section>
 <section id="type-1-error-alpha" class="level4">
 <h4 class="anchored" data-anchor-id="type-1-error-alpha"><strong>Type 1 Error: </strong> <span class="math inline">\(\alpha\)</span></h4>
 <p><span class="math display">\[
 \begin{aligned}
 \alpha &amp;= P(\text{Reject} H_0 | H_0 \text{ true}) \\
-&amp;= P(x &gt; \frac{ 3 }{ 3 } | \theta = 0) \textcolor{red}{ \checkmark  } \\
-&amp;= P(x &gt; 0.333 | \theta = 0) \\
-&amp;= \int^1_{ 0.333 } f(x|\theta=0)dx \\
-&amp;= 1 - 0.333
-&amp;= 0.667 \textcolor{red}{ \checkmark  }
+&amp;= P(x &gt; \frac{ 3 }{ 4 } | \theta = 0) \textcolor{red}{ \checkmark  } \\
+&amp;= P(x &gt; 0.738 | \theta = 0) \\
+&amp;= \int^1_{ 0.738 } f(x|\theta=0)dx \\
+&amp;= \int^1_{ 0.738 } 1 dx \\
+&amp;= 1 - 0.738 \\
+&amp;= 0.262 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
 </section>
@@ -222,22 +224,21 @@ f(y) &amp;= n fx(y)(F_x(y))^{n-1} \\
 <p><span class="math display">\[
 \begin{aligned}
 \beta &amp;= P(\text{Do not reject } H_0 | H_1 \text{ true}) \\
-&amp;= P(x \leq 0.333 | \theta = 2) \textcolor{red}{ \checkmark  }\\
-&amp;= \int^{ 0.333 }_0 (6 x - 1) dx \\
-&amp;= \int^{ 0.333 }_0 1 dx \\
-&amp;= 0 \textcolor{red}{ \checkmark  }
+&amp;= P(x \leq 0.738 | \theta = 2) \textcolor{red}{ \checkmark  }\\
+&amp;= \int^{ 0.738 }_0 (1.4 x + 0.3) dx \\
+&amp;= 0.603 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
-<p>Therefore <span class="math inline">\(3 \alpha + 3 \beta = 3(0.667)+3(0) = 2 \textcolor{red}{ \checkmark  }\)</span></p>
+<p>Therefore <span class="math inline">\(4 \alpha + 3 \beta = 4(0.262)+3(0.603) = 2.856 \textcolor{red}{ \checkmark  }\)</span></p>
 </section>
 <section id="b-neymanpearson-most-powerful-test-mpt" class="level4">
 <h4 class="anchored" data-anchor-id="b-neymanpearson-most-powerful-test-mpt">b) Neyman–Pearson Most Powerful Test (MPT)</h4>
 <p><span class="math display">\[
 \begin{aligned}
 \frac{L(\theta_0 | x)}{L(\theta_1 | x)} &amp;&lt; k \textcolor{red}{ \checkmark \checkmark  }\\
-\frac{1}{ 6 x - 1 } &amp;&lt; k \\
-\frac{1}{k} &amp;&lt; 6 x - 1 \\
-x &gt; \frac{k + 1}{6 k} &amp;= c \textcolor{red}{ \checkmark  }
+\frac{1}{ 1.4 x + 0.3 } &amp;&lt; k \\
+\frac{1}{k} &amp;&lt; 1.4 x + 0.3 \\
+x &gt; \frac{0.0714285714285714 \left(10.0 - 3.0 k\right)}{k} &amp;= c \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
 <p>Now we must find c such that <span class="math inline">\(\alpha = 0.1\)</span>:</p>
@@ -255,13 +256,13 @@ x &gt; \frac{k + 1}{6 k} &amp;= c \textcolor{red}{ \checkmark  }
 <p><span class="math display">\[
 \begin{aligned}
 \beta &amp;= P(\text{Do not reject} H_0 | H_1 \text{ true}) \\
-&amp;= P(x \leq 0.9 | \theta = 2) \textcolor{red}{ \checkmark  }\\
-&amp;= \int_0^{ 0.9 } f(x|\theta = 2) dx \\
-&amp;= \int_0^{ 0.9 } 6 x - 1 dx \\
-&amp;= 1.530 \textcolor{red}{ \checkmark  }
+&amp;= P(x \leq 0.9 | \theta = 0.7) \textcolor{red}{ \checkmark  }\\
+&amp;= \int_0^{ 0.9 } f(x|\theta = 0.7) dx \\
+&amp;= \int_0^{ 0.9 } 1.4 x + 0.3 dx \\
+&amp;= 0.837 \textcolor{red}{ \checkmark  }
 \end{aligned}
 \]</span></p>
-<p>Thus the power of the test is <span class="math inline">\(1 - \beta\)</span> = -0.530 <span class="math inline">\(\textcolor{red}{ \checkmark  }\)</span></p>
+<p>Thus the power of the test is <span class="math inline">\(1 - \beta\)</span> = 0.163 <span class="math inline">\(\textcolor{red}{ \checkmark  }\)</span></p>
 <hr>
 </section>
 </section>

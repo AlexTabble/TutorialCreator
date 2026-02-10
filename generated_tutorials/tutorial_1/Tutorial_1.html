@@ -78,8 +78,8 @@ window.Quarto = {
 
 
 
-<section id="stsm3714---statistical-power-and-hypothesis-testing---due-22-march-2026" class="level3">
-<h3 class="anchored" data-anchor-id="stsm3714---statistical-power-and-hypothesis-testing---due-22-march-2026">STSM3714 - Statistical Power and Hypothesis Testing - Due: 22 March 2026</h3>
+<section id="stsm3714---tutorial-1---due-22-march-2026" class="level3">
+<h3 class="anchored" data-anchor-id="stsm3714---tutorial-1---due-22-march-2026">STSM3714 - Tutorial 1 - Due: 22 March 2026</h3>
 <ul>
 <li>Start working on the tutorials before the tutorial period.</li>
 <li>The tutorial session will be held 14:10-17:00 in Modlec Lab B4.</li>
@@ -89,20 +89,20 @@ window.Quarto = {
 <hr>
 <section id="question-1" class="level4">
 <h4 class="anchored" data-anchor-id="question-1"><strong>Question 1</strong></h4>
-<p>Suppose that <span class="math inline">\((X_1, \dots, X_{ 22 })\)</span> form a random sample from a <strong>normal distribution</strong> <span class="math inline">\(N(\mu, 4)\)</span>. The hypotheses are:</p>
+<p>Suppose that <span class="math inline">\((X_1, \dots, X_{ 26 })\)</span> form a random sample from a <strong>normal distribution</strong> <span class="math inline">\(N(\mu, 4)\)</span>. The hypotheses are:</p>
 <p><span class="math display">\[
 H_0: \mu \geq 2 \quad \text{versus} \quad H_1: \mu &lt; 2
 \]</span></p>
 <p>Consider the test procedure with critical region:</p>
 <p><span class="math display">\[
-\bar{X} &gt; -0.26
+\bar{X} &lt; 1.76
 \]</span></p>
 <ol type="1">
 <li>Find the <strong>power function</strong> of this test.<br>
 </li>
-<li>What is the probability of (correctly) rejecting <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\mu = 1.4\)</span>?<br>
+<li>What is the probability of (correctly) rejecting <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\mu = 1.5\)</span>?<br>
 </li>
-<li>What is the probability of (incorrectly) rejecting <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\mu = 2.6\)</span>?</li>
+<li>What is the probability of (incorrectly) rejecting <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\mu = 2.4\)</span>?</li>
 </ol>
 <hr>
 </section>
@@ -113,7 +113,7 @@ H_0: \mu \geq 2 \quad \text{versus} \quad H_1: \mu &lt; 2
 <p><span class="math display">\[
 H_0 : \theta \ge 2
 \quad \text{versus} \quad
-H_1 : \theta &gt; 2
+H_1 : \theta &lt; 2
 \]</span></p>
 <p>Let</p>
 <p><span class="math display">\[
@@ -121,7 +121,7 @@ Y_n = \max(X_1, \dots, X_n)
 \]</span></p>
 <p>and consider the test procedure with critical region:</p>
 <p><span class="math display">\[
-Y_n &lt; 2.5
+Y_n &lt; 1.8
 \]</span></p>
 <p>Find the <strong>power function</strong> of this test.</p>
 <hr>
@@ -134,11 +134,11 @@ f(x | \theta )= \Big( \frac{x}{\theta} \Big)^{\theta - 1}, 0 \leq x \leq \theta,
 \]</span></p>
 <p>Let <span class="math inline">\(Y = X_{(n)}\)</span> be the maximum order statistic. Consider the hypotheses:</p>
 <p><span class="math display">\[
-H_0: \theta \le 4 \quad \text{versus} \quad H_1: \theta &gt; 4
+H_0: \theta \le 2 \quad \text{versus} \quad H_1: \theta &gt; 2
 \]</span></p>
 <p>and the test procedure with critical region:</p>
 <p><span class="math display">\[
-R = \{ x : Y &gt; 2.5 \}
+R = \{ x : Y &gt; 2.1 \}
 \]</span></p>
 <ol type="1">
 <li>Derive the <strong>power function</strong> of this test.</li>
@@ -149,15 +149,15 @@ R = \{ x : Y &gt; 2.5 \}
 <h4 class="anchored" data-anchor-id="question-4"><strong>Question 4</strong></h4>
 <p>Let <span class="math inline">\(X\)</span> be a single observation from the density:</p>
 <p><span class="math display">\[
-f(x | \theta) = 3 \theta +1 - \theta, \quad 0 \le x \le 1
+f(x | \theta) = 2 \theta x +1 - \theta, \quad 0 \le x \le 1
 \]</span></p>
-<p>where <span class="math inline">\(0 \le \theta \le 2\)</span>.</p>
+<p>where <span class="math inline">\(0 \le \theta \le 0.7\)</span>.</p>
 <p>We want to test:</p>
 <p><span class="math display">\[
-H_0: \theta = 0 \quad \text{versus} \quad H_1: \theta = 2
+H_0: \theta = 0 \quad \text{versus} \quad H_1: \theta = 0.7
 \]</span></p>
 <ol type="1">
-<li>Determine a test for which the value of <span class="math inline">\(3 \alpha + 3\beta\)</span> is minimized, and find that minimum value.<br>
+<li>Determine a test for which the value of <span class="math inline">\(4 \alpha + 3\beta\)</span> is minimized, and find that minimum value.<br>
 </li>
 <li>Find a test <span class="math inline">\(\Gamma^*\)</span> for which <span class="math inline">\(\alpha^* \le 0.1\)</span> and <span class="math inline">\(\beta^*\)</span> is minimized. What is the power of this test?</li>
 </ol>

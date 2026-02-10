@@ -35,7 +35,8 @@ $$
 &= P(x > \frac{ {{beta_coeff}} }{ {{alpha_coeff}} } | \theta = {{theta_0}}) {{ticks(1)}} \\
 &= P(x > {{lr_result}} | \theta = 0) \\
 &= \int^1_{ {{lr_result}} } f(x|\theta=0)dx \\
-&= 1 - {{lr_result}}
+&= \int^1_{ {{lr_result}} } 1 dx \\
+&= 1 - {{lr_result}} \\
 &= {{alpha_val}} {{ticks(1)}}
 \end{aligned}
 $$
@@ -47,7 +48,6 @@ $$
 \beta &= P(\text{Do not reject } H_0 | H_1 \text{ true}) \\
 &= P(x \leq {{lr_result}} | \theta = 2) {{ticks(1)}}\\
 &= \int^{ {{lr_result}} }_0 ({{lr_denom}}) dx \\
-&= \int^{ {{lr_result}} }_0 1 dx \\
 &= {{beta_val}} {{ticks(1)}}
 \end{aligned}
 $$

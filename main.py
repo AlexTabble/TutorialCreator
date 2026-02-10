@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import filedialog
 
+import numpy as np
 import streamlit as st
 
 import tutorialcreator as tc
@@ -28,22 +29,25 @@ with st.container():
         selected_module = st.selectbox("Select a Module", ("STSM3714", "STSM2624"))
         selected_tutorial = st.selectbox("Select a Tutorial", tc.list_tutorials())
 
-        selected_meta = tc.select_tutorial(
-            module=selected_module, tutorial=selected_tutorial
-        )
 
         selected_output_format = st.selectbox(
             "Select an output format", ("pdf", "docx", "html")
         )
 
-        header = selected_meta.cfg.get_tutorial_header()
-        seed = selected_meta.cfg.get_tutorial_metadata()
-
     with col2.container():
         st.subheader("Seed")
-        selected_seed = st.text_input("Seed", value=seed["seed"])
-        selected_meta.cfg.set_seed(seed=int(selected_seed))
+        selected_seed = st.text_input("Seed", value="42")
+        np.random.seed(int(selected_seed))
+        print(selected_seed)
 
+        selected_meta = tc.select_tutorial(
+            module=selected_module, tutorial=selected_tutorial
+        )
+
+        header = selected_meta.cfg.get_tutorial_header()
+        
+        selected_meta.tut.config.set_seed(seed=int(selected_seed))
+        print(selected_meta.tut.config.get_tutorial_metadata())
 
         def render_click() -> None:
 

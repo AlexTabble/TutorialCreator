@@ -8,7 +8,7 @@ The following hypotheses are to be tested:
 $$
 H_0 : \theta \ge {{ htest_uniform }}
 \quad \text{versus} \quad
-H_1 : \theta > {{ htest_uniform }}
+H_1 : \theta < {{ htest_uniform }}
 $$
 
 Let

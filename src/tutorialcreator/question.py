@@ -11,8 +11,8 @@ class Question:
     def __init__(
         self,
         id: str,
-        question_template_path: str,
-        memo_template_path: str,
+        question_template_path: str|Path,
+        memo_template_path: str|Path,
         loader: Loader,
     ):
 
@@ -33,7 +33,7 @@ class Question:
 
         if len(self.computed) > 0:
             return
-        self.computed = self.loader.compute(params)
+        self.computed = self.loader().compute(params)
 
     def _render_template(self, template_path: Path, context: dict) -> str:
         template_dir = template_path.parent

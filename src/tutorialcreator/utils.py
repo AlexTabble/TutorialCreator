@@ -8,7 +8,7 @@ def load_params(path: str) -> dict:
         return yaml.safe_load(fp)
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 PKG_ROOT = Path(__file__).resolve().parent
 
