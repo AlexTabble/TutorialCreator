@@ -13,21 +13,21 @@ format: pdf
 
 #### **Question 1**
 
-Suppose that $(X_1, \dots, X_{ 26 })$ form a random sample from a **normal distribution** $N(\mu, 4)$. The hypotheses are:
+Suppose that $(X_1, \dots, X_{ 17 })$ form a random sample from a **normal distribution** $N(\mu, 4)$. The hypotheses are:
 
 $$
-H_0: \mu \geq 2 \quad \text{versus} \quad H_1: \mu < 2
+H_0: \mu \geq 4 \quad \text{versus} \quad H_1: \mu < 4
 $$
 
 Consider the test procedure with critical region:
 
 $$
-\bar{X} < 1.76
+\bar{X} < 3.73
 $$
 
 1. Find the **power function** of this test.  
-2. What is the probability of (correctly) rejecting $H_0$ if $\mu = 1.5$?  
-3. What is the probability of (incorrectly) rejecting $H_0$ if $\mu = 2.4$?  
+2. What is the probability of (correctly) rejecting $H_0$ if $\mu = 1.3$?  
+3. What is the probability of (incorrectly) rejecting $H_0$ if $\mu = 2.6$?  
 
 ---
 
@@ -53,7 +53,7 @@ $$
 and consider the test procedure with critical region:
 
 $$
-Y_n < 1.8
+Y_n < 1.5
 $$
 
 Find the **power function** of this test.
@@ -77,7 +77,7 @@ $$
 and the test procedure with critical region:
 
 $$
-R = \{ x : Y > 2.1 \} 
+R = \{ x : Y > 2.2 \} 
 $$
 
 1. Derive the **power function** of this test.
@@ -92,16 +92,16 @@ $$
 f(x | \theta) = 2 \theta x +1 - \theta, \quad 0 \le x \le 1 
 $$
 
-where $0 \le \theta \le 0.7$.
+where $0 \le \theta \le 0.7999999999999999$.
 
 We want to test:
 
 $$
-H_0: \theta = 0 \quad \text{versus} \quad H_1: \theta = 0.7
+H_0: \theta = 0 \quad \text{versus} \quad H_1: \theta = 0.7999999999999999
 $$
 
 
 1. Determine a test for which the value of $4 \alpha + 3\beta$ is minimized, and find that minimum value.  
-2. Find a test $\Gamma^*$ for which $\alpha^* \le 0.1$ and $\beta^*$ is minimized. What is the power of this test?
+2. Find a test $\Gamma^*$ for which $\alpha^* \le 0.2$ and $\beta^*$ is minimized. What is the power of this test?
 
 ---

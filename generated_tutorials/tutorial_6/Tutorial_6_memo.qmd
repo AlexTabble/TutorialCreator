@@ -23,17 +23,17 @@ $$
 or 
 $$
 \begin{aligned}
-H_0 &: \mu = 1280\\
-H_1 &: \mu \neq 1280
+H_0 &: \mu = 1270\\
+H_1 &: \mu \neq 1270
 \end{aligned}
 $$
 
 Let $t=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}$. Reject $H_0$ if $|t| \geq t_{n-1, 1-\alpha/2}$.
 
-n = 5, $\mu_0 = 1280$, $\bar{x}=1274.4$, $s^2=51.3$
+n = 5, $\mu_0 = 1270$, $\bar{x}=1273.0$, $s^2=21.5$
 
 $$
-|t| = \left| \frac{ 1274.4 - 1280 }{ \sqrt{ 51.3 } / \sqrt{ 5 }}  \right| = 1.7483 \textcolor{red}{ \checkmark  }
+|t| = \left| \frac{ 1273.0 - 1270 }{ \sqrt{ 21.5 } / \sqrt{ 5 }}  \right| = 1.4467 \textcolor{red}{ \checkmark  }
 $$
 
 $t_{ 4, 0.05 } = 2.1318 \textcolor{red}{ \checkmark  }$
@@ -41,7 +41,7 @@ $t_{ 4, 0.05 } = 2.1318 \textcolor{red}{ \checkmark  }$
 Do not reject $H_0$ $\textcolor{red}{ \checkmark  }$
 
 At a 10% significance level, we have sufficient evidence to say that the mean $\mu$ 
-is is  to the published value of 1280
+is is  to the published value of 1270
 
 b) This is the situation of exercise 1 of chapter 2
 $$
@@ -65,9 +65,9 @@ $$
 
 Reject $H_0$ if $U > \chi^2_{n-1, 1-\alpha/2}$
 
-n = 5, $\sigma_0^2 = 25$, $s^2=51.3$
+n = 5, $\sigma_0^2 = 25$, $s^2=21.5$
 
-$U= \frac{ 205.2 }{ 25 } = 8.208 \textcolor{red}{ \checkmark  }$
+$U= \frac{ 86.0 }{ 25 } = 3.44 \textcolor{red}{ \checkmark  }$
 
 $\chi^2_{ 5, 0.95 }= 9.4877 \textcolor{red}{ \checkmark  }$
 
@@ -85,31 +85,31 @@ do not  have a standard deviation of 5 degrees or less $\textcolor{red}{ \checkm
 a) This is the situation of ch2 exercise 9
 $$
 \begin{aligned}
-H_0 &: \theta \leq 4 \\
-H_1 &: \theta > 4 \textcolor{red}{ \checkmark  }
+H_0 &: \theta \leq 3 \\
+H_1 &: \theta > 3 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
 Reject $H_0$ if $y_1 \geq \frac{\theta_0}{\alpha^{ \frac{1}{2n} }} \textcolor{red}{ \checkmark  }$
 
-$y_1 = Min(x_i) = 3.5 \textcolor{red}{ \checkmark  }$
+$y_1 = Min(x_i) = 3.3000000000000003 \textcolor{red}{ \checkmark  }$
 
-$\theta_0 = 4,n=9$
+$\theta_0 = 3,n=9$
 
 $$
-\frac{\theta_0}{\alpha^{\frac{1}{2n}}} = \frac{ 4 }{ 0.01^{\frac{1}{ 18} } }= 5.1662
+\frac{\theta_0}{\alpha^{\frac{1}{2n}}} = \frac{ 3 }{ 0.01^{\frac{1}{ 18} } }= 3.8746
 $$
 
 Do not reject $H_0$ $\textcolor{red}{ \checkmark  }$
 
-At a 1% significance level, we have sufficient evidence to say that $\theta$ is greater than than 4 $\textcolor{red}{ \checkmark  }$
+At a 1% significance level, we have sufficient evidence to say that $\theta$ is greater than than 3 $\textcolor{red}{ \checkmark  }$
 
 b) In ch2 exercise 9 we also found the power function, which is the probability of rejecting $H_0$ as a function of $\theta$.
 
 $$
 \begin{aligned}
-\pi(\theta) &= \alpha (\theta/\theta_0)^{2n}=0.01(\theta/4)^{ 18 } \\
-\pi(2.6999999999999997) &= 0.01(2.6999999999999997 / 4)^{ 18 } = 0.0
+\pi(\theta) &= \alpha (\theta/\theta_0)^{2n}=0.01(\theta/3)^{ 18 } \\
+\pi(2.6) &= 0.01(2.6 / 3)^{ 18 } = 0.0008
 \end{aligned}
 $$
 
@@ -127,12 +127,12 @@ $$
 
 Let $t= \frac{\sum x_i}{(\sum x_i + \sum y_i)} \textcolor{red}{ \checkmark  }$
 
-t = $\frac{ 79.9 }{ 79.9 + 94.6 } = 0.4579$
+t = $\frac{ 80.9 }{ 80.9 + 95.6 } = 0.4584$
 
 Reject $H_0$ if $t<Beta(n,m)_{\alpha/2}$ or $t > Beta(n,m)_{1-\alpha/2} \textcolor{red}{ \checkmark  }$
 
-$Beta(6, 7)_{ 0.05  }=0.2453 \textcolor{red}{ \checkmark  }$
-$Beta(6, 7)_{1- 0.05 }=0.6848 \textcolor{red}{ \checkmark  }$
+$Beta(6, 7)_{ 0.1  }=0.2882 \textcolor{red}{ \checkmark  }$
+$Beta(6, 7)_{1- 0.1 }=0.6377 \textcolor{red}{ \checkmark  }$
 
 UNDEFINED
 
@@ -156,10 +156,10 @@ $$
 Let $t=\frac{\bar{d}-0}{s_d / \sqrt{n}}$. Reject $H_0$ if $|t| > t_{n-1, 1-\alpha/2} \textcolor{red}{ \checkmark  }$
 
 $$
-|t| = \frac{ 4.33 - 0}{ 4.71 / \sqrt{ 9 }} = 2.7588139204551347 \textcolor{red}{ \checkmark  }
+|t| = \frac{ 3.89 - 0}{ 4.54 / \sqrt{ 9 }} = 2.5686795877134823 \textcolor{red}{ \checkmark  }
 $$
 
-$t_{ 8, 0.95 }=2.3892029394282885$
+$t_{ 8, 0.95 }=2.2245417771424134$
 
 Reject $H_0$
 
@@ -184,18 +184,18 @@ Reject $H_0$ if $|t| > t_{n+m-2, 1-\alpha/2} \textcolor{red}{ \checkmark  }$
 $$
 \begin{aligned}
 s_p^2 &= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
-&= 11.420454545454547
+&= 10.162878787878785
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-|t| &= \frac{|4.75 - 1.5|}{\sqrt{(\frac{1}{ 9 }+\frac{1}{ 9 }) 11.420454545454547}} \\
-&= 2.0400838107788055
+|t| &= \frac{|4.333333333333333 - 1.4166666666666667|}{\sqrt{(\frac{1}{ 9 }+\frac{1}{ 9 }) 10.162878787878785}} \\
+&= 1.9408173073698334
 \end{aligned}
 $$
 
-$t_{ 16, 0.975 } = 2.3556854058518266$
+$t_{ 16, 0.975 } = 2.2410629233609027$
 
 Do not reject $H_0$
 
@@ -205,9 +205,9 @@ At a 5% significane level there is Insufficient evidence to say that the mean fo
 
 | Statistic              | Test (a)(i) | Test (b)(i) | Test (c)(i) | Test (d)(i) |
 |------------------------|-------------|-------------|-------------|-------------|
-| Test statistic         | 2.7588 | 2.0401 | 2.3557 | 6.1237 |
-| Critical value         | 2.3892 | 2.3557 | 2.092 | 1.96 |
-| P-value                | 0.0359 | 0.0278 | 0.0293 | 0.0 |
+| Test statistic         | 2.5687 | 1.9408 | 2.2411 | 6.1237 |
+| Critical value         | 2.2245 | 2.2411 | 2.0952 | 1.96 |
+| P-value                | 0.048 | 0.0354 | 0.0374 | 0.0 |
 | Reject $H_0$?          | No | No | No | No |
 
 ---

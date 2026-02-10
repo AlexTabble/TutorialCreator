@@ -32,8 +32,8 @@ a.)Reject $H_0$ if:
 $$
 \begin{aligned}
 \frac{L(\theta_0 | x)}{L(\theta_1 |x)} &< \frac{b}{a} \\
-\frac{ \frac{8}{x^{3}} }{ \frac{24}{x^{4}} } &< \frac{b}{a} \\
-&>\frac{3 b}{a}
+\frac{ \frac{2}{x^{2}} }{ \frac{8}{x^{3}} } &< \frac{b}{a} \\
+x &>\frac{4 b}{a}
 \end{aligned}
 $$
 
@@ -41,33 +41,33 @@ b.i) First we get $\alpha$ and $\beta$:
 
 $$
 \begin{aligned}
-\alpha &= P(\text{Reject }H_0 | H_0\text{ true}) = P(x > \frac{3a}{b} | \theta = 2) \\
-&= \int^{\infty}_{\frac{3a}{b}} \frac{8}{x^{3}} dx \\
-&= \left[- \frac{4}{x^{2}}\right]_{ 3a/b}^{\infty}\\
-&= \frac{4 b^{2}}{9 a^{2}}
+\alpha &= P(\text{Reject }H_0 | H_0\text{ true}) = P(x > \frac{4 b}{a} | \theta = 1) \\
+&= \int^{\infty}_{ \frac{4 b}{a} } \frac{2}{x^{2}} dx \\
+&= \left[- \frac{2}{x}\right]_{\frac{4 b}{a}}^{\infty}\\
+&= \frac{a}{2 b}
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-\beta &= P(\text{Reject }H_0 | H_1\text{ true}) = P(x \leq \frac{3a}{b} | \theta = 3) \\
-&= \int_{ 3 }^{\frac{3a}{b}} \frac{24}{x^{4}} dx \\
-&= \left[- \frac{8}{x^{3}}\right]_{3}^{3a/b}\\
-&= \frac{8}{27} - \frac{8 b^{3}}{27 a^{3}}
+\beta &= P(\text{Reject }H_0 | H_1\text{ true}) = P(x \leq \frac{4 b}{a}| \theta = 2) \\
+&= \int_{ 2 }^{ \frac{4 b}{a} } \frac{8}{x^{3}} dx \\
+&= \left[- \frac{4}{x^{2}}\right]_{2}^{\frac{4 b}{a}}\\
+&= - \frac{a^{2}}{4 b^{2}} + 1
 \end{aligned}
 $$
 
-Power of the test is $1-\beta = \frac{19}{27} + \frac{8 b^{3}}{27 a^{3}}$
+Power of the test is $1-\beta = \frac{a^{2}}{4 b^{2}}$
 
 b.ii)
 
 size of the test is:
 $$
-\alpha = P(\text{Reject } H_0 | H_0 \text{ true}) = P(x > \frac{3a}{b} | \theta = 2) = 1
+\alpha = P(\text{Reject } H_0 | H_0 \text{ true}) = P(x > \frac{4 b}{a}| \theta = 1) = 1
 $$
 
 $$
-\beta = P(\text{Do not reject }H_0 | H_1\text{ true}) = P(x \leq \frac{3a}{b} | \theta = 3) = 0
+\beta = P(\text{Do not reject }H_0 | H_1\text{ true}) = P(x \leq \frac{4 b}{a}| \theta = 2) = 0
 $$
 
 Power of the test is: $1-\beta = 1-0=1$
@@ -80,9 +80,9 @@ We must reject H_0 if:
 $$
 \begin{aligned}
 \frac{L(\sigma^2_0 | x)}{L(\sigma^2_1 | x)} &< k \\
-\frac{(2\pi 3)^{-n/2} exp(\frac{-1}{2(3)}\sum (x_i-0^2))}{(2\pi 4)^{-n/2} exp(\frac{-1}{2(4)} \sum (x_i-0)^2 )} &< k \textcolor{red}{ \checkmark  } \\
-2^{n} 3^{- \frac{n}{2}} e^{ -0.0416666666666667 \sum x_i^2} &< k \\
-\sum x_i^2 < - 0.0416666666666667 \ln{\left(2^{- n} 3^{\frac{n}{2}} k \right)} = c \textcolor{red}{ \checkmark  }
+\frac{(2\pi 1)^{-n/2} exp(\frac{-1}{2(1)}\sum (x_i-0^2))}{(2\pi 2)^{-n/2} exp(\frac{-1}{2(2)} \sum (x_i-0)^2 )} &< k \textcolor{red}{ \checkmark  } \\
+2^{\frac{n}{2}} e^{ -0.25 \sum x_i^2} &< k \\
+\sum x_i^2 < - 0.25 \ln{\left(2^{- \frac{n}{2}} k \right)} = c \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
@@ -90,9 +90,9 @@ then
 
 $$
 \begin{aligned}
-0.05 = \alpha = P(\text{Reject} H_0 | H_0 \text{ true}) &= P(\sum x_i^2 > c | \sigma^2 = 3) \textcolor{red}{ \checkmark  } \\
-&= P(\frac{\sum x_i^2}{\sigma^2} > \frac{c}{\sigma^2} | \sigma^2 = 3) \\
-&= P(T > \frac{c}{ 3 } | T ~ \chi^2_n) \\
+0.05 = \alpha = P(\text{Reject} H_0 | H_0 \text{ true}) &= P(\sum x_i^2 > c | \sigma^2 = 1) \textcolor{red}{ \checkmark  } \\
+&= P(\frac{\sum x_i^2}{\sigma^2} > \frac{c}{\sigma^2} | \sigma^2 = 1) \\
+&= P(T > \frac{c}{ 1 } | T ~ \chi^2_n) \\
 &= 1 - P( T \leq T ~ \chi^2_n) \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
@@ -101,27 +101,27 @@ which means
 
 $$
 \begin{aligned}
-F_T(\frac{c}{ 3 }) &= 0.95 \\
-\frac{c}{ 3 } = F_T^{-1}(0.95)
-&= 3 F_T^{-1}(0.95)
+F_T(\frac{c}{ 1 }) &= 0.95 \\
+\frac{c}{ 1 } = F_T^{-1}(0.95)
+&= 1 F_T^{-1}(0.95)
 \end{aligned}
 $$
 
-Reject $H_0$ if $\sum x_i^2 > 3 \chi^{-1}(0.95)$
+Reject $H_0$ if $\sum x_i^2 > 1 \chi^{-1}(0.95)$
 
-b) Reject $H_0$ if $\sum x_i^2 > 2 \chi^2_{ 7 ,0.95)}$
+b) Reject $H_0$ if $\sum x_i^2 > 2 \chi^2_{ 11 ,0.95)}$
 
-thus $\sum x_i^2 > 2( 14.067 ) = 42.201$
+thus $\sum x_i^2 > 2( 19.675 ) = 19.675$
 
 **Note**
-Get chi-val either using F-table or by using 3CHISQ.INV(0.95,9) in Excel
+Get chi-val either using F-table or by using 1CHISQ.INV(0.95,9) in Excel
 
 c) $$
 \begin{aligned}
-\beta = P(\text{Do not reject }H_0 | H_1 \text{ true}) &= P(\sum x_i^2 \leq 4 | \sigma^2 = 4) \\
-&= P(T \leq \frac{ 42.201 }{ 4 } | \sigma^2 = 4) \\
-&= F_T(10.55) \text{ where } T ~ \chi^2_{ 7 } \\
-&= 0.841
+\beta = P(\text{Do not reject }H_0 | H_1 \text{ true}) &= P(\sum x_i^2 \leq 2 | \sigma^2 = 2) \\
+&= P(T \leq \frac{ 19.675 }{ 2 } | \sigma^2 = 2) \\
+&= F_T(9.838) \text{ where } T ~ \chi^2_{ 11 } \\
+&= 0.455
 \end{aligned}
 $$
 
@@ -134,20 +134,20 @@ $f(x | \lambda) = p(1-p)^x$ so $L(p|x)=p^n(1-p)^{\sum x_i}$
 Reject $H_0$ if:
 $$
 \begin{aligned}
-\frac{L(0.5 | x)}{L(0.22 | x)} &< 99 \\
-\frac{ 0.5^{ 6 } 0.5^{\sum x_i} }{ 0.22^{ 6 } 0.78^{\sum x_i} } &< 99 \textcolor{red}{ \checkmark  }\\
-137.81102(0.64103)^{\sum x_i} &< 99 \\
-\sum x_i &> 0.7438 \textcolor{red}{ \checkmark  }
+\frac{L(0.48 | x)}{L(0.21 | x)} &< 97 \\
+\frac{ 0.48^{ 6 } 0.52^{\sum x_i} }{ 0.21^{ 6 } 0.79^{\sum x_i} } &< 97 \textcolor{red}{ \checkmark  }\\
+142.60398(0.65823)^{\sum x_i} &< 97 \\
+\sum x_i &> 0.9215 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
 Size of the test $\alpha$ is:
 $$
 \begin{aligned}
-\alpha &= P(\text{Reject} H_0 | H_0 \text{true}) = P(\sum x_i > 0.7438 | p = 0.5) \textcolor{red}{ \checkmark  }\\
-&= 1-P(\sum x_i \leq 0.7438 | \sum x \sim N Bin(6,0.5)) \\
-&= 1-P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.5)) \\
-&= 1-F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.5) = 0.9375 \textcolor{red}{ \checkmark  }
+\alpha &= P(\text{Reject} H_0 | H_0 \text{true}) = P(\sum x_i > 0.9215 | p = 0.48) \textcolor{red}{ \checkmark  }\\
+&= 1-P(\sum x_i \leq 0.9215 | \sum x \sim N Bin(6,0.48)) \\
+&= 1-P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.48)) \\
+&= 1-F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.48) = 0.9496 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
@@ -155,16 +155,16 @@ Size of the test $\beta$ is:
 
 $$
 \begin{aligned}
-\beta &= P(\text{Reject} H_0 | H_1 \text{true}) = P(\sum x_i \leq 0.7438 | p = 0.5) \textcolor{red}{ \checkmark  }\\
-&= P(\sum x_i \leq 0.7438 | \sum x \sim N Bin(6,0.5)) \\
-&= P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.5)) \\
-&= F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.5) = 0.0006 \textcolor{red}{ \checkmark  }
+\beta &= P(\text{Reject} H_0 | H_1 \text{true}) = P(\sum x_i \leq 0.9215 | p = 0.48) \textcolor{red}{ \checkmark  }\\
+&= P(\sum x_i \leq 0.9215 | \sum x \sim N Bin(6,0.48)) \\
+&= P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.48)) \\
+&= F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.48) = 0.0005 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
 Finally:
 $$
-1 \alpha + 99 \beta = 1(0.9375) + 99(0.0006)=1.0013 \textcolor{red}{ \checkmark  }
+1 \alpha + 97 \beta = 1(0.9496) + 97(0.0005)=0.9974 \textcolor{red}{ \checkmark  }
 $$
 
 ---
@@ -214,21 +214,21 @@ $$
 \end{aligned}
 $$
 
-a) $n=18$ and $\alpha = 0.1$, 
+a) $n=23$ and $\alpha = 0.02$, 
 $$
-\beta = \Phi(z_{ 0.1 }- \sqrt{ 18 }) = 0.001533 \textcolor{red}{ \checkmark  }
-$$
-
-
-b) $n=24$ and $\alpha = 0.05$, 
-$$
-\beta = \Phi(z_{ 0.05 }- \sqrt{ 24 }) = 0.000569 \textcolor{red}{ \checkmark  }
+\beta = \Phi(z_{ 0.02 }- \sqrt{ 23 }) = 0.003053 \textcolor{red}{ \checkmark  }
 $$
 
 
-c) $n=18$ and $\alpha = 0.005$, 
+b) $n=27$ and $\alpha = 0.05$, 
 $$
-\beta = \Phi(z_{ 0.005 }- \sqrt{ 18 }) = 0.047776 \textcolor{red}{ \checkmark  }
+\beta = \Phi(z_{ 0.05 }- \sqrt{ 27 }) = 0.000192 \textcolor{red}{ \checkmark  }
+$$
+
+
+c) $n=23$ and $\alpha = 0.01$, 
+$$
+\beta = \Phi(z_{ 0.01 }- \sqrt{ 23 }) = 0.006765 \textcolor{red}{ \checkmark  }
 $$
 
 **Note**

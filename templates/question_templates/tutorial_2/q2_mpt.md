@@ -4,7 +4,7 @@ Let X be a single observation from: $f(x| \theta)=\frac{\theta 2^{\theta}}{x^{\t
 
 a) For the hypothesis $H_0: \theta ={{theta_0 or u}}$ vs $H_1: \theta = {{theta_1 or u}}$, find the **MPT** of size $\alpha$
 b) Find the size and the power of the test for:
-    1) $\frac{3a}{b} > {{b_val or u}}$
-    2) $\frac{3a}{b} \leq {{b_val or u}}$
+    1) ${{lr_simp or u}} > {{b_val or u}}$
+    2) ${{lr_simp or u}} \leq {{b_val or u}}$
 
 

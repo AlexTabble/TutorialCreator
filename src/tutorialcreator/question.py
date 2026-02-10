@@ -4,6 +4,7 @@ from pathlib import Path
 from jinja2 import ChoiceLoader, Environment, FileSystemLoader
 
 from .loader import Loader
+from .logger import logger
 
 
 class Question:
@@ -32,7 +33,9 @@ class Question:
         self.params = params
 
         if len(self.computed) > 0:
-            return
+            logger.debug('Params already computed on previus iteration. Resetting params')
+            self.computed = {}
+            
         self.computed = self.loader().compute(params)
 
     def _render_template(self, template_path: Path, context: dict) -> str:
@@ -55,6 +58,7 @@ class Question:
         env.globals["tag"] = memo_macros.tag
 
         template = env.get_template(template_name)
+        logger.debug(f'Injecting template values into {template.filename} for {self.id}')
         return template.render(**context)
 
     def render_question(self) -> str:

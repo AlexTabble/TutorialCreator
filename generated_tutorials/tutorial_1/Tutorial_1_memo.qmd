@@ -18,32 +18,32 @@ a) The power function is:
 $$
 \begin{aligned}
 \pi(\mu) &= P(\text{Reject } H_0 \mid \mu) \\
-&=P(\bar{X} < 1.75 \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 5.099 })) \\
-&=P\Big(Z < \frac{ 1.76 - \mu }{ \sqrt{ 4 / 26 }}\Big) \\
-&=P(Z < \frac{ 1.76 - \mu }{ 2.0 / 5.099 }) \\
-&=P(Z < 4.487  -2.55 \mu | \mu) \\
-&= P(Z < 4.487 -2.55 \mu | \mu) \\
-&= \Phi(4.487 -2.55 \mu) \textcolor{red}{ \checkmark  }
+&=P(\bar{X} < 1.75 \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 4.243 })) \\
+&=P\Big(Z < \frac{ 2.7199999999999998 - \mu }{ \sqrt{ 4 / 18 }}\Big) \\
+&=P(Z < \frac{ 2.7199999999999998 - \mu }{ 2.0 / 4.243 }) \\
+&=P(Z < 5.77  -2.121 \mu | \mu) \\
+&= P(Z < 5.77 -2.121 \mu | \mu) \\
+&= \Phi(5.77 -2.121 \mu) \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
-b) For $\mu = 1.5$:
+b) For $\mu = 1.1$:
 
 $$
 \begin{aligned}
-\pi(1.5) &= \Phi(4.487  -2.55(1.5)) \\
-&= \Phi(0.663) \\
-&= 0.746 \textcolor{red}{ \checkmark  }
+\pi(1.1) &= \Phi(5.77  -2.121(1.1)) \\
+&= \Phi(3.437) \\
+&= 1.0 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
-c) For $\mu = 2.4$:
+c) For $\mu = 2.6$:
 
 $$
 \begin{aligned}
-\pi(2.4) &= \Phi(4.487 -2.55(2.4)) \\
-&= \Phi(-1.632) \\
-&= 0.051 \textcolor{red}{ \checkmark  }
+\pi(2.6) &= \Phi(5.77 -2.121(2.6)) \\
+&= \Phi(0.255) \\
+&= 0.6 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
@@ -74,16 +74,16 @@ Thus the power function is:
 
 $$
 \begin{aligned}
-\pi(\theta) &= P(Y_n < 1.8 | \theta) \\  
-&= \int^{ 1.8 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
-&= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 1.8 }_0 \\
-&= (\frac{ 1.8 }{\theta})^n \text{ for } \theta \geq 1.8 \textcolor{red}{ \checkmark  }
+\pi(\theta) &= P(Y_n < 2.7 | \theta) \\  
+&= \int^{ 2.7 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
+&= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 2.7 }_0 \\
+&= (\frac{ 2.7 }{\theta})^n \text{ for } \theta \geq 2.7 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
 Finally:
 
-If $\theta < 1.8 \text{ then } \pi(\theta) = P(Y_n < 1.8 | \theta) =1 \textcolor{red}{ \checkmark  }$  
+If $\theta < 2.7 \text{ then } \pi(\theta) = P(Y_n < 2.7 | \theta) =1 \textcolor{red}{ \checkmark  }$  
 
 ---
 
@@ -93,8 +93,8 @@ The power function is:
 
 $$
 \pi(\theta) = P(\text{Reject } H_0 \mid \theta) 
-= P(X_{(n)} > 2.1 \mid \theta) 
-= P(Y > 2.1 \mid \theta) \textcolor{red}{ \checkmark  }
+= P(X_{(n)} > 2.3 \mid \theta) 
+= P(Y > 2.3 \mid \theta) \textcolor{red}{ \checkmark  }
 $$
 
 where $Y = X_{(n)}$ is the $n$th order statistic. The density of $Y$ is:
@@ -114,14 +114,14 @@ Thus the power function:
 
 $$
 \begin{aligned}
-\pi(\theta) &= 1-P(Y \leq 2.1 | \theta) \\
-&= 1-\int^{ 2.1 }_0 n \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} dy \text{ for } 0 \leq y \leq \theta  \\
-&= 1-\Big[n \Big(\frac{1}{\theta} \Big)^{n \theta - \theta} \Big( \frac{y^{n \theta}}{n \theta} \Big)\Big]^ { 2.1 }_0 \\
-    &= 1-\Big( \frac{ 2.1 }{\theta} \Big)^{n \theta} \textcolor{red}{ \checkmark  } \text{ for } \theta \geq 2.1 \textcolor{red}{ \checkmark  }
+\pi(\theta) &= 1-P(Y \leq 2.3 | \theta) \\
+&= 1-\int^{ 2.3 }_0 n \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} dy \text{ for } 0 \leq y \leq \theta  \\
+&= 1-\Big[n \Big(\frac{1}{\theta} \Big)^{n \theta - \theta} \Big( \frac{y^{n \theta}}{n \theta} \Big)\Big]^ { 2.3 }_0 \\
+    &= 1-\Big( \frac{ 2.3 }{\theta} \Big)^{n \theta} \textcolor{red}{ \checkmark  } \text{ for } \theta \geq 2.3 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
-If $\theta < 2.1$ then $\pi(\theta)=P(Y > 2.1 | \theta) = 0 \textcolor{red}{ \checkmark  }$
+If $\theta < 2.3$ then $\pi(\theta)=P(Y > 2.3 | \theta) = 0 \textcolor{red}{ \checkmark  }$
 
 ---
 
@@ -130,41 +130,41 @@ If $\theta < 2.1$ then $\pi(\theta)=P(Y > 2.1 | \theta) = 0 \textcolor{red}{ \ch
 #### a) Minimizing $a\alpha + b\beta$ 
 
 According to Theorem 1.1, the test that minimizes the **linear combination** 
-$a \alpha + b \beta = 4 \alpha + 3 \beta$ **rejects the
+$a \alpha + b \beta = 4 \alpha + 1 \beta$ **rejects the
 null Hypothesis** $H_0: \theta = 0$ if
 
 $$
-\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} < \frac{b}{a} = \frac{ 3 }{ 4 }
+\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} < \frac{b}{a} = \frac{ 1 }{ 4 }
 $$
 
 But
 
 $$
-\frac{L(0 | x)}{L(0.7 | x)} = \frac{ 1 }{ 1.4 x + 0.3 }
+\frac{L(0 | x)}{L(0.5 | x)} = \frac{ 1 }{ 1.0 x + 0.5 }
 $$
 
 Therefore we reject $H_0$ if 
 
 $$
 \begin{aligned}
-& \frac{1}{ 1.4 x + 0.3 } < \frac{ 3 }{ 4 } \textcolor{red}{ \checkmark \checkmark  }\\
-& x > 0.738 \textcolor{red}{ \checkmark  }
+& \frac{1}{ 1.0 x + 0.5 } < \frac{ 1 }{ 4 } \textcolor{red}{ \checkmark \checkmark  }\\
+& x > 3.5 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
-Now we calculate $4 \alpha + 3 \beta$
+Now we calculate $4 \alpha + 1 \beta$
 
 #### **Type 1 Error: ** $\alpha$
 
 $$
 \begin{aligned}
 \alpha &= P(\text{Reject} H_0 | H_0 \text{ true}) \\
-&= P(x > \frac{ 3 }{ 4 } | \theta = 0) \textcolor{red}{ \checkmark  } \\
-&= P(x > 0.738 | \theta = 0) \\
-&= \int^1_{ 0.738 } f(x|\theta=0)dx \\
-&= \int^1_{ 0.738 } 1 dx \\
-&= 1 - 0.738 \\
-&= 0.262 \textcolor{red}{ \checkmark  }
+&= P(x > \frac{ 1 }{ 4 } | \theta = 0) \textcolor{red}{ \checkmark  } \\
+&= P(x > 3.5 | \theta = 0) \\
+&= \int^1_{ 3.5 } f(x|\theta=0)dx \\
+&= \int^1_{ 3.5 } 1 dx \\
+&= 1 - 3.5 \\
+&= -2.500 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
@@ -173,51 +173,51 @@ $$
 $$
 \begin{aligned}
 \beta &= P(\text{Do not reject } H_0 | H_1 \text{ true}) \\
-&= P(x \leq 0.738 | \theta = 2) \textcolor{red}{ \checkmark  }\\
-&= \int^{ 0.738 }_0 (1.4 x + 0.3) dx \\
-&= 0.603 \textcolor{red}{ \checkmark  }
+&= P(x \leq 3.5 | \theta = 2) \textcolor{red}{ \checkmark  }\\
+&= \int^{ 3.5 }_0 (1.0 x + 0.5) dx \\
+&= 7.875 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
-Therefore $4 \alpha + 3 \beta = 4(0.262)+3(0.603) = 2.856 \textcolor{red}{ \checkmark  }$
+Therefore $4 \alpha + 1 \beta = 4(-2.500)+1(7.875) = -2.125 \textcolor{red}{ \checkmark  }$
 
 #### b) Neyman–Pearson Most Powerful Test (MPT)
 
 $$
 \begin{aligned}
 \frac{L(\theta_0 | x)}{L(\theta_1 | x)} &< k \textcolor{red}{ \checkmark \checkmark  }\\
-\frac{1}{ 1.4 x + 0.3 } &< k \\
-\frac{1}{k} &< 1.4 x + 0.3 \\ 
-x > \frac{0.0714285714285714 \left(10.0 - 3.0 k\right)}{k} &= c \textcolor{red}{ \checkmark  }
+\frac{1}{ 1.0 x + 0.5 } &< k \\
+\frac{1}{k} &< 1.0 x + 0.5 \\ 
+x > \frac{0.5 \left(2.0 - k\right)}{k} &= c \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
 
-Now we must find c such that $\alpha = 0.1$:
+Now we must find c such that $\alpha = 0.3$:
 
 $$
 \begin{aligned}
-0.1 &= P(\text{Reject} H_0 | H_0 true) \\
+0.3 &= P(\text{Reject} H_0 | H_0 true) \\
 &= P(x > c | \theta =0) \textcolor{red}{ \checkmark \checkmark  }\\
 &= \int^1_c f(x|\theta = 0) dx \\
 &- \int^1_c 1 dx \\
 &= 1 - c \textcolor{red}{ \checkmark  }
-&= 0.9 \textcolor{red}{ \checkmark  }
+&= 0.7 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
-Finally we calculate $\beta$ for this test (with $c = 0.9$)
+Finally we calculate $\beta$ for this test (with $c = 0.7$)
 
 $$
 \begin{aligned}
 \beta &= P(\text{Do not reject} H_0 | H_1 \text{ true}) \\
-&= P(x \leq 0.9 | \theta = 0.7) \textcolor{red}{ \checkmark  }\\
-&= \int_0^{ 0.9 } f(x|\theta = 0.7) dx \\
-&= \int_0^{ 0.9 } 1.4 x + 0.3 dx \\
-&= 0.837 \textcolor{red}{ \checkmark  }
+&= P(x \leq 0.7 | \theta = 0.5) \textcolor{red}{ \checkmark  }\\
+&= \int_0^{ 0.7 } f(x|\theta = 0.5) dx \\
+&= \int_0^{ 0.7 } 1.0 x + 0.5 dx \\
+&= 0.595 \textcolor{red}{ \checkmark  }
 \end{aligned}
 $$
 
-Thus the power of the test is $1 - \beta$ = 0.163 $\textcolor{red}{ \checkmark  }$
+Thus the power of the test is $1 - \beta$ = 0.405 $\textcolor{red}{ \checkmark  }$
 
 ---

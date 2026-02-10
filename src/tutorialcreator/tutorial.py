@@ -11,6 +11,7 @@ from jinja2.loaders import FileSystemLoader
 from .loader import Loader
 from .question import Question
 from .tutorialconfig import TutorialConfig
+from .logger import logger
 import re
 
 class Tutorial:
@@ -26,6 +27,7 @@ class Tutorial:
         self.Questions: list[Question] = []
         self.config = config
         self.__is_docx : bool = False
+        logger.info(f'Created tutorial {name}')
 
     def add_question(self, q: Question):
         self.Questions.append(q)
@@ -35,14 +37,19 @@ class Tutorial:
         tutorial = []
         memo = []
 
+        logger.debug('Starting document content binding')
+
         for q in self.Questions:
             q.bind_params(self.config.get_question_params(q.id))
+
 
             question = q.render_question()
             answer = q.render_memo()
             if self.__is_docx:
                 pattern=r"\\textcolor\{(?:red|blue)\}\{.*?\}"
                 answer = re.sub(pattern, '', answer,flags=re.DOTALL)
+
+            logger.debug(f'{q.id} added to tutorial')
 
             tutorial.append(question)
             tutorial.append("\n---\n")
@@ -70,6 +77,7 @@ class Tutorial:
             lstrip_blocks=True,
         )
         template = env.get_template(self.config.header_template)
+        logger.debug(f'Inserting header metadata from {HEADER_ROOT}')
         return template.render(**self.config.get_tutorial_header())
 
     def bind_document(self, is_memo: bool = False) -> str:
@@ -86,9 +94,11 @@ class Tutorial:
 
         with open(self.tut_path, "w") as tut:
             tut.write(self.bind_document())
+            logger.debug(f'Creating quarto tutorial')
 
         with open(self.memo_path, "w") as memo:
             memo.write(self.bind_document(is_memo=True))
+            logger.debug('Creating quarto memo')
 
     def render(self) -> None:
         self.create_quarto()
@@ -143,4 +153,5 @@ class Tutorial:
                 memo_template_path=memo_template,
                 loader=loader,
             )
+            logger.debug(f'Adding question: {qid}')
             self.add_question(q)

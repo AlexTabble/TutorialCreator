@@ -4,7 +4,7 @@ format: pdf
 \begin{center}
 {\Large \textbf{ University of the Free State }}\\[0.3cm]
 {\large Department of Statistics }\\[0.2cm]
-{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
+{\large \textbf{ STSM3714 -- Inference II }}\\[0.3cm]
 
 \textbf{Due date:} 22 March 2026\\
 \textbf{Available marks:} 50
@@ -18,8 +18,8 @@ In a certain city, the number of car accidents on each day of the week is record
 
 | Day | Sunday | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday |
 |------|--------|---------|--------|----------|----------|---------|---------|
-| Number |  -2 |  -1 |  -3 |  2 |  2 |  2 |  1 | 
-(a) With $\alpha = 0.01$, test the null hypothesis that the probability for an accident is the same for all days of the week.
+| Number |  0 |  -2 |  -2 |  1 |  -2 |  1 |  -1 | 
+(a) With $\alpha = 0.05$, test the null hypothesis that the probability for an accident is the same for all days of the week.
 
 (b) Test the null hypothesis that an accident is twice as likely on a Saturday than on any other day.
 
@@ -35,14 +35,14 @@ Of 65 offspring of a certain cross between guinea pigs, 35 were red, 11 were bla
 
 ### **Question 3**
 
-Gilby classified 1871 school children according to intelligence and apparent familty economic level. They were classified as follows:
+Gilby classified 1907 school children according to intelligence and apparent familty economic level. They were classified as follows:
 
 |                   |   Dull |   Intelligent |   Very Capable |
 |:------------------|-------:|--------------:|---------------:|
-| Very Well Clother |     92 |           243 |            190 |
-| Well Clothed      |    147 |           310 |            297 |
-| Poorly Clothed    |    135 |           191 |            266 |
+| Very Well Clother |    105 |           235 |            208 |
+| Well Clothed      |    159 |           313 |            297 |
+| Poorly Clothed    |    135 |           204 |            251 |
 
-Test for independence at a 1.0% level.
+Test for independence at a 10.0% level.
 
 ---

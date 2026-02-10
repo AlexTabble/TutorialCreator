@@ -1,20 +1,12 @@
-import tkinter as tk
-from tkinter import filedialog
-
 import numpy as np
 import streamlit as st
 
 import tutorialcreator as tc
+from tutorialcreator.logger import logger
+
+logger.info('Starting GUI')
 
 st.set_page_config(page_title="Tutorial Creator", layout="wide")
-
-
-def select_folder():
-    root = tk.Tk()
-    root.withdraw()
-    folder_path = filedialog.askdirectory(parent=root)
-    root.destroy()
-    return folder_path
 
 
 st.title("Statistics Tutorial Creator", text_alignment="center")
@@ -28,7 +20,6 @@ with st.container():
 
         selected_module = st.selectbox("Select a Module", ("STSM3714", "STSM2624"))
         selected_tutorial = st.selectbox("Select a Tutorial", tc.list_tutorials())
-
 
         selected_output_format = st.selectbox(
             "Select an output format", ("pdf", "docx", "html")
@@ -45,18 +36,23 @@ with st.container():
         )
 
         header = selected_meta.cfg.get_tutorial_header()
-        
+
         selected_meta.tut.config.set_seed(seed=int(selected_seed))
         print(selected_meta.tut.config.get_tutorial_metadata())
 
         def render_click() -> None:
 
+            logger.info('Rendering tutorial from GUI')
+
             with st.spinner("Rendering Tutorial ..."):
                 if selected_output_format == "pdf":
+                    logger.info('Rendering to pdf')
                     selected_meta.tut.render()
                 elif selected_output_format == "html":
+                    logger.info('Rendering to html')
                     selected_meta.tut.preview()
                 else:
+                    logger.info('Rendering to docx')
                     selected_meta.tut.render_docx()
 
         st.button(label="Render", on_click=render_click)
