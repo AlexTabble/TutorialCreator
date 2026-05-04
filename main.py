@@ -1,4 +1,3 @@
-import numpy as np
 import streamlit as st
 
 import tutorialcreator as tc
@@ -28,8 +27,6 @@ with st.container():
     with col2.container():
         st.subheader("Seed")
         selected_seed = st.text_input("Seed", value="42")
-        np.random.seed(int(selected_seed))
-        print(selected_seed)
 
         selected_meta = tc.select_tutorial(
             module=selected_module, tutorial=selected_tutorial
@@ -38,7 +35,6 @@ with st.container():
         header = selected_meta.cfg.get_tutorial_header()
 
         selected_meta.tut.config.set_seed(seed=int(selected_seed))
-        print(selected_meta.tut.config.get_tutorial_metadata())
 
         def render_click() -> None:
 
@@ -90,3 +86,4 @@ with st.container():
 
             st.write(selected_meta.cfg.get_tutorial_header())
             st.write(selected_meta.cfg.get_tutorial_metadata())
+

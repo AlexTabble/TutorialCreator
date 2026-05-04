@@ -1,0 +1,22 @@
+## Example 1.2
+
+Suppose $X_1,\dots, X_n \sim N(\theta, \sigma^2)$ where $\sigma^2 = {{var}}$. We
+want to test whether $\theta$ could be larger than ${{crit_reg}}$.
+
+$$
+\begin{aligned}
+    H_0 &: \theta \le {{crit}} \\
+    H_1 &: \theta > {{crit}}
+\end{aligned}
+$$
+
+We decide to reject $H_0$ if the sample mean is larger than ${{crit_v}}$. Thus the
+critical region 
+
+$$
+R = \{ x : \bar{x} \le {{crit_v}} \}
+$$
+specifies the test and the power function.
+
+a) Determine the power function of the test.
+b) For $n={{n}}$ and $\theta={{theta}}$, determine whether $\theta > {{crit_reg}}$

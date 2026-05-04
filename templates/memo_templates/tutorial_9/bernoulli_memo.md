@@ -36,7 +36,7 @@ b)
 $$
 \begin{aligned}
 &2z_{1-\alpha/2}\sqrt{\hat{p}(1-\hat{p})(1-2\hat{p})^2}{n} \\
-&= 2({{z_score}})\sqrt{ {{p}} {{one_min_p}} ({{one_min_2p}})^2 }{ {{n}} } {{ticks(1)}} \\
+&= 2({{z_score}})\sqrt{ {{p}} ({{one_min_p}}) ({{one_min_2p}})^2 }{ {{n}} } {{ticks(1)}} \\
 &= {{ans}} {{ticks(1)}}
 \end{aligned}
 $$

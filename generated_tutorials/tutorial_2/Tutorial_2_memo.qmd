@@ -15,12 +15,12 @@ format: pdf
 Reject $H_0$ if:
 $$
 \begin{aligned}
-\frac{L(\theta_0 | x)}{L(\theta_1 | x)} &< \frac{b}{a} = \frac{ 2 }{ 2 } \textcolor{red}{ \checkmark \checkmark  }\\
-\frac{\frac{1}{\theta^n_{0}} e^{- 1/\theta_{0} \sum x_{i}}}{ \frac{1}{\theta^n_{1}}e^{- 1/\theta_{1} \sum x_{i}}} &< \frac{ 2 }{ 2 } \\
-\Big( \frac{\theta_1}{\theta_0} \Big)^n e^{\Big( \frac{1}{\theta_1} - \frac{1}{\theta_0} \Big) \sum x_i} &< 1.0 \\
-n ln\Big( \frac{\theta_1}{\theta_0} \Big) + \Big( \frac{1}{\theta_1} + \frac{1}{\theta_0} \Big) \sum x_i &< ln 1.0 \\
-\frac{1}{n} \sum x_i &< \frac{ln 1.0 -n ln\Big(\frac{\theta_1}{\theta_0}\Big)}{n\Big(\frac{1}{\theta_1} - \frac{1}{\theta_0}\Big)} \\
-\bar{x} < \text{RHS where RHS } &= \frac{ln 1.0 -n ln\Big(\frac{\theta_1}{\theta_0}\Big)}{n\Big(\frac{1}{\theta_1} - \frac{1}{\theta_0}\Big)} \textcolor{red}{ \checkmark  } 
+\frac{L(\theta_0 | x)}{L(\theta_1 | x)} &< \frac{b}{a} = \frac{ 2 }{ 2 } \text{✓}\\
+\frac{\theta^n_{0} e^{-\theta_{0} \sum x_{i}}}{ \theta^n_{1}e^{\theta_{1} \sum x_{i}}} &< \frac{ 2 }{ 2 } \\
+\Big( \frac{\theta_0}{\theta_1} \Big)^n e^{\Big( \theta_1 - \theta_0 \Big) \sum x_i} &< 1.0 \\
+n ln\Big( \frac{\theta_0}{\theta_1} \Big) + \Big( \theta_1 - \theta_0 \Big) \sum x_i &< ln 1.0 \\
+\frac{1}{n} \sum x_i &< \frac{ln 1.0 -n ln\Big(\frac{\theta_0}{\theta_1}\Big)}{n\Big(\theta_1 - \theta_0\Big)} \\
+\bar{x} < \text{RHS where RHS } &= \frac{ln 1.0 -n ln\Big(\frac{\theta_0}{\theta_1}\Big)}{n\Big(\theta_1 - \theta_0\Big)} \text{✓} 
 \end{aligned}
 $$
 
@@ -33,7 +33,7 @@ $$
 \begin{aligned}
 \frac{L(\theta_0 | x)}{L(\theta_1 |x)} &< \frac{b}{a} \\
 \frac{ \frac{2}{x^{2}} }{ \frac{8}{x^{3}} } &< \frac{b}{a} \\
-x &>\frac{4 b}{a}
+x &<\frac{4 b}{a}
 \end{aligned}
 $$
 
@@ -41,33 +41,33 @@ b.i) First we get $\alpha$ and $\beta$:
 
 $$
 \begin{aligned}
-\alpha &= P(\text{Reject }H_0 | H_0\text{ true}) = P(x > \frac{4 b}{a} | \theta = 1) \\
-&= \int^{\infty}_{ \frac{4 b}{a} } \frac{2}{x^{2}} dx \\
-&= \left[- \frac{2}{x}\right]_{\frac{4 b}{a}}^{\infty}\\
-&= \frac{a}{2 b}
+\alpha &= P(\text{Reject }H_0 | H_0\text{ true}) = P(x < \frac{4 b}{a} | \theta = 1) \\
+&= \int_{ 2 }^{ \frac{4 b}{a} } \frac{2}{x^{2}} dx \\
+&= \left[- \frac{2}{x}\right]^{\frac{4 b}{a}}_{2}\\
+&= \frac{- \frac{a}{2} + b}{b}
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-\beta &= P(\text{Reject }H_0 | H_1\text{ true}) = P(x \leq \frac{4 b}{a}| \theta = 2) \\
-&= \int_{ 2 }^{ \frac{4 b}{a} } \frac{8}{x^{3}} dx \\
-&= \left[- \frac{4}{x^{2}}\right]_{2}^{\frac{4 b}{a}}\\
-&= - \frac{a^{2}}{4 b^{2}} + 1
+\beta &= P(\text{Reject }H_0 | H_1\text{ true}) = P(x \geq \frac{4 b}{a}| \theta = 2) \\
+&= \int_{ \frac{4 b}{a} }^{\infty} \frac{8}{x^{3}} dx \\
+&= \left[- \frac{4}{x^{2}}\right]^{\infty}_{\frac{4 b}{a}}\\
+&= \frac{a^{2}}{4 b^{2}}
 \end{aligned}
 $$
 
-Power of the test is $1-\beta = \frac{a^{2}}{4 b^{2}}$
+Power of the test is $1-\beta = - \frac{a^{2}}{4 b^{2}} + 1$
 
 b.ii)
 
 size of the test is:
 $$
-\alpha = P(\text{Reject } H_0 | H_0 \text{ true}) = P(x > \frac{4 b}{a}| \theta = 1) = 1
+\alpha = P(\text{Reject } H_0 | H_0 \text{ true}) = P(x < \frac{4 b}{a}| \theta = 1) = 0
 $$
 
 $$
-\beta = P(\text{Do not reject }H_0 | H_1\text{ true}) = P(x \leq \frac{4 b}{a}| \theta = 2) = 0
+\beta = P(\text{Do not reject }H_0 | H_1\text{ true}) = P(x \ge \frac{4 b}{a}| \theta = 2) = 1
 $$
 
 Power of the test is: $1-\beta = 1-0=1$
@@ -76,13 +76,15 @@ Power of the test is: $1-\beta = 1-0=1$
 
 #### **Question 3**
 
-We must reject H_0 if:
+We must reject $H_0$ if:
 $$
 \begin{aligned}
 \frac{L(\sigma^2_0 | x)}{L(\sigma^2_1 | x)} &< k \\
-\frac{(2\pi 1)^{-n/2} exp(\frac{-1}{2(1)}\sum (x_i-0^2))}{(2\pi 2)^{-n/2} exp(\frac{-1}{2(2)} \sum (x_i-0)^2 )} &< k \textcolor{red}{ \checkmark  } \\
-2^{\frac{n}{2}} e^{ -0.25 \sum x_i^2} &< k \\
-\sum x_i^2 < - 0.25 \ln{\left(2^{- \frac{n}{2}} k \right)} = c \textcolor{red}{ \checkmark  }
+\frac{(2\pi 3)^{-n/2} exp(\frac{-1}{2(3)}\sum (x_i-0^2))}{(2\pi 5)^{-n/2} exp(\frac{-1}{2(5)} \sum (x_i-0)^2 )} &< k \text{✓} \\
+\left(\frac{5}{3}\right)^{\frac{n}{2}} e^{ - \frac{1}{15} \sum x_i^2} &< k \\
+e^{ - \frac{1}{15} \sum x_i^2} &< k \left(\frac{5}{3}\right)^{- \frac{n}{2}} \\
+- \frac{1}{15} \sum x_i^2 &< \ln \Big( k \left(\frac{5}{3}\right)^{- \frac{n}{2}} \Big) \\
+\sum x_i^2 > - 15 \ln{\left(\left(\frac{5}{3}\right)^{- \frac{n}{2}} k \right)} = c \text{✓}
 \end{aligned}
 $$
 
@@ -90,10 +92,10 @@ then
 
 $$
 \begin{aligned}
-0.05 = \alpha = P(\text{Reject} H_0 | H_0 \text{ true}) &= P(\sum x_i^2 > c | \sigma^2 = 1) \textcolor{red}{ \checkmark  } \\
-&= P(\frac{\sum x_i^2}{\sigma^2} > \frac{c}{\sigma^2} | \sigma^2 = 1) \\
-&= P(T > \frac{c}{ 1 } | T ~ \chi^2_n) \\
-&= 1 - P( T \leq T ~ \chi^2_n) \textcolor{red}{ \checkmark  }
+0.05 = \alpha = P(\text{Reject} H_0 | H_0 \text{ true}) &= P(\sum x_i^2 > c | \sigma^2 = 3) \text{✓} \\
+&= P(\frac{\sum x_i^2}{\sigma^2} > \frac{c}{\sigma^2} | \sigma^2 = 3) \\
+&= P(T > \frac{c}{ 3 } | T ~ \chi^2_n) \\
+&= 1 - P( T \leq T ~ \chi^2_n) \text{✓}
 \end{aligned}
 $$
 
@@ -101,27 +103,27 @@ which means
 
 $$
 \begin{aligned}
-F_T(\frac{c}{ 1 }) &= 0.95 \\
-\frac{c}{ 1 } = F_T^{-1}(0.95)
-&= 1 F_T^{-1}(0.95)
+F_T(\frac{c}{ 3 }) &= 0.95 \\
+\frac{c}{ 3 } = F_T^{-1}(0.95)
+&= 3 F_T^{-1}(0.95)
 \end{aligned}
 $$
 
-Reject $H_0$ if $\sum x_i^2 > 1 \chi^{-1}(0.95)$
+Reject $H_0$ if $\sum x_i^2 > 3 \chi^{-1}(0.95)$
 
-b) Reject $H_0$ if $\sum x_i^2 > 2 \chi^2_{ 11 ,0.95)}$
+b) Reject $H_0$ if $\sum x_i^2 > 2 \chi^2_{ 10 ,0.95}$
 
-thus $\sum x_i^2 > 2( 19.675 ) = 19.675$
+thus $\sum x_i^2 > 2( 18.307 ) = 54.921$
 
 **Note**
-Get chi-val either using F-table or by using 1CHISQ.INV(0.95,9) in Excel
+Get chi-val either using F-table or by using 3CHISQ.INV(0.95,9) in Excel
 
 c) $$
 \begin{aligned}
-\beta = P(\text{Do not reject }H_0 | H_1 \text{ true}) &= P(\sum x_i^2 \leq 2 | \sigma^2 = 2) \\
-&= P(T \leq \frac{ 19.675 }{ 2 } | \sigma^2 = 2) \\
-&= F_T(9.838) \text{ where } T ~ \chi^2_{ 11 } \\
-&= 0.455
+\beta = P(\text{Do not reject }H_0 | H_1 \text{ true}) &= P(\sum x_i^2 \leq 5 | \sigma^2 = 5) \\
+&= P(T \leq \frac{ 54.921 }{ 5 } | \sigma^2 = 5) \\
+&= F_T(10.984) \text{ where } T ~ \chi^2_{ 10 } \\
+&= 0.641
 \end{aligned}
 $$
 
@@ -134,101 +136,120 @@ $f(x | \lambda) = p(1-p)^x$ so $L(p|x)=p^n(1-p)^{\sum x_i}$
 Reject $H_0$ if:
 $$
 \begin{aligned}
-\frac{L(0.48 | x)}{L(0.21 | x)} &< 97 \\
-\frac{ 0.48^{ 6 } 0.52^{\sum x_i} }{ 0.21^{ 6 } 0.79^{\sum x_i} } &< 97 \textcolor{red}{ \checkmark  }\\
-142.60398(0.65823)^{\sum x_i} &< 97 \\
-\sum x_i &> 0.9215 \textcolor{red}{ \checkmark  }
+\frac{L(0.51 | x)}{L(0.21 | x)} &< 97 \\
+\frac{ 0.51^{ 6 } 0.49^{\sum x_i} }{ 0.21^{ 6 } 0.79^{\sum x_i} } &< 97 \text{✓}\\
+205.166(0.6203)^{\sum x_i} &< 97 \\
+\sum x_i &> 1.5684 \text{✓}
 \end{aligned}
 $$
 
 Size of the test $\alpha$ is:
 $$
 \begin{aligned}
-\alpha &= P(\text{Reject} H_0 | H_0 \text{true}) = P(\sum x_i > 0.9215 | p = 0.48) \textcolor{red}{ \checkmark  }\\
-&= 1-P(\sum x_i \leq 0.9215 | \sum x \sim N Bin(6,0.48)) \\
-&= 1-P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.48)) \\
-&= 1-F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.48) = 0.9496 \textcolor{red}{ \checkmark  }
+\alpha &= P(\text{Reject } H_0 | H_0 \text{ true}) = P(\sum x_i > 1.5684 | p = 0.51) \text{✓}\\
+&= 1-P(\sum x_i \leq 1.5684 | \sum x \sim N Bin(6,0.51)) \\
+&= 1-P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.51)) \\
+&= 1-F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.51) \\
+&= 1 - \big[ \binom{ 6 + 0 - 1}{0} 0.51^{ 6 } (1- 0.51)^0 + \binom{ 6 + 1 - 1 }{1} 0.51^{ 6 }(1-0.51)^1  \big] \\
+&= 0.9307 \text{✓}
 \end{aligned}
 $$
 
-Size of the test $\beta$ is:
+$\beta$ is:
 
 $$
 \begin{aligned}
-\beta &= P(\text{Reject} H_0 | H_1 \text{true}) = P(\sum x_i \leq 0.9215 | p = 0.48) \textcolor{red}{ \checkmark  }\\
-&= P(\sum x_i \leq 0.9215 | \sum x \sim N Bin(6,0.48)) \\
-&= P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.48)) \\
-&= F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.48) = 0.0005 \textcolor{red}{ \checkmark  }
+\beta &= P(\text{Do not Reject } H_0 | H_1 \text{ true}) = P(\sum x_i \leq 1.5684 | p = 0.21) \text{✓}\\
+&= P(\sum x_i \leq 1.5684 | \sum x \sim N Bin(6,0.21)) \\
+&= P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.21)) \\
+&= F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.21) \\
+&= 1 - \big[ \binom{ 6 + 0 - 1}{0} 0.21^{ 6 } (1- 0.21)^0 + \binom{ 6 + 1 - 1 }{1} 0.21^{ 6 }(1-0.21)^1  \big] \\
+&= 0.0005 \text{✓}
 \end{aligned}
 $$
 
 Finally:
 $$
-1 \alpha + 97 \beta = 1(0.9496) + 97(0.0005)=0.9974 \textcolor{red}{ \checkmark  }
+1 \alpha + 97 \beta = 1(0.9307) + 97(0.0005)=0.9784 \text{✓}
 $$
 
 ---
 
 #### **Question 5**
 
-$\bar{X} \sim N(\mu, 4/n$ has pdf $g(\bar{x}|\mu)=\frac{1}{\sqrt{ 4/n \sqrt{2\pi}}} e^{-\frac{(\bar{x}-\mu)^2}{2 \times 4 / n}}$
+$\bar{X} \sim N(\mu, 4/n)$ has pdf $g(\bar{x}|\mu)=\frac{1}{\sqrt{ 4/n \sqrt{2\pi}}} e^{-\frac{(\bar{x}-\mu)^2}{2 \times 4 / n}}$
 
 Reject $H_0$ if: 
 $$
 \begin{aligned}
-\frac{g(\bar{x} | -2)}{g(\bar{x} | 2)} &< k \\
-\frac{ \frac{1}{ \sqrt{ 4/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} -2)^2}{2\times 4/n}} }{\frac{1}{ \sqrt{ 4/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} 2)^2}{2\times 4/n}}} &< k \textcolor{red}{ \checkmark  }\\
-e^{ \frac{(x -2)^2}{2\times4/n} - \frac{x +2}{2\times4/n} } &< k \\
-(\bar{x} -2)^2 + (\bar{x} + 2)^2 &< \frac{ 8 }{n} ln(k) \\
--8\bar{x} &< \frac{ 8 }{n} ln(k) \\
-\bar{x} &> -\frac{ 1.0 }{n} ln(k) = c \textcolor{red}{ \checkmark  }
+\frac{g(\bar{x} | -1)}{g(\bar{x} | 1)} &< k \\
+\frac{ \frac{1}{ \sqrt{ 4/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} -1)^2}{2\times 4/n}} }{\frac{1}{ \sqrt{ 4/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} -1)^2}{2\times 4/n}}} &< k \text{✓}\\
+e^{ \frac{(x -1)^2}{2\times4/n} - \frac{x +1}{2\times4/n} } &< k \\
+(\bar{x} -1)^2 + (\bar{x} + 1)^2 &< \frac{ 8 }{n} ln(k) \\
+-4\bar{x} &< \frac{ 8 }{n} ln(k) \\
+\bar{x} &> -\frac{ 2.0 }{n} ln(k) = c \text{✓}
 \end{aligned}
 $$
 
-You can't stop here i.t.o finding the rejection rule because k(and c) is unkown
+You can't stop here i.t.o. finding the rejection rule because k(and c) is unknown
 
 $$
 \begin{aligned}
 \pi(\mu) &= P(\text{Reject }H_0 | \mu) = P_{\mu}(\bar{X} > c) \\
 &= P_{\mu}(\frac{\bar{X}-\mu}{2/\sqrt{n}} > \frac{c-\mu}{2/\sqrt{n}}) \\
 &= 1 - P_{\mu}( Z \leq \frac{c-\mu}{2/\sqrt{n}}) \\
-&= 1 - \Phi(\frac{c-\mu}{2/\sqrt{n}}) \textcolor{red}{ \checkmark  }
+&= 1 - \Phi(\frac{c-\mu}{2/\sqrt{n}}) \text{✓}
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-\alpha &= \pi(-2) = 1 - \Phi(\frac{c + -2 }{2 / \sqrt{n}})  \\
-1 - \alpha &= \Phi(\frac{c + -2 }{2/\sqrt{n}}) \textcolor{red}{ \checkmark  }\\
-\Phi^{-1}(1-\alpha) &= \frac{c+ -2 }{2/\sqrt{n}} = z_{1-\alpha} \\
+\alpha &= \pi(-1) = 1 - \Phi(\frac{c + 1 }{2 / \sqrt{n}})  \\
+1 - \alpha &= \Phi(\frac{c + 1 }{2/\sqrt{n}}) \text{✓}\\
+\Phi^{-1}(1-\alpha) &= \frac{c+ 1 }{2/\sqrt{n}} = z_{1-\alpha} \\
 c &= \frac{2}{\sqrt{n}} z_{1-\alpha}^{-1} 
 \end{aligned}
 $$
 
-Reject $H_0$ if $\bar{x} > \frac{2}{\sqrt{n}} z_{1-\alpha}^{-1} -1 \textcolor{red}{ \checkmark  }$
+Reject $H_0$ if $\bar{x} > \frac{2}{\sqrt{n}} z_{1-\alpha}^{-1} -1 \text{✓}$
 
 $$
 \begin{aligned}
-\beta &= 1 - \pi(2) = 1 - \Big[ 1-\Phi(\frac{2/\sqrt{n}z_{1-\alpha}^{-1 -2}}{2/\sqrt{n}}) \Big] \\
-&= \Phi(z_{1-\alpha} - \sqrt{n} )
+\beta &= 1 - \pi(1) = 1 - \Big[ 1-\Phi \Big(\frac{\frac{2}{\sqrt{n}}z_{1-\alpha}^{-1 -1}}{2/\sqrt{n}} \Big) \Big] \\
+&= \Phi(z_{1-\alpha} - \sqrt{n} ) \\
 \end{aligned}
 $$
 
-a) $n=23$ and $\alpha = 0.02$, 
+a) $n=25$ and $\alpha = 0.02$, 
 $$
-\beta = \Phi(z_{ 0.02 }- \sqrt{ 23 }) = 0.003053 \textcolor{red}{ \checkmark  }
+\begin{aligned}
+\beta &= \Phi(z_{1- 0.02 }- \sqrt{ 25 })  \\
+&= \Phi( 2.053749 - \sqrt{ 25 } ) \\
+&= \Phi( -2.95 ) \\
+&= 0.0016 \text{✓}
+\end{aligned}
 $$
 
 
-b) $n=27$ and $\alpha = 0.05$, 
+b) $n=24$ and $\alpha = 0.005$, 
 $$
-\beta = \Phi(z_{ 0.05 }- \sqrt{ 27 }) = 0.000192 \textcolor{red}{ \checkmark  }
+\begin{aligned}
+\beta &= \Phi(z_{1- 0.005 }- \sqrt{ 24 }) \\
+&= \Phi(2.575829 - \sqrt{ 24 }) \\
+&= \Phi( -2.32 ) \\
+&= 0.0101 \text{✓}
+\end{aligned}
 $$
 
 
-c) $n=23$ and $\alpha = 0.01$, 
+c) $n=25$ and $\alpha = 0.01$, 
 $$
-\beta = \Phi(z_{ 0.01 }- \sqrt{ 23 }) = 0.006765 \textcolor{red}{ \checkmark  }
+\begin{aligned}
+\beta &= \Phi(z_{1- 0.01 }- \sqrt{ 25 }) \\
+&= \Phi(2.326348 - \sqrt{ 25 }) \\
+&= \Phi( -2.67 ) \\
+&= 0.0038 \text{✓}
+\end{aligned}
 $$
 
 **Note**

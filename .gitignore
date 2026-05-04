@@ -12,6 +12,7 @@ wheels/
 #Private files
 tutorials
 generated_tutorials/*
-templates/memo_templates/*
-templates/question_templates/*
+# templates/memo_templates/*
+# templates/question_templates/*
 src/tutorialcreator/tutorials
+*.log

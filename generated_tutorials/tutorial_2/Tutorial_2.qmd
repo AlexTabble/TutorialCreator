@@ -31,10 +31,10 @@ for RHS.
 
 Let X be a single observation from: $f(x| \theta)=\frac{\theta 2^{\theta}}{x^{\theta+1}}$, $2 \leq x < \infty$.
 
-a) For the hypothesis $H_0: \theta =2$ vs $H_1: \theta = 3$, find the **MPT** of size $\alpha$
+a) For the hypotheses $H_0: \theta =1$ vs $H_1: \theta = 2$, find the test that minimizes $a\alpha + b\beta$.
 b) Find the size and the power of the test for:
-    1) $\frac{3 b}{a} > 2$
-    2) $\frac{3 b}{a} \leq 2$
+    a) $\frac{4 b}{a} > 2$
+    b) $\frac{4 b}{a} \leq 2$
 
 
 
@@ -45,13 +45,13 @@ b) Find the size and the power of the test for:
 Consider a random sample of size n from a normal distribuition with mean zero and unknown variance $\sigma^2$. We want to test the hypotheses: 
 $$
 \begin{aligned}
-H_0:& \sigma^2= 2 
-H_1:& \sigma^2 = 3
+H_0&: \sigma^2= 3  \\
+H_1&: \sigma^2 = 5
 \end{aligned}
 $$
 
-a) Find the most powerful test (MPT) of size $\alpha = 3$ or smaller.
-b) Determine the test in (a) when $n = 15$. 
+a) Find the most powerful test (MPT) of size $\alpha = 0.05$ or smaller.
+b) Determine the test in (a) when $n = 10$. 
 c) Find the probability of the Type II error.
 
 **Hint**
@@ -76,7 +76,7 @@ H_1: p= 0.21
 \end{aligned}
 $$
 
-Determine the size of the test, and the minimum value of $1 \alpha + 100 \beta$ that can be attained.
+Determine the size of the test, and the minimum value of $1 \alpha + 97 \beta$ that can be attained.
 
 **Hint**
 If $X_i \sim Geo(p)\text{ then } \sum^r_{i=1}X_i \sim NBin(r,p)$
@@ -91,14 +91,14 @@ Suppose we have a random sample from a normal distribution with unkown mean $\mu
 We want to test:
 $$
 \begin{aligned}
-H_0: \mu = -1 \\
-H_1: \mu = 1
+H_0&: \mu = -1 \\
+H_1&: \mu = 1
 \end{aligned}
 $$
-Determine the minimum value of $3 \alpha + 1 \beta$ that can be attained for
-a) $n=13$, $\alpha=0.01$
-b) $n=18$, $\alpha=0.1$
-c) $n=19$, $\alpha=0.01$
+For the **MPT** of size $\alpha$ find $\beta$ for:
+a) $n=25$, $\alpha=0.02$
+b) $n=24$, $\alpha=0.005$
+c) $n=25$, $\alpha=0.01$
 
 **Instruction**: Use a sufficient statistic's density function to get your rejection rule.
 For MPT's, we got th1.3 form th1.2. You can get a similar result from th1.1

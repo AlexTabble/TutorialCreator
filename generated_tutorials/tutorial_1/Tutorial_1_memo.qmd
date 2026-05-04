@@ -7,10 +7,6 @@ format: pdf
 - The tutorial session will be held 14:10-17:00 in Modlec Lab B4. 
 - Attend the tutorial from the start i.e. 14:10 (or 16:10 for those with clashes), as the student assistants may leave when the last student leaves. (If you finish the tutorial at home and have no questions to ask, then you can just hand your tutorial in at 14:10 at the tutorial session and then leave.) 
 - Hand your completed tutorial in to the student assistant before the end of the tutorial session. 
-
-
----
-
 #### **Question 1**
 
 a) The power function is:
@@ -18,22 +14,22 @@ a) The power function is:
 $$
 \begin{aligned}
 \pi(\mu) &= P(\text{Reject } H_0 \mid \mu) \\
-&=P(\bar{X} < 1.75 \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 4.243 })) \\
-&=P\Big(Z < \frac{ 2.7199999999999998 - \mu }{ \sqrt{ 4 / 18 }}\Big) \\
-&=P(Z < \frac{ 2.7199999999999998 - \mu }{ 2.0 / 4.243 }) \\
-&=P(Z < 5.77  -2.121 \mu | \mu) \\
-&= P(Z < 5.77 -2.121 \mu | \mu) \\
-&= \Phi(5.77 -2.121 \mu) \textcolor{red}{ \checkmark  }
+&=P(\bar{X} < 1.75 \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 4.123 })) \\
+&=P\Big(Z < \frac{ 3.73 - \mu }{ \sqrt{ 4 / 17 }}\Big) \\
+&=P(Z < \frac{ 3.73 - \mu }{ 2.0 / 4.123 }) \\
+&=P(Z < 7.69  -2.062 \mu | \mu) \\
+&= P(Z < 7.69 -2.062 \mu | \mu) \\
+&= \Phi(7.69 -2.062 \mu) \text{✓}
 \end{aligned}
 $$
 
-b) For $\mu = 1.1$:
+b) For $\mu = 1.3$:
 
 $$
 \begin{aligned}
-\pi(1.1) &= \Phi(5.77  -2.121(1.1)) \\
-&= \Phi(3.437) \\
-&= 1.0 \textcolor{red}{ \checkmark  }
+\pi(1.3) &= \Phi(7.69  -2.062(1.3)) \\
+&= \Phi(5.01) \\
+&= 1.0 \text{✓}
 \end{aligned}
 $$
 
@@ -41,14 +37,14 @@ c) For $\mu = 2.6$:
 
 $$
 \begin{aligned}
-\pi(2.6) &= \Phi(5.77 -2.121(2.6)) \\
-&= \Phi(0.255) \\
-&= 0.6 \textcolor{red}{ \checkmark  }
+\pi(2.6) &= \Phi(7.69 -2.062(2.6)) \\
+&= \Phi(2.33) \\
+&= 0.9901 \text{✓}
 \end{aligned}
 $$
 
 **Note**
- $\Phi(\cdot)$ can be obtained from the standard normal table or with `=NORM.S.DIST(..., TRUE)` in Excel.
+ $\Phi(\cdot)$ can be obtained from the standard normal table or with `=NORM.S.DIST(..., TRUE)` in Excel. Students must know both ways!
 
 ---
 
@@ -61,29 +57,29 @@ $$
 f_{Y_n}(y) &= n f_X(y) [F_X(y)]^{n-1} \\
 &= n \frac{1}{\theta}(\int^{y_n}_{0} \frac{1}{\theta} dx)^{n-1} \\
 &= n \frac{1}{\theta}(\frac{1}{\theta})^{n-1}(\left[x \right]^{y_n}_0)^{n-1} \\
-&= \frac{ny_n^{n-1}}{\theta^n} \textcolor{red}{ \checkmark  } \text{ for } 0 \leq y_n \leq \theta
+&= \frac{ny_n^{n-1}}{\theta^n} \text{✓} \text{ for } 0 \leq y_n \leq \theta
 \end{aligned}
 $$
 
 $Y_n = X_{(n)}$, i.e. the $n^{th}$ order statistic. We need the density of $Y_n$:
 
-for $0 \leq y_n \leq \theta \textcolor{red}{ \checkmark  }$
+for $0 \leq y_n \leq \theta \text{✓}$
 
 $X_i \sim Uniform(0, \theta)$
 Thus the power function is:
 
 $$
 \begin{aligned}
-\pi(\theta) &= P(Y_n < 2.7 | \theta) \\  
-&= \int^{ 2.7 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
-&= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 2.7 }_0 \\
-&= (\frac{ 2.7 }{\theta})^n \text{ for } \theta \geq 2.7 \textcolor{red}{ \checkmark  }
+\pi(\theta) &= P(Y_n < 1.5 | \theta) \\  
+&= \int^{ 1.5 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
+&= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 1.5 }_0 \\
+&= (\frac{ 1.5 }{\theta})^n \text{ for } \theta \geq 1.5 \text{✓}
 \end{aligned}
 $$
 
 Finally:
 
-If $\theta < 2.7 \text{ then } \pi(\theta) = P(Y_n < 2.7 | \theta) =1 \textcolor{red}{ \checkmark  }$  
+If $\theta < 1.5 \text{ then } \pi(\theta) = P(Y_n < 1.5 | \theta) =1 \text{✓}$  
 
 ---
 
@@ -93,8 +89,8 @@ The power function is:
 
 $$
 \pi(\theta) = P(\text{Reject } H_0 \mid \theta) 
-= P(X_{(n)} > 2.3 \mid \theta) 
-= P(Y > 2.3 \mid \theta) \textcolor{red}{ \checkmark  }
+= P(X_{(n)} > 2.2 \mid \theta) 
+= P(Y > 2.2 \mid \theta) \text{✓}
 $$
 
 where $Y = X_{(n)}$ is the $n$th order statistic. The density of $Y$ is:
@@ -106,7 +102,7 @@ f(y) &= n fx(y)(F_x(y))^{n-1} \\
 &= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big([ (\frac{1}{\theta^{\theta} -1}) \frac{1}{\theta} x^{\theta} ]_0^y \Big)^{n-1} \\
 &= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big(\Big( \frac{y}{\theta}  \Big)^{\theta}\Big)^{n-1} \\
 &= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} \\
-&= n \Big( \frac{y}{\theta} \Big)^{n \theta - 1} \textcolor{red}{ \checkmark  } \text{ for } 0 \leq y \leq \theta \textcolor{red}{ \checkmark  }
+&= n \Big( \frac{y}{\theta} \Big)^{n \theta - 1} \text{✓} \text{ for } 0 \leq y \leq \theta \text{✓}
 \end{aligned}
 $$
 
@@ -114,14 +110,14 @@ Thus the power function:
 
 $$
 \begin{aligned}
-\pi(\theta) &= 1-P(Y \leq 2.3 | \theta) \\
-&= 1-\int^{ 2.3 }_0 n \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} dy \text{ for } 0 \leq y \leq \theta  \\
-&= 1-\Big[n \Big(\frac{1}{\theta} \Big)^{n \theta - \theta} \Big( \frac{y^{n \theta}}{n \theta} \Big)\Big]^ { 2.3 }_0 \\
-    &= 1-\Big( \frac{ 2.3 }{\theta} \Big)^{n \theta} \textcolor{red}{ \checkmark  } \text{ for } \theta \geq 2.3 \textcolor{red}{ \checkmark  }
+\pi(\theta) &= 1-P(Y \leq 2.2 | \theta) \\
+&= 1-\int^{ 2.2 }_0 n \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} dy \text{ for } 0 \leq y \leq \theta  \\
+&= 1-\Big[n \Big(\frac{1}{\theta} \Big)^{n \theta - \theta} \Big( \frac{y^{n \theta}}{n \theta} \Big)\Big]^ { 2.2 }_0 \\
+    &= 1-\Big( \frac{ 2.2 }{\theta} \Big)^{n \theta} \text{✓} \text{ for } \theta \geq 2.2 \text{✓}
 \end{aligned}
 $$
 
-If $\theta < 2.3$ then $\pi(\theta)=P(Y > 2.3 | \theta) = 0 \textcolor{red}{ \checkmark  }$
+If $\theta<2.2$ then $\pi(\theta)=P(Y > 2.2 | \theta) = 0\text{✓}$
 
 ---
 
@@ -130,41 +126,41 @@ If $\theta < 2.3$ then $\pi(\theta)=P(Y > 2.3 | \theta) = 0 \textcolor{red}{ \ch
 #### a) Minimizing $a\alpha + b\beta$ 
 
 According to Theorem 1.1, the test that minimizes the **linear combination** 
-$a \alpha + b \beta = 4 \alpha + 1 \beta$ **rejects the
+$a \alpha + b \beta = 4 \alpha + 3 \beta$ **rejects the
 null Hypothesis** $H_0: \theta = 0$ if
 
 $$
-\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} < \frac{b}{a} = \frac{ 1 }{ 4 }
+\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} < \frac{b}{a} = \frac{ 3 }{ 4 }
 $$
 
 But
 
 $$
-\frac{L(0 | x)}{L(0.5 | x)} = \frac{ 1 }{ 1.0 x + 0.5 }
+\frac{L(0 | x)}{L(0.7999999999999999 | x)} = \frac{ 1 }{ 1.6 x + 0.2000000000000001 }
 $$
 
 Therefore we reject $H_0$ if 
 
 $$
 \begin{aligned}
-& \frac{1}{ 1.0 x + 0.5 } < \frac{ 1 }{ 4 } \textcolor{red}{ \checkmark \checkmark  }\\
-& x > 3.5 \textcolor{red}{ \checkmark  }
+& \frac{1}{ 1.6 x + 0.2000000000000001 } < \frac{ 3 }{ 4 } \text{✓}\\
+& x > 0.708 \text{✓}
 \end{aligned}
 $$
 
-Now we calculate $4 \alpha + 1 \beta$
+Now we calculate $4 \alpha + 3 \beta$
 
 #### **Type 1 Error: ** $\alpha$
 
 $$
 \begin{aligned}
 \alpha &= P(\text{Reject} H_0 | H_0 \text{ true}) \\
-&= P(x > \frac{ 1 }{ 4 } | \theta = 0) \textcolor{red}{ \checkmark  } \\
-&= P(x > 3.5 | \theta = 0) \\
-&= \int^1_{ 3.5 } f(x|\theta=0)dx \\
-&= \int^1_{ 3.5 } 1 dx \\
-&= 1 - 3.5 \\
-&= -2.500 \textcolor{red}{ \checkmark  }
+&= P(x > \frac{ 3 }{ 4 } | \theta = 0) \text{✓} \\
+&= P(x > 0.708 | \theta = 0) \\
+&= \int^1_{ 0.708 } f(x|\theta=0)dx \\
+&= \int^1_{ 0.708 } 1 dx \\
+&= 1 - 0.708 \\
+&= 0.292 \text{✓}
 \end{aligned}
 $$
 
@@ -173,51 +169,51 @@ $$
 $$
 \begin{aligned}
 \beta &= P(\text{Do not reject } H_0 | H_1 \text{ true}) \\
-&= P(x \leq 3.5 | \theta = 2) \textcolor{red}{ \checkmark  }\\
-&= \int^{ 3.5 }_0 (1.0 x + 0.5) dx \\
-&= 7.875 \textcolor{red}{ \checkmark  }
+&= P(x \leq 0.708 | \theta = 2) \text{✓}\\
+&= \int^{ 0.708 }_0 (1.6 x + 0.2000000000000001) dx \\
+&= 0.543 \text{✓}
 \end{aligned}
 $$
 
-Therefore $4 \alpha + 1 \beta = 4(-2.500)+1(7.875) = -2.125 \textcolor{red}{ \checkmark  }$
+Therefore $4 \alpha + 3 \beta = 4(0.292)+3(0.543) = 2.796 \text{✓}$
 
 #### b) Neyman–Pearson Most Powerful Test (MPT)
 
 $$
 \begin{aligned}
-\frac{L(\theta_0 | x)}{L(\theta_1 | x)} &< k \textcolor{red}{ \checkmark \checkmark  }\\
-\frac{1}{ 1.0 x + 0.5 } &< k \\
-\frac{1}{k} &< 1.0 x + 0.5 \\ 
-x > \frac{0.5 \left(2.0 - k\right)}{k} &= c \textcolor{red}{ \checkmark  }
+\frac{L(\theta_0 | x)}{L(\theta_1 | x)} &< k \text{✓}\\
+\frac{1}{ 1.6 x + 0.2000000000000001 } &< k \\
+\frac{1}{k} &< 1.6 x + 0.2000000000000001 \\ 
+x > \frac{0.125 \left(5.0 - k\right)}{k} &= c \text{✓}
 \end{aligned}
 $$
 
 
-Now we must find c such that $\alpha = 0.3$:
+Now we must find c such that $\alpha = 0.2$:
 
 $$
 \begin{aligned}
-0.3 &= P(\text{Reject} H_0 | H_0 true) \\
-&= P(x > c | \theta =0) \textcolor{red}{ \checkmark \checkmark  }\\
+0.2 &= P(\text{Reject} H_0 | H_0 true) \\
+&= P(x > c | \theta =0) \text{✓}\\
 &= \int^1_c f(x|\theta = 0) dx \\
 &- \int^1_c 1 dx \\
-&= 1 - c \textcolor{red}{ \checkmark  }
-&= 0.7 \textcolor{red}{ \checkmark  }
+&= 1 - c \text{✓}
+&= 0.8 \text{✓}
 \end{aligned}
 $$
 
-Finally we calculate $\beta$ for this test (with $c = 0.7$)
+Finally we calculate $\beta$ for this test (with $c = 0.8$)
 
 $$
 \begin{aligned}
 \beta &= P(\text{Do not reject} H_0 | H_1 \text{ true}) \\
-&= P(x \leq 0.7 | \theta = 0.5) \textcolor{red}{ \checkmark  }\\
-&= \int_0^{ 0.7 } f(x|\theta = 0.5) dx \\
-&= \int_0^{ 0.7 } 1.0 x + 0.5 dx \\
-&= 0.595 \textcolor{red}{ \checkmark  }
+&= P(x \leq 0.8 | \theta = 0.7999999999999999) \text{✓}\\
+&= \int_0^{ 0.8 } f(x|\theta = 0.7999999999999999) dx \\
+&= \int_0^{ 0.8 } 1.6 x + 0.2000000000000001 dx \\
+&= 0.672 \text{✓}
 \end{aligned}
 $$
 
-Thus the power of the test is $1 - \beta$ = 0.405 $\textcolor{red}{ \checkmark  }$
+Thus the power of the test is $1 - \beta$ = 0.328 $\text{✓}$
 
 ---

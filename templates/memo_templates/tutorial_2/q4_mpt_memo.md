@@ -15,21 +15,25 @@ $$
 Size of the test $\alpha$ is:
 $$
 \begin{aligned}
-\alpha &= P(\text{Reject} H_0 | H_0 \text{true}) = P(\sum x_i > {{sum_xi_val}} | p = {{lambda0}}) {{ticks(1)}}\\
+\alpha &= P(\text{Reject } H_0 | H_0 \text{ true}) = P(\sum x_i > {{sum_xi_val}} | p = {{lambda0}}) {{ticks(1)}}\\
 &= 1-P(\sum x_i \leq {{sum_xi_val}} | \sum x \sim N Bin({{n}},{{lambda0}})) \\
 &= 1-P(\sum x_i \leq 1 | \sum x \sim N Bin({{n}}, {{lambda0}})) \\
-&= 1-F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin({{n}},{{lambda0}}) = {{alpha_val}} {{ticks(1)}}
+&= 1-F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin({{n}},{{lambda0}}) \\
+&= 1 - \big[ \binom{ {{n}} + 0 - 1}{0} {{lambda0}}^{ {{n}} } (1- {{lambda0}})^0 + \binom{ {{n}} + 1 - 1 }{1} {{lambda0}}^{ {{n}} }(1-{{lambda0}})^1  \big] \\
+&= {{alpha_val}} {{ticks(1)}}
 \end{aligned}
 $$
 
-Size of the test $\beta$ is:
+$\beta$ is:
 
 $$
 \begin{aligned}
-\beta &= P(\text{Reject} H_0 | H_1 \text{true}) = P(\sum x_i \leq {{sum_xi_val}} | p = {{lambda0}}) {{ticks(1)}}\\
-&= P(\sum x_i \leq {{sum_xi_val}} | \sum x \sim N Bin({{n}},{{lambda0}})) \\
-&= P(\sum x_i \leq 1 | \sum x \sim N Bin({{n}}, {{lambda0}})) \\
-&= F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin({{n}},{{lambda0}}) = {{beta_val}} {{ticks(1)}}
+\beta &= P(\text{Do not Reject } H_0 | H_1 \text{ true}) = P(\sum x_i \leq {{sum_xi_val}} | p = {{lambda1}}) {{ticks(1)}}\\
+&= P(\sum x_i \leq {{sum_xi_val}} | \sum x \sim N Bin({{n}},{{lambda1}})) \\
+&= P(\sum x_i \leq 1 | \sum x \sim N Bin({{n}}, {{lambda1}})) \\
+&= F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin({{n}},{{lambda1}}) \\
+&= 1 - \big[ \binom{ {{n}} + 0 - 1}{0} {{lambda1}}^{ {{n}} } (1- {{lambda1}})^0 + \binom{ {{n}} + 1 - 1 }{1} {{lambda1}}^{ {{n}} }(1-{{lambda1}})^1  \big] \\
+&= {{beta_val}} {{ticks(1)}}
 \end{aligned}
 $$
 

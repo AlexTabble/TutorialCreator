@@ -41,7 +41,7 @@ Reject $H_0$ if $|t| > t_{n+m-2, 1-\alpha/2} {{ticks(1)}}$
 $$
 \begin{aligned}
 s_p^2 &= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
-&= {{s_p}}
+&= {{ s_p }}
 \end{aligned}
 $$
 

@@ -19,9 +19,8 @@ def list_tutorials(module="STSM3714") -> Tuple[str]:
         tutorials.remove("__init__.py")
         tutorials.remove("__pycache__")
     except Exception() as e:
-        print("No invalid tutorial paths to remove", e)
-    finally:
-        return tuple(tutorials)
+        logger.error(f"No invalid tutorial paths to remove: {e}")
+    return tuple(tutorials)
 
 
 def select_tutorial(module="STSM3714", tutorial="tutorial_1"):

@@ -24,12 +24,12 @@ $$
 |t| = \left| \frac{ {{x_mean}} - {{mu_0}} }{ \sqrt{ {{variance}} } / \sqrt{ {{n}} }}  \right| = {{t_calc}} {{ticks(1)}}
 $$
 
-$t_{ {{t_n}}, {{t_alpha}} } = {{t_tab}} {{ticks(1)}}$
+$t_{ {{t_n}}, 1- {{t_alpha}}/2 } = {{t_tab}} {{ticks(1)}}$
 
 {{conclusion}} ${{ticks(1)}}$
 
 At a 10% significance level, we have sufficient evidence to say that the mean $\mu$ 
-is {{sentence_conclusion}} to the published value of {{pub_val}}
+{{sentence_conclusion}} to the published value of {{pub_val}}
 
 b) This is the situation of exercise 1 of chapter 2
 $$

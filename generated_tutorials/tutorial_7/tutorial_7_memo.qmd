@@ -4,7 +4,7 @@ format: pdf
 \begin{center}
 {\Large \textbf{ University of the Free State }}\\[0.3cm]
 {\large Department of Statistics }\\[0.2cm]
-{\large \textbf{ STSM3714 -- Inference II }}\\[0.3cm]
+{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
 
 \textbf{Due date:} 22 March 2026\\
 \textbf{Available marks:} 50
@@ -16,7 +16,7 @@ format: pdf
 
 $$
 \begin{aligned}
-H_0&: \text{the probability for an accident is the same for all days of the week} 
+H_0&: \text{the probability for an accident is the same for all days of the week}  
 \quad \text{or} \quad \\
 H_0&: p_i = \frac{1}{7}, \quad i = 1, \dots, 7
 \end{aligned}
@@ -26,11 +26,11 @@ $$
 \begin{aligned}
 H_1&: \text{the probability for an accident is not the same for all days of the week} 
 \quad \text{or} \quad \\
-H_1&: \text{not } H_0 \textcolor{red}{ \checkmark  }
+H_1&: \text{not } H_0 \text{✓}
 \end{aligned}
 $$
 
-**Expected counts under  H_0:**  
+**Expected counts under  $H_0$:**  
 Under $H_0$, all days are equally likely. The expected count for each day is:  
 
 $$
@@ -51,11 +51,11 @@ $$
 \begin{aligned}
 H_1&: \text{an accident is not twice as likely on a Saturday than on any other day} 
 \quad \text{or} \quad  \\
-H_1&: \text{not } H_0 \textcolor{red}{ \checkmark  }
+H_1&: \text{not } H_0 \text{✓}
 \end{aligned}
 $$
 
-**Expected counts under } H_0:**  
+**Expected counts under  $H_0$:**  
 
 - For days 1–6:  
 $$
@@ -71,24 +71,24 @@ We use the formulas from $(1)\text{ and } (2)$ to get:
 
 | Day | Sunday | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday |
 |-------|-------|---------|--------|----------|----------|---------|---------|
-| $O_i$      | 0 | -1 | 1 | 1 | -1 | -2 | 0 |
-| $E_i$(a)   | -0.2857 | -0.2857 | -0.2857 | -0.2857 | -0.2857 | -0.2857 | -0.2857 |
-| $E_i$(b)   | -0.25 | -0.25 | -0.25 | -0.25 | -0.25 | -0.25 | -0.5 |
+| $O_i$      | 17 | 17 | 18 | 19 | 18 | 21 | 29 |
+| $E_i$(a)   | 19.8571 | 19.8571 | 19.8571 | 19.8571 | 19.8571 | 19.8571 | 19.8571 |
+| $E_i$(b)   | 17.375 | 17.375 | 17.375 | 17.375 | 17.375 | 17.375 | 34.75 |
 
-(a) Reject $H_0$ if $Q_a > \chi^2_{6, 0.9 } \textcolor{red}{ \checkmark  }$
+(a) Reject $H_0$ if $Q_a > \chi^2_{6, 0.9 } \text{✓}$
 
-Calculated value:  $Q_a = -26.0013 < 10.64464 = \chi^2_{6, 0.9 } \quad \textcolor{red}{ \checkmark  }$
-
-Do not reject $H_0$
-
-At a 10.0% significance level we cannot reject the model that assumes that the probability for an accident is the same for all days of the week $\textcolor{red}{ \checkmark  }$
-
-(b) Reject $H_0$ if$Q_b > \chi^2_{6, 0.95} \quad \textcolor{red}{ \checkmark  }$
-
-$Q_b = -30.0 < 10.64464 = \chi^2_{6, 0.95} \quad \textcolor{red}{ \checkmark  }$
+Calculated value:  $Q_a = 5.0069 < 10.64464 = \chi^2_{6, 0.9 } \quad \text{✓}$
 
 Do not reject $H_0$
-At a 10.0% significance level we cannot reject the model that assumes that an accident is twice as likely on a Saturday than on any other day $\textcolor{red}{ \checkmark  }$
+
+At a 10.0% significance level we cannot reject the model that assumes that the probability for an accident is the same for all days of the week $\text{✓}$
+
+(b) Reject $H_0$ if$Q_b > \chi^2_{6, 0.9 } \quad \text{✓}$
+
+$Q_b = 1.9255 < 10.64464 = \chi^2_{6, 0.9 } \quad \text{✓}$
+
+Do not reject $H_0$
+At a 10.0% significance level we cannot reject the model that assumes that an accident is twice as likely on a Saturday than on any other day $\text{✓}$
 
 ---
 
@@ -97,7 +97,7 @@ At a 10.0% significance level we cannot reject the model that assumes that an ac
 $$
 \begin{aligned}
 H_0 &: p_1 = \frac{ 9 }{16}, p_2 = \frac{ 3 }{16}, p_3=\frac{ 4 }{16} \\
-H_1 &: H_0 \text{ is not true} \textcolor{red}{ \checkmark  }
+H_1 &: H_0 \text{ is not true} \text{✓}
 \end{aligned}
 $$
 
@@ -105,37 +105,37 @@ we calculate $E_j = n p_{j0}, j=1,2,3$
 
 |  | Red | Black | White |
 |--------|----------|---------|-------|
-| $O_i$ | 35 | 9 | 20 |
-| $E_i$ | 36.0 | 12.0 | 16.0 | 
+| $O_i$ | 34 | 10 | 21 |
+| $E_i$ | 36.5625 | 12.1875 | 16.25 | 
 
 
-Reject $H_0$ if $Q_2 > \chi^2_{2, 0.95 }$
+Reject $H_0$ if $Q_2 > \chi^2_{2, 0.9 }$
 
 $$
 \begin{aligned}
-Q_2 &= 2 \sum^k_{j=1} O_j ln(\frac{O_j}{E_j}) \textcolor{red}{ \checkmark  }\\
-&= 1.7755 \\ \\
-\chi^2_{2, 0.95 } &= 5.9915 \textcolor{red}{ \checkmark  }
+Q_2 &= 2 \sum^k_{j=1} O_j ln(\frac{O_j}{E_j}) \text{✓}\\
+&= 1.8725 \\ \\
+\chi^2_{2, 0.9 } &= 4.6052 \text{✓}
 \end{aligned}
 $$
 
 Do not reject $H_0$
 
-At a 5.0% significance level we have insufficient evidence to say that the genetic model doesn't hold 
+At a 10.0% significance level we have insufficient evidence to say that the genetic model doesn't hold 
 
 **Note**
 The degrees of freedom are $k-1=2$ since the dimension of $\Omega$ is 2, and the dimension of $\Omega_0$ is zero
 
 ---
 
-### **Question 3**
+#### **Question 3**
 
 The hypotheses in an $r \times c$ contingency tables: 
 
 $$
 \begin{aligned}
 H_0 &: p_{ij} = p_i p_j, i=1,\dots,r \text{ and } j=1,\dots,c  \\
-H_1 &: \text{not } H_1 \textcolor{red}{ \checkmark  }
+H_1 &: \text{not } H_0 \text{✓}
 \end{aligned} 
 $$
 
@@ -150,10 +150,10 @@ $$
 
 |                   |   Dull |   Intelligent |   Very Capable |   $N_i$ |
 |:------------------|-------:|--------------:|---------------:|--------:|
-| Very Well Clother |     99 |           237 |            203 |     376 |
-| Well Clothed      |    157 |           313 |            292 |     757 |
-| Poorly Clothed    |    120 |           207 |            266 |     761 |
-| $N_j$             |    376 |           757 |            761 |    1894 |
+| Very Well Clothed |     91 |           241 |            195 |     363 |
+| Well Clothed      |    141 |           310 |            301 |     757 |
+| Poorly Clothed    |    131 |           206 |            259 |     755 |
+| $N_j$             |    363 |           757 |            755 |    1875 |
 
 Under the null hypotheses, the expected counts are given by:
 $$
@@ -162,35 +162,35 @@ $$
 
 |                   |    Dull |   Intelligent |   Very Capable |
 |:------------------|--------:|--------------:|---------------:|
-| Very Well Clother | 107.003 |       215.429 |        216.568 |
-| Well Clothed      | 151.273 |       304.559 |        306.168 |
-| Poorly Clothed    | 117.723 |       237.012 |        238.265 |
+| Very Well Clothed | 102.027 |       212.767 |        212.205 |
+| Well Clothed      | 145.587 |       303.607 |        302.805 |
+| Poorly Clothed    | 115.386 |       240.625 |        239.989 |
 
 Then we use $O_{ij} ln(\frac{O_{i}}{E_{ij}})$ to get:
 
-|                   |     Dull |   Intelligent |   Very Capable |
-|:------------------|---------:|--------------:|---------------:|
-| Very Well Clother | -7.69612 |      22.6163  |       -13.1334 |
-| Well Clothed      |  5.83355 |       8.55731 |       -13.8349 |
-| Poorly Clothed    |  2.29854 |     -28.0263  |        29.2905 |
+|                   |      Dull |   Intelligent |   Very Capable |
+|:------------------|----------:|--------------:|---------------:|
+| Very Well Clothed | -10.4086  |      30.0279  |      -16.4882  |
+| Well Clothed      |  -4.51416 |       6.45936 |       -1.79994 |
+| Poorly Clothed    |  16.6262  |     -32.0049  |       19.7445  |
 
-Reject $H_0$ if $Q_4 > \chi^2_{4, 0.9 } \textcolor{red}{ \checkmark  }$
+Reject $H_0$ if $Q_4 > \chi^2_{4, 0.9 } \text{✓}$
 
 $$
 \begin{aligned}
 Q4 &= 2 \sum^r_{i=1} \sum^c_{j=1} O_{i} ln(\frac{O_{ij}}{E_{ij}}) \\
-&= 2 \times 5.905559791284322 \textcolor{red}{ \checkmark  }\\ 
-&= 11.811119582568644
+&= 2 \times 7.642174398308903 \text{✓}\\ 
+&= 15.284348796617806
 \end{aligned}
 $$
 
-$\chi^2_{4, 0.9 }= 7.779440339734858 \textcolor{red}{ \checkmark  }$
+$\chi^2_{4, 0.9 }= 7.779440339734858 \text{✓}$
 
 The degrees of freedom are $(r-1)(c-1)=(3-1)(3-1)=4$
 
-Reject $H_0$ $\textcolor{red}{ \checkmark  }$
+Reject $H_0$ $\text{✓}$
 
-At a 10.0% level, we have insufficient evidence to say that there is a relationship
-between Intelligence and economic level $\textcolor{red}{ \checkmark  }$
+At a 10.0% level, we have sufficient evidence to say that there is a relationship
+between Intelligence and economic level $\text{✓}$
 
 ---

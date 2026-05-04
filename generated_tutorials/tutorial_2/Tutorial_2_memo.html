@@ -82,12 +82,12 @@ window.Quarto = {
 <h4 class="anchored" data-anchor-id="question-1"><strong>Question 1</strong></h4>
 <p>Reject <span class="math inline">\(H_0\)</span> if: <span class="math display">\[
 \begin{aligned}
-\frac{L(\theta_0 | x)}{L(\theta_1 | x)} &amp;&lt; \frac{b}{a} = \frac{ 2 }{ 2 } \textcolor{red}{ \checkmark \checkmark  }\\
-\frac{\frac{1}{\theta^n_{0}} e^{- 1/\theta_{0} \sum x_{i}}}{ \frac{1}{\theta^n_{1}}e^{- 1/\theta_{1} \sum x_{i}}} &amp;&lt; \frac{ 2 }{ 2 } \\
-\Big( \frac{\theta_1}{\theta_0} \Big)^n e^{\Big( \frac{1}{\theta_1} - \frac{1}{\theta_0} \Big) \sum x_i} &amp;&lt; 1.0 \\
-n ln\Big( \frac{\theta_1}{\theta_0} \Big) + \Big( \frac{1}{\theta_1} + \frac{1}{\theta_0} \Big) \sum x_i &amp;&lt; ln 1.0 \\
-\frac{1}{n} \sum x_i &amp;&lt; \frac{ln 1.0 -n ln\Big(\frac{\theta_1}{\theta_0}\Big)}{n\Big(\frac{1}{\theta_1} - \frac{1}{\theta_0}\Big)} \\
-\bar{x} &lt; \text{RHS where RHS } &amp;= \frac{ln 1.0 -n ln\Big(\frac{\theta_1}{\theta_0}\Big)}{n\Big(\frac{1}{\theta_1} - \frac{1}{\theta_0}\Big)} \textcolor{red}{ \checkmark  }
+\frac{L(\theta_0 | x)}{L(\theta_1 | x)} &amp;&lt; \frac{b}{a} = \frac{ 2 }{ 2 } \text{✓}\\
+\frac{\theta^n_{0} e^{-\theta_{0} \sum x_{i}}}{ \theta^n_{1}e^{\theta_{1} \sum x_{i}}} &amp;&lt; \frac{ 2 }{ 2 } \\
+\Big( \frac{\theta_0}{\theta_1} \Big)^n e^{\Big( \theta_1 - \theta_0 \Big) \sum x_i} &amp;&lt; 1.0 \\
+n ln\Big( \frac{\theta_0}{\theta_1} \Big) + \Big( \theta_1 - \theta_0 \Big) \sum x_i &amp;&lt; ln 1.0 \\
+\frac{1}{n} \sum x_i &amp;&lt; \frac{ln 1.0 -n ln\Big(\frac{\theta_0}{\theta_1}\Big)}{n\Big(\theta_1 - \theta_0\Big)} \\
+\bar{x} &lt; \text{RHS where RHS } &amp;= \frac{ln 1.0 -n ln\Big(\frac{\theta_0}{\theta_1}\Big)}{n\Big(\theta_1 - \theta_0\Big)} \text{✓}
 \end{aligned}
 \]</span></p>
 <hr>
@@ -98,77 +98,79 @@ n ln\Big( \frac{\theta_1}{\theta_0} \Big) + \Big( \frac{1}{\theta_1} + \frac{1}{
 \begin{aligned}
 \frac{L(\theta_0 | x)}{L(\theta_1 |x)} &amp;&lt; \frac{b}{a} \\
 \frac{ \frac{2}{x^{2}} }{ \frac{8}{x^{3}} } &amp;&lt; \frac{b}{a} \\
-x &amp;&gt;\frac{4 b}{a}
+x &amp;&lt;\frac{4 b}{a}
 \end{aligned}
 \]</span></p>
 <p>b.i) First we get <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
-\alpha &amp;= P(\text{Reject }H_0 | H_0\text{ true}) = P(x &gt; \frac{4 b}{a} | \theta = 1) \\
-&amp;= \int^{\infty}_{ \frac{4 b}{a} } \frac{2}{x^{2}} dx \\
-&amp;= \left[- \frac{2}{x}\right]_{\frac{4 b}{a}}^{\infty}\\
-&amp;= \frac{a}{2 b}
+\alpha &amp;= P(\text{Reject }H_0 | H_0\text{ true}) = P(x &lt; \frac{4 b}{a} | \theta = 1) \\
+&amp;= \int_{ 2 }^{ \frac{4 b}{a} } \frac{2}{x^{2}} dx \\
+&amp;= \left[- \frac{2}{x}\right]^{\frac{4 b}{a}}_{2}\\
+&amp;= \frac{- \frac{a}{2} + b}{b}
 \end{aligned}
 \]</span></p>
 <p><span class="math display">\[
 \begin{aligned}
-\beta &amp;= P(\text{Reject }H_0 | H_1\text{ true}) = P(x \leq \frac{4 b}{a}| \theta = 2) \\
-&amp;= \int_{ 2 }^{ \frac{4 b}{a} } \frac{8}{x^{3}} dx \\
-&amp;= \left[- \frac{4}{x^{2}}\right]_{2}^{\frac{4 b}{a}}\\
-&amp;= - \frac{a^{2}}{4 b^{2}} + 1
+\beta &amp;= P(\text{Reject }H_0 | H_1\text{ true}) = P(x \geq \frac{4 b}{a}| \theta = 2) \\
+&amp;= \int_{ \frac{4 b}{a} }^{\infty} \frac{8}{x^{3}} dx \\
+&amp;= \left[- \frac{4}{x^{2}}\right]^{\infty}_{\frac{4 b}{a}}\\
+&amp;= \frac{a^{2}}{4 b^{2}}
 \end{aligned}
 \]</span></p>
-<p>Power of the test is <span class="math inline">\(1-\beta = \frac{a^{2}}{4 b^{2}}\)</span></p>
+<p>Power of the test is <span class="math inline">\(1-\beta = - \frac{a^{2}}{4 b^{2}} + 1\)</span></p>
 <p>b.ii)</p>
 <p>size of the test is: <span class="math display">\[
-\alpha = P(\text{Reject } H_0 | H_0 \text{ true}) = P(x &gt; \frac{4 b}{a}| \theta = 1) = 1
+\alpha = P(\text{Reject } H_0 | H_0 \text{ true}) = P(x &lt; \frac{4 b}{a}| \theta = 1) = 0
 \]</span></p>
 <p><span class="math display">\[
-\beta = P(\text{Do not reject }H_0 | H_1\text{ true}) = P(x \leq \frac{4 b}{a}| \theta = 2) = 0
+\beta = P(\text{Do not reject }H_0 | H_1\text{ true}) = P(x \ge \frac{4 b}{a}| \theta = 2) = 1
 \]</span></p>
 <p>Power of the test is: <span class="math inline">\(1-\beta = 1-0=1\)</span></p>
 <hr>
 </section>
 <section id="question-3" class="level4">
 <h4 class="anchored" data-anchor-id="question-3"><strong>Question 3</strong></h4>
-<p>We must reject H_0 if: <span class="math display">\[
+<p>We must reject <span class="math inline">\(H_0\)</span> if: <span class="math display">\[
 \begin{aligned}
 \frac{L(\sigma^2_0 | x)}{L(\sigma^2_1 | x)} &amp;&lt; k \\
-\frac{(2\pi 1)^{-n/2} exp(\frac{-1}{2(1)}\sum (x_i-0^2))}{(2\pi 2)^{-n/2} exp(\frac{-1}{2(2)} \sum (x_i-0)^2 )} &amp;&lt; k \textcolor{red}{ \checkmark  } \\
-2^{\frac{n}{2}} e^{ -0.25 \sum x_i^2} &amp;&lt; k \\
-\sum x_i^2 &lt; - 0.25 \ln{\left(2^{- \frac{n}{2}} k \right)} = c \textcolor{red}{ \checkmark  }
+\frac{(2\pi 3)^{-n/2} exp(\frac{-1}{2(3)}\sum (x_i-0^2))}{(2\pi 5)^{-n/2} exp(\frac{-1}{2(5)} \sum (x_i-0)^2 )} &amp;&lt; k \text{✓} \\
+\left(\frac{5}{3}\right)^{\frac{n}{2}} e^{ - \frac{1}{15} \sum x_i^2} &amp;&lt; k \\
+e^{ - \frac{1}{15} \sum x_i^2} &amp;&lt; k \left(\frac{5}{3}\right)^{- \frac{n}{2}} \\
+- \frac{1}{15} \sum x_i^2 &amp;&lt; \ln \Big( k \left(\frac{5}{3}\right)^{- \frac{n}{2}} \Big) \\
+\sum x_i^2 &gt; - 15 \ln{\left(\left(\frac{5}{3}\right)^{- \frac{n}{2}} k \right)} = c \text{✓}
 \end{aligned}
 \]</span></p>
 <p>then</p>
 <p><span class="math display">\[
 \begin{aligned}
-0.05 = \alpha = P(\text{Reject} H_0 | H_0 \text{ true}) &amp;= P(\sum x_i^2 &gt; c | \sigma^2 = 1) \textcolor{red}{ \checkmark  } \\
-&amp;= P(\frac{\sum x_i^2}{\sigma^2} &gt; \frac{c}{\sigma^2} | \sigma^2 = 1) \\
-&amp;= P(T &gt; \frac{c}{ 1 } | T ~ \chi^2_n) \\
-&amp;= 1 - P( T \leq T ~ \chi^2_n) \textcolor{red}{ \checkmark  }
+0.05 = \alpha = P(\text{Reject} H_0 | H_0 \text{ true}) &amp;= P(\sum x_i^2 &gt; c | \sigma^2 = 3) \text{✓} \\
+&amp;= P(\frac{\sum x_i^2}{\sigma^2} &gt; \frac{c}{\sigma^2} | \sigma^2 = 3) \\
+&amp;= P(T &gt; \frac{c}{ 3 } | T ~ \chi^2_n) \\
+&amp;= 1 - P( T \leq T ~ \chi^2_n) \text{✓}
 \end{aligned}
 \]</span></p>
 <p>which means</p>
 <p><span class="math display">\[
 \begin{aligned}
-F_T(\frac{c}{ 1 }) &amp;= 0.95 \\
-\frac{c}{ 1 } = F_T^{-1}(0.95)
-&amp;= 1 F_T^{-1}(0.95)
+F_T(\frac{c}{ 3 }) &amp;= 0.95 \\
+\frac{c}{ 3 } = F_T^{-1}(0.95)
+&amp;= 3 F_T^{-1}(0.95)
 \end{aligned}
 \]</span></p>
-<p>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\sum x_i^2 &gt; 1 \chi^{-1}(0.95)\)</span></p>
+<p>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\sum x_i^2 &gt; 3 \chi^{-1}(0.95)\)</span></p>
 <ol start="2" type="a">
-<li>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\sum x_i^2 &gt; 2 \chi^2_{ 11 ,0.95)}\)</span></li>
+<li>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\sum x_i^2 &gt; 2 \chi^2_{ 10 ,0.95}\)</span></li>
 </ol>
-<p>thus <span class="math inline">\(\sum x_i^2 &gt; 2( 19.675 ) = 19.675\)</span></p>
-<p><strong>Note</strong> Get chi-val either using F-table or by using 1CHISQ.INV(0.95,9) in Excel</p>
+<p>thus <span class="math inline">\(\sum x_i^2 &gt; 2( 18.307 ) = 54.921\)</span></p>
+<p><strong>Note</strong> Get chi-val either using F-table or by using 3CHISQ.INV(0.95,9) in Excel</p>
 <ol start="3" type="a">
 <li><span class="math display">\[
 \begin{aligned}
-\beta = P(\text{Do not reject }H_0 | H_1 \text{ true}) &amp;= P(\sum x_i^2 \leq 2 | \sigma^2 = 2) \\
-&amp;= P(T \leq \frac{ 19.675 }{ 2 } | \sigma^2 = 2) \\
-&amp;= F_T(9.838) \text{ where } T ~ \chi^2_{ 11 } \\
-&amp;= 0.455
+\beta = P(\text{Do not reject }H_0 | H_1 \text{ true}) &amp;= P(\sum x_i^2 \leq 5 | \sigma^2 = 5) \\
+&amp;= P(T \leq \frac{ 54.921 }{ 5 } | \sigma^2 = 5) \\
+&amp;= F_T(10.984) \text{ where } T ~ \chi^2_{ 10 } \\
+&amp;= 0.641
 \end{aligned}
 \]</span></li>
 </ol>
@@ -179,80 +181,99 @@ F_T(\frac{c}{ 1 }) &amp;= 0.95 \\
 <p><span class="math inline">\(f(x | \lambda) = p(1-p)^x\)</span> so <span class="math inline">\(L(p|x)=p^n(1-p)^{\sum x_i}\)</span></p>
 <p>Reject <span class="math inline">\(H_0\)</span> if: <span class="math display">\[
 \begin{aligned}
-\frac{L(0.48 | x)}{L(0.21 | x)} &amp;&lt; 97 \\
-\frac{ 0.48^{ 6 } 0.52^{\sum x_i} }{ 0.21^{ 6 } 0.79^{\sum x_i} } &amp;&lt; 97 \textcolor{red}{ \checkmark  }\\
-142.60398(0.65823)^{\sum x_i} &amp;&lt; 97 \\
-\sum x_i &amp;&gt; 0.9215 \textcolor{red}{ \checkmark  }
+\frac{L(0.51 | x)}{L(0.21 | x)} &amp;&lt; 97 \\
+\frac{ 0.51^{ 6 } 0.49^{\sum x_i} }{ 0.21^{ 6 } 0.79^{\sum x_i} } &amp;&lt; 97 \text{✓}\\
+205.166(0.6203)^{\sum x_i} &amp;&lt; 97 \\
+\sum x_i &amp;&gt; 1.5684 \text{✓}
 \end{aligned}
 \]</span></p>
 <p>Size of the test <span class="math inline">\(\alpha\)</span> is: <span class="math display">\[
 \begin{aligned}
-\alpha &amp;= P(\text{Reject} H_0 | H_0 \text{true}) = P(\sum x_i &gt; 0.9215 | p = 0.48) \textcolor{red}{ \checkmark  }\\
-&amp;= 1-P(\sum x_i \leq 0.9215 | \sum x \sim N Bin(6,0.48)) \\
-&amp;= 1-P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.48)) \\
-&amp;= 1-F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.48) = 0.9496 \textcolor{red}{ \checkmark  }
+\alpha &amp;= P(\text{Reject } H_0 | H_0 \text{ true}) = P(\sum x_i &gt; 1.5684 | p = 0.51) \text{✓}\\
+&amp;= 1-P(\sum x_i \leq 1.5684 | \sum x \sim N Bin(6,0.51)) \\
+&amp;= 1-P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.51)) \\
+&amp;= 1-F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.51) \\
+&amp;= 1 - \big[ \binom{ 6 + 0 - 1}{0} 0.51^{ 6 } (1- 0.51)^0 + \binom{ 6 + 1 - 1 }{1} 0.51^{ 6 }(1-0.51)^1  \big] \\
+&amp;= 0.9307 \text{✓}
 \end{aligned}
 \]</span></p>
-<p>Size of the test <span class="math inline">\(\beta\)</span> is:</p>
+<p><span class="math inline">\(\beta\)</span> is:</p>
 <p><span class="math display">\[
 \begin{aligned}
-\beta &amp;= P(\text{Reject} H_0 | H_1 \text{true}) = P(\sum x_i \leq 0.9215 | p = 0.48) \textcolor{red}{ \checkmark  }\\
-&amp;= P(\sum x_i \leq 0.9215 | \sum x \sim N Bin(6,0.48)) \\
-&amp;= P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.48)) \\
-&amp;= F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.48) = 0.0005 \textcolor{red}{ \checkmark  }
+\beta &amp;= P(\text{Do not Reject } H_0 | H_1 \text{ true}) = P(\sum x_i \leq 1.5684 | p = 0.21) \text{✓}\\
+&amp;= P(\sum x_i \leq 1.5684 | \sum x \sim N Bin(6,0.21)) \\
+&amp;= P(\sum x_i \leq 1 | \sum x \sim N Bin(6, 0.21)) \\
+&amp;= F_{\sum x_i}(1) \text{ where } \sum x_i \sim N Bin(6,0.21) \\
+&amp;= 1 - \big[ \binom{ 6 + 0 - 1}{0} 0.21^{ 6 } (1- 0.21)^0 + \binom{ 6 + 1 - 1 }{1} 0.21^{ 6 }(1-0.21)^1  \big] \\
+&amp;= 0.0005 \text{✓}
 \end{aligned}
 \]</span></p>
 <p>Finally: <span class="math display">\[
-1 \alpha + 97 \beta = 1(0.9496) + 97(0.0005)=0.9974 \textcolor{red}{ \checkmark  }
+1 \alpha + 97 \beta = 1(0.9307) + 97(0.0005)=0.9784 \text{✓}
 \]</span></p>
 <hr>
 </section>
 <section id="question-5" class="level4">
 <h4 class="anchored" data-anchor-id="question-5"><strong>Question 5</strong></h4>
-<p><span class="math inline">\(\bar{X} \sim N(\mu, 4/n\)</span> has pdf <span class="math inline">\(g(\bar{x}|\mu)=\frac{1}{\sqrt{ 4/n \sqrt{2\pi}}} e^{-\frac{(\bar{x}-\mu)^2}{2 \times 4 / n}}\)</span></p>
+<p><span class="math inline">\(\bar{X} \sim N(\mu, 4/n)\)</span> has pdf <span class="math inline">\(g(\bar{x}|\mu)=\frac{1}{\sqrt{ 4/n \sqrt{2\pi}}} e^{-\frac{(\bar{x}-\mu)^2}{2 \times 4 / n}}\)</span></p>
 <p>Reject <span class="math inline">\(H_0\)</span> if: <span class="math display">\[
 \begin{aligned}
-\frac{g(\bar{x} | -2)}{g(\bar{x} | 2)} &amp;&lt; k \\
-\frac{ \frac{1}{ \sqrt{ 4/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} -2)^2}{2\times 4/n}} }{\frac{1}{ \sqrt{ 4/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} 2)^2}{2\times 4/n}}} &amp;&lt; k \textcolor{red}{ \checkmark  }\\
-e^{ \frac{(x -2)^2}{2\times4/n} - \frac{x +2}{2\times4/n} } &amp;&lt; k \\
-(\bar{x} -2)^2 + (\bar{x} + 2)^2 &amp;&lt; \frac{ 8 }{n} ln(k) \\
--8\bar{x} &amp;&lt; \frac{ 8 }{n} ln(k) \\
-\bar{x} &amp;&gt; -\frac{ 1.0 }{n} ln(k) = c \textcolor{red}{ \checkmark  }
+\frac{g(\bar{x} | -1)}{g(\bar{x} | 1)} &amp;&lt; k \\
+\frac{ \frac{1}{ \sqrt{ 4/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} -1)^2}{2\times 4/n}} }{\frac{1}{ \sqrt{ 4/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} -1)^2}{2\times 4/n}}} &amp;&lt; k \text{✓}\\
+e^{ \frac{(x -1)^2}{2\times4/n} - \frac{x +1}{2\times4/n} } &amp;&lt; k \\
+(\bar{x} -1)^2 + (\bar{x} + 1)^2 &amp;&lt; \frac{ 8 }{n} ln(k) \\
+-4\bar{x} &amp;&lt; \frac{ 8 }{n} ln(k) \\
+\bar{x} &amp;&gt; -\frac{ 2.0 }{n} ln(k) = c \text{✓}
 \end{aligned}
 \]</span></p>
-<p>You can’t stop here i.t.o finding the rejection rule because k(and c) is unkown</p>
+<p>You can’t stop here i.t.o. finding the rejection rule because k(and c) is unknown</p>
 <p><span class="math display">\[
 \begin{aligned}
 \pi(\mu) &amp;= P(\text{Reject }H_0 | \mu) = P_{\mu}(\bar{X} &gt; c) \\
 &amp;= P_{\mu}(\frac{\bar{X}-\mu}{2/\sqrt{n}} &gt; \frac{c-\mu}{2/\sqrt{n}}) \\
 &amp;= 1 - P_{\mu}( Z \leq \frac{c-\mu}{2/\sqrt{n}}) \\
-&amp;= 1 - \Phi(\frac{c-\mu}{2/\sqrt{n}}) \textcolor{red}{ \checkmark  }
+&amp;= 1 - \Phi(\frac{c-\mu}{2/\sqrt{n}}) \text{✓}
 \end{aligned}
 \]</span></p>
 <p><span class="math display">\[
 \begin{aligned}
-\alpha &amp;= \pi(-2) = 1 - \Phi(\frac{c + -2 }{2 / \sqrt{n}})  \\
-1 - \alpha &amp;= \Phi(\frac{c + -2 }{2/\sqrt{n}}) \textcolor{red}{ \checkmark  }\\
-\Phi^{-1}(1-\alpha) &amp;= \frac{c+ -2 }{2/\sqrt{n}} = z_{1-\alpha} \\
+\alpha &amp;= \pi(-1) = 1 - \Phi(\frac{c + 1 }{2 / \sqrt{n}})  \\
+1 - \alpha &amp;= \Phi(\frac{c + 1 }{2/\sqrt{n}}) \text{✓}\\
+\Phi^{-1}(1-\alpha) &amp;= \frac{c+ 1 }{2/\sqrt{n}} = z_{1-\alpha} \\
 c &amp;= \frac{2}{\sqrt{n}} z_{1-\alpha}^{-1}
 \end{aligned}
 \]</span></p>
-<p>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\bar{x} &gt; \frac{2}{\sqrt{n}} z_{1-\alpha}^{-1} -1 \textcolor{red}{ \checkmark  }\)</span></p>
+<p>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(\bar{x} &gt; \frac{2}{\sqrt{n}} z_{1-\alpha}^{-1} -1 \text{✓}\)</span></p>
 <p><span class="math display">\[
 \begin{aligned}
-\beta &amp;= 1 - \pi(2) = 1 - \Big[ 1-\Phi(\frac{2/\sqrt{n}z_{1-\alpha}^{-1 -2}}{2/\sqrt{n}}) \Big] \\
-&amp;= \Phi(z_{1-\alpha} - \sqrt{n} )
+\beta &amp;= 1 - \pi(1) = 1 - \Big[ 1-\Phi \Big(\frac{\frac{2}{\sqrt{n}}z_{1-\alpha}^{-1 -1}}{2/\sqrt{n}} \Big) \Big] \\
+&amp;= \Phi(z_{1-\alpha} - \sqrt{n} ) \\
 \end{aligned}
 \]</span></p>
 <ol type="a">
-<li><p><span class="math inline">\(n=23\)</span> and <span class="math inline">\(\alpha = 0.02\)</span>, <span class="math display">\[
-\beta = \Phi(z_{ 0.02 }- \sqrt{ 23 }) = 0.003053 \textcolor{red}{ \checkmark  }
+<li><p><span class="math inline">\(n=25\)</span> and <span class="math inline">\(\alpha = 0.02\)</span>, <span class="math display">\[
+\begin{aligned}
+\beta &amp;= \Phi(z_{1- 0.02 }- \sqrt{ 25 })  \\
+&amp;= \Phi( 2.053749 - \sqrt{ 25 } ) \\
+&amp;= \Phi( -2.95 ) \\
+&amp;= 0.0016 \text{✓}
+\end{aligned}
 \]</span></p></li>
-<li><p><span class="math inline">\(n=27\)</span> and <span class="math inline">\(\alpha = 0.05\)</span>, <span class="math display">\[
-\beta = \Phi(z_{ 0.05 }- \sqrt{ 27 }) = 0.000192 \textcolor{red}{ \checkmark  }
+<li><p><span class="math inline">\(n=24\)</span> and <span class="math inline">\(\alpha = 0.005\)</span>, <span class="math display">\[
+\begin{aligned}
+\beta &amp;= \Phi(z_{1- 0.005 }- \sqrt{ 24 }) \\
+&amp;= \Phi(2.575829 - \sqrt{ 24 }) \\
+&amp;= \Phi( -2.32 ) \\
+&amp;= 0.0101 \text{✓}
+\end{aligned}
 \]</span></p></li>
-<li><p><span class="math inline">\(n=23\)</span> and <span class="math inline">\(\alpha = 0.01\)</span>, <span class="math display">\[
-\beta = \Phi(z_{ 0.01 }- \sqrt{ 23 }) = 0.006765 \textcolor{red}{ \checkmark  }
+<li><p><span class="math inline">\(n=25\)</span> and <span class="math inline">\(\alpha = 0.01\)</span>, <span class="math display">\[
+\begin{aligned}
+\beta &amp;= \Phi(z_{1- 0.01 }- \sqrt{ 25 }) \\
+&amp;= \Phi(2.326348 - \sqrt{ 25 }) \\
+&amp;= \Phi( -2.67 ) \\
+&amp;= 0.0038 \text{✓}
+\end{aligned}
 \]</span></p></li>
 </ol>
 <p><strong>Note</strong> You can either use table C and D or use excel with the following command: <code>NORM.S.DIST(NORM.S.INV(1-alpha)-SQRT(n))</code></p>

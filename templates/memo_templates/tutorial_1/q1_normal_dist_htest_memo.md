@@ -35,4 +35,4 @@ $$
 $$
 
 **Note**
- $\Phi(\cdot)$ can be obtained from the standard normal table or with `=NORM.S.DIST(..., TRUE)` in Excel.
+ $\Phi(\cdot)$ can be obtained from the standard normal table or with `=NORM.S.DIST(..., TRUE)` in Excel. Students must know both ways!

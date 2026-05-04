@@ -3,8 +3,8 @@
 Consider a random sample of size n from a normal distribuition with mean zero and unknown variance $\sigma^2$. We want to test the hypotheses: 
 $$
 \begin{aligned}
-H_0:& \sigma^2= {{sigma_1 or u}} 
-H_1:& \sigma^2 = {{sigma_2 or u}}
+H_0&: \sigma^2= {{sigma_1 or u}}  \\
+H_1&: \sigma^2 = {{sigma_2 or u}}
 \end{aligned}
 $$
 

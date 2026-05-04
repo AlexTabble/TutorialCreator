@@ -1,12 +1,14 @@
 #### **Question 3**
 
-We must reject H_0 if:
+We must reject $H_0$ if:
 $$
 \begin{aligned}
 \frac{L(\sigma^2_0 | x)}{L(\sigma^2_1 | x)} &< k \\
 \frac{(2\pi {{sigma_1}})^{-n/2} exp(\frac{-1}{2({{sigma_1}})}\sum (x_i-0^2))}{(2\pi {{sigma_2}})^{-n/2} exp(\frac{-1}{2({{sigma_2}})} \sum (x_i-0)^2 )} &< k {{ticks(1)}} \\
 {{two_power or u}} e^{ {{exp_power or u}} \sum x_i^2} &< k \\
-\sum x_i^2 < {{final_expr or u}} = c {{ticks(1)}}
+e^{ {{exp_power or u}} \sum x_i^2} &< k {{two_power_over or u}} \\
+{{exp_power or u }} \sum x_i^2 &< \ln \Big( k {{two_power_over or u}} \Big) \\
+\sum x_i^2 > {{final_expr or u}} = c {{ticks(1)}}
 \end{aligned}
 $$
 
@@ -33,7 +35,7 @@ $$
 
 Reject $H_0$ if $\sum x_i^2 > {{sigma_1 or u}} \chi^{-1}(0.95)$
 
-b) Reject $H_0$ if $\sum x_i^2 > 2 \chi^2_{ {{n}} ,0.95)}$
+b) Reject $H_0$ if $\sum x_i^2 > 2 \chi^2_{ {{n}} ,0.95}$
 
 thus $\sum x_i^2 > 2( {{chi_val}} ) = {{ two_chi_val }}$
 

@@ -17,7 +17,7 @@ a) This is a situation of example 2.4 i.e. the on sample test on the mean of a n
 $$
 \begin{aligned}
 H_0 &: \mu = \mu_0 \\
-H_1 &: \mu \neq \mu_1  \textcolor{red}{ \checkmark  }
+H_1 &: \mu \neq \mu_1  \text{✓}
 \end{aligned}
 $$
 or 
@@ -30,18 +30,18 @@ $$
 
 Let $t=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}$. Reject $H_0$ if $|t| \geq t_{n-1, 1-\alpha/2}$.
 
-n = 5, $\mu_0 = 1270$, $\bar{x}=1273.0$, $s^2=21.5$
+n = 5, $\mu_0 = 1270$, $\bar{x}=1274.0$, $s^2=21.5$
 
 $$
-|t| = \left| \frac{ 1273.0 - 1270 }{ \sqrt{ 21.5 } / \sqrt{ 5 }}  \right| = 1.4467 \textcolor{red}{ \checkmark  }
+|t| = \left| \frac{ 1274.0 - 1270 }{ \sqrt{ 21.5 } / \sqrt{ 5 }}  \right| = 1.929 \text{✓}
 $$
 
-$t_{ 4, 0.05 } = 2.1318 \textcolor{red}{ \checkmark  }$
+$t_{ 4, 1- 0.01/2 } = 2.1318 \text{✓}$
 
-Do not reject $H_0$ $\textcolor{red}{ \checkmark  }$
+Do not reject $H_0$ $\text{✓}$
 
 At a 10% significance level, we have sufficient evidence to say that the mean $\mu$ 
-is is  to the published value of 1270
+is not to the published value of 1270
 
 b) This is the situation of exercise 1 of chapter 2
 $$
@@ -53,8 +53,8 @@ $$
 or 
 $$
 \begin{aligned}
-H_0 &: \sigma^2 \leq 25\\
-H_1 &: \sigma^2 > 25
+H_0 &: \sigma^2 \leq 16\\
+H_1 &: \sigma^2 > 16
 \end{aligned}
 $$
 
@@ -65,16 +65,16 @@ $$
 
 Reject $H_0$ if $U > \chi^2_{n-1, 1-\alpha/2}$
 
-n = 5, $\sigma_0^2 = 25$, $s^2=21.5$
+n = 5, $\sigma_0^2 = 16$, $s^2=21.5$
 
-$U= \frac{ 86.0 }{ 25 } = 3.44 \textcolor{red}{ \checkmark  }$
+$U= \frac{ 86.0 }{ 16 } = 5.375 \text{✓}$
 
-$\chi^2_{ 5, 0.95 }= 9.4877 \textcolor{red}{ \checkmark  }$
+$\chi^2_{ 4, 0.9 }= 7.7794 \text{✓}$
 
-Do not reject $H_0$ $\textcolor{red}{ \checkmark  }$
+Do not reject $H_0$ $\text{✓}$
 
 At a 10% significance level, we have sufficient evidence to say that his measurements
-do not  have a standard deviation of 5 degrees or less $\textcolor{red}{ \checkmark  }$
+do not  have a standard deviation of 5 degrees or less $\text{✓}$
 
 
 
@@ -85,31 +85,31 @@ do not  have a standard deviation of 5 degrees or less $\textcolor{red}{ \checkm
 a) This is the situation of ch2 exercise 9
 $$
 \begin{aligned}
-H_0 &: \theta \leq 3 \\
-H_1 &: \theta > 3 \textcolor{red}{ \checkmark  }
+H_0 &: \theta \leq 2 \\
+H_1 &: \theta > 2 \text{✓}
 \end{aligned}
 $$
 
-Reject $H_0$ if $y_1 \geq \frac{\theta_0}{\alpha^{ \frac{1}{2n} }} \textcolor{red}{ \checkmark  }$
+Reject $H_0$ if $y_1 \geq \frac{\theta_0}{\alpha^{ \frac{1}{2n} }} \text{✓}$
 
-$y_1 = Min(x_i) = 3.3000000000000003 \textcolor{red}{ \checkmark  }$
+$y_1 = Min(x_i) = 3.7 \text{✓}$
 
-$\theta_0 = 3,n=9$
+$\theta_0 = 2,n=9$
 
 $$
-\frac{\theta_0}{\alpha^{\frac{1}{2n}}} = \frac{ 3 }{ 0.01^{\frac{1}{ 18} } }= 3.8746
+\frac{\theta_0}{\alpha^{\frac{1}{2n}}} = \frac{ 2 }{ 0.01^{\frac{1}{ 18} } }= 2.5831
 $$
 
-Do not reject $H_0$ $\textcolor{red}{ \checkmark  }$
+Reject $H_0$ $\text{✓}$
 
-At a 1% significance level, we have sufficient evidence to say that $\theta$ is greater than than 3 $\textcolor{red}{ \checkmark  }$
+At a 1% significance level, we have sufficient evidence to say that $\theta$ is greater than than 2 $\text{✓}$
 
 b) In ch2 exercise 9 we also found the power function, which is the probability of rejecting $H_0$ as a function of $\theta$.
 
 $$
 \begin{aligned}
-\pi(\theta) &= \alpha (\theta/\theta_0)^{2n}=0.01(\theta/3)^{ 18 } \\
-\pi(2.6) &= 0.01(2.6 / 3)^{ 18 } = 0.0008
+\pi(\theta) &= \alpha (\theta/\theta_0)^{2n}=0.01(\theta/2)^{ 18 } \\
+\pi(1.4) &= 0.01(1.4 / 2)^{ 18 } = 0.0
 \end{aligned}
 $$
 
@@ -119,24 +119,24 @@ $$
 
 $$
 \begin{aligned}
-H_0 &: 1/\theta^2 = 1/\mu^2 \text{ vs } H_1: 1/\theta^2 \neq 1/\mu^2 \textcolor{red}{ \checkmark  } \text{ is the same as } \\
+H_0 &: 1/\theta^2 = 1/\mu^2 \text{ vs } H_1: 1/\theta^2 \neq 1/\mu^2 \text{✓} \text{ is the same as } \\
 H_0 &: 1/\theta = 1/\mu \text{ vs } H_1: 1/\theta \neq 1/\mu \\
 H_0 &: \theta = \mu \text{ vs } H_1: \theta \neq \mu \text{ as in ch2 exercise 7}
 \end{aligned}
 $$
 
-Let $t= \frac{\sum x_i}{(\sum x_i + \sum y_i)} \textcolor{red}{ \checkmark  }$
+Let $t= \frac{\sum x_i}{(\sum x_i + \sum y_i)} \text{✓}$
 
-t = $\frac{ 80.9 }{ 80.9 + 95.6 } = 0.4584$
+t = $\frac{ 77.9 }{ 77.9 + 95.6 } = 0.449$
 
-Reject $H_0$ if $t<Beta(n,m)_{\alpha/2}$ or $t > Beta(n,m)_{1-\alpha/2} \textcolor{red}{ \checkmark  }$
+Reject $H_0$ if $t<Beta(n,m)_{\alpha/2}$ or $t > Beta(n,m)_{1-\alpha/2} \text{✓}$
 
-$Beta(6, 7)_{ 0.1  }=0.2882 \textcolor{red}{ \checkmark  }$
-$Beta(6, 7)_{1- 0.1 }=0.6377 \textcolor{red}{ \checkmark  }$
+$Beta(6, 7)_{ 0.1  }=0.2453 \text{✓}$
+$Beta(6, 7)_{1- 0.1 }=0.6848 \text{✓}$
 
-UNDEFINED
+Do not reject $H_0$
 
-At 10% significance level, we have UNDEFINED to say that the variance of the two populations are not equal $\textcolor{red}{ \checkmark  }$
+At 10% significance level, we have Insufficient to say that the variance of the two populations are not equal $\text{✓}$
 
 
 ---
@@ -149,21 +149,21 @@ This is the situation of ch2 exercise 9 i.e. the two sample (dependent samples) 
 $$
 \begin{aligned}
 H_0 &: \mu_1 = \mu_2 \\
-H_1 &: \mu_1 \neq \mu_2 \textcolor{red}{ \checkmark  }
+H_1 &: \mu_1 \neq \mu_2 \text{✓}
 \end{aligned}
 $$
 
-Let $t=\frac{\bar{d}-0}{s_d / \sqrt{n}}$. Reject $H_0$ if $|t| > t_{n-1, 1-\alpha/2} \textcolor{red}{ \checkmark  }$
+Let $t=\frac{\bar{d}-0}{s_d / \sqrt{n}}$. Reject $H_0$ if $|t| > t_{n-1, 1-\alpha/2} \text{✓}$
 
 $$
-|t| = \frac{ 3.89 - 0}{ 4.54 / \sqrt{ 9 }} = 2.5686795877134823 \textcolor{red}{ \checkmark  }
+|t| = \frac{ 1.83 - 0}{ 5.06 / \sqrt{ 12 }} = 1.255 \text{✓}
 $$
 
-$t_{ 8, 0.95 }=2.2245417771424134$
+$t_{ 11, 0.975 }=2.201$
 
-Reject $H_0$
+Do not reject $H_0$
 
-At a 5% significance level, there is Sufficient evidence to say that the mean for drug A is not equal to the mean of drug B
+At a 5% significance level, there is Insufficient evidence to say that the mean for drug A is not equal to the mean of drug B
 
 b) (ii)
 
@@ -172,30 +172,30 @@ This is the situation of example 2.6 i.e. the two sample (independent samples) t
 $$
 \begin{aligned}
 H_0 &: \mu_1 = \mu_2 \\
-H_1 &: \mu_1 \neq \mu_2 \textcolor{red}{ \checkmark  }
+H_1 &: \mu_1 \neq \mu_2 \text{✓}
 \end{aligned}
 $$
 
 $$
 t = \frac{ \bar{x} - \bar{y}}{\sqrt{\frac{1}{n}+\frac{1}{m}} s_p}
 $$
-Reject $H_0$ if $|t| > t_{n+m-2, 1-\alpha/2} \textcolor{red}{ \checkmark  }$ 
+Reject $H_0$ if $|t| > t_{n+m-2, 1-\alpha/2} \text{✓}$ 
 
 $$
 \begin{aligned}
 s_p^2 &= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
-&= 10.162878787878785
+&= 11.5303
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-|t| &= \frac{|4.333333333333333 - 1.4166666666666667|}{\sqrt{(\frac{1}{ 9 }+\frac{1}{ 9 }) 10.162878787878785}} \\
-&= 1.9408173073698334
+|t| &= \frac{|3.8333 - 2.0|}{\sqrt{(\frac{1}{ 12 }+\frac{1}{ 12 }) 11.5303}} \\
+&= 1.3225
 \end{aligned}
 $$
 
-$t_{ 16, 0.975 } = 2.2410629233609027$
+$t_{ 22, 0.975 } = 2.0739$
 
 Do not reject $H_0$
 
@@ -205,9 +205,9 @@ At a 5% significane level there is Insufficient evidence to say that the mean fo
 
 | Statistic              | Test (a)(i) | Test (b)(i) | Test (c)(i) | Test (d)(i) |
 |------------------------|-------------|-------------|-------------|-------------|
-| Test statistic         | 2.5687 | 1.9408 | 2.2411 | 6.1237 |
-| Critical value         | 2.2245 | 2.2411 | 2.0952 | 1.96 |
-| P-value                | 0.048 | 0.0354 | 0.0374 | 0.0 |
+| Test statistic         | 1.255049 | 1.322503 | 1.322503 | 1.296362 |
+| Critical value         | 2.200985 | 2.073873 | 2.079614 | 1.959964 |
+| P-value                | 0.23547 | 0.199585 | 0.200224 | 0.194851 |
 | Reject $H_0$?          | No | No | No | No |
 
 ---

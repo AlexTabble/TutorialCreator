@@ -1,12 +1,12 @@
 #### **Question 5**
 
-$\bar{X} \sim N(\mu, {{sigma2}}/n$ has pdf $g(\bar{x}|\mu)=\frac{1}{\sqrt{ {{sigma2}}/n \sqrt{2\pi}}} e^{-\frac{(\bar{x}-\mu)^2}{2 \times {{sigma2}} / n}}$
+$\bar{X} \sim N(\mu, {{sigma2}}/n)$ has pdf $g(\bar{x}|\mu)=\frac{1}{\sqrt{ {{sigma2}}/n \sqrt{2\pi}}} e^{-\frac{(\bar{x}-\mu)^2}{2 \times {{sigma2}} / n}}$
 
 Reject $H_0$ if: 
 $$
 \begin{aligned}
 \frac{g(\bar{x} | {{mu0}})}{g(\bar{x} | {{mu1}})} &< k \\
-\frac{ \frac{1}{ \sqrt{ {{sigma2}}/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} {{mu0}})^2}{2\times {{sigma2}}/n}} }{\frac{1}{ \sqrt{ {{sigma2}}/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} {{mu1}})^2}{2\times {{sigma2}}/n}}} &< k {{ticks(1)}}\\
+\frac{ \frac{1}{ \sqrt{ {{sigma2}}/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} {{mu0}})^2}{2\times {{sigma2}}/n}} }{\frac{1}{ \sqrt{ {{sigma2}}/n} \sqrt{2\pi} } e^{-\frac{(\bar{x} -{{mu1}})^2}{2\times {{sigma2}}/n}}} &< k {{ticks(1)}}\\
 e^{ \frac{(x {{mu0}})^2}{2\times{{sigma2}}/n} - \frac{x +{{mu1}}}{2\times{{sigma2}}/n} } &< k \\
 (\bar{x} {{mu0}})^2 + (\bar{x} + {{mu1}})^2 &< \frac{ {{tsigma2 or u}} }{n} ln(k) \\
 -{{x_coeff or u}}\bar{x} &< \frac{ {{tsigma2 or u}} }{n} ln(k) \\
@@ -14,7 +14,7 @@ e^{ \frac{(x {{mu0}})^2}{2\times{{sigma2}}/n} - \frac{x +{{mu1}}}{2\times{{sigma
 \end{aligned}
 $$
 
-You can't stop here i.t.o finding the rejection rule because k(and c) is unkown
+You can't stop here i.t.o. finding the rejection rule because k(and c) is unknown
 
 $$
 \begin{aligned}
@@ -27,9 +27,9 @@ $$
 
 $$
 \begin{aligned}
-\alpha &= \pi({{mu0}}) = 1 - \Phi(\frac{c + {{mu0}} }{2 / \sqrt{n}})  \\
-1 - \alpha &= \Phi(\frac{c + {{mu0}} }{2/\sqrt{n}}) {{ticks(1)}}\\
-\Phi^{-1}(1-\alpha) &= \frac{c+ {{mu0}} }{2/\sqrt{n}} = z_{1-\alpha} \\
+\alpha &= \pi({{mu0}}) = 1 - \Phi(\frac{c + {{mu1}} }{2 / \sqrt{n}})  \\
+1 - \alpha &= \Phi(\frac{c + {{mu1}} }{2/\sqrt{n}}) {{ticks(1)}}\\
+\Phi^{-1}(1-\alpha) &= \frac{c+ {{mu1}} }{2/\sqrt{n}} = z_{1-\alpha} \\
 c &= \frac{2}{\sqrt{n}} z_{1-\alpha}^{-1} 
 \end{aligned}
 $$
@@ -38,26 +38,41 @@ Reject $H_0$ if $\bar{x} > \frac{2}{\sqrt{n}} z_{1-\alpha}^{-1} -1 {{ticks(1)}}$
 
 $$
 \begin{aligned}
-\beta &= 1 - \pi({{mu1}}) = 1 - \Big[ 1-\Phi(\frac{2/\sqrt{n}z_{1-\alpha}^{-1 -{{mu1}}}}{2/\sqrt{n}}) \Big] \\
-&= \Phi(z_{1-\alpha} - \sqrt{n} )
+\beta &= 1 - \pi({{mu1}}) = 1 - \Big[ 1-\Phi \Big(\frac{\frac{2}{\sqrt{n}}z_{1-\alpha}^{-1 -{{mu1}}}}{2/\sqrt{n}} \Big) \Big] \\
+&= \Phi(z_{1-\alpha} - \sqrt{n} ) \\
 \end{aligned}
 $$
 
 a) $n={{n_a}}$ and $\alpha = {{sig_a}}$, 
 $$
-\beta = \Phi(z_{ {{sig_a}} }- \sqrt{ {{n_a}} }) = {{cdf_a or u}} {{ticks(1)}}
+\begin{aligned}
+\beta &= \Phi(z_{1- {{sig_a}} }- \sqrt{ {{n_a}} })  \\
+&= \Phi( {{z_a}} - \sqrt{ {{n_a}} } ) \\
+&= \Phi( {{bcdf_a}} ) \\
+&= {{cdf_a or u}} {{ticks(1)}}
+\end{aligned}
 $$
 
 
 b) $n={{n_b}}$ and $\alpha = {{sig_b}}$, 
 $$
-\beta = \Phi(z_{ {{sig_b}} }- \sqrt{ {{n_b}} }) = {{cdf_b or u}} {{ticks(1)}}
+\begin{aligned}
+\beta &= \Phi(z_{1- {{sig_b}} }- \sqrt{ {{n_b}} }) \\
+&= \Phi({{z_b}} - \sqrt{ {{n_b}} }) \\
+&= \Phi( {{bcdf_b}} ) \\
+&= {{cdf_b or u}} {{ticks(1)}}
+\end{aligned}
 $$
 
 
 c) $n={{n_c}}$ and $\alpha = {{sig_c}}$, 
 $$
-\beta = \Phi(z_{ {{sig_c}} }- \sqrt{ {{n_c}} }) = {{cdf_c or u}} {{ticks(1)}}
+\begin{aligned}
+\beta &= \Phi(z_{1- {{sig_c}} }- \sqrt{ {{n_c}} }) \\
+&= \Phi({{z_c}} - \sqrt{ {{n_c}} }) \\
+&= \Phi( {{bcdf_c}} ) \\
+&= {{cdf_c or u}} {{ticks(1)}}
+\end{aligned}
 $$
 
 **Note**

@@ -93,11 +93,11 @@ H_1&amp;: \theta = \theta_1
 <h4 class="anchored" data-anchor-id="question-2"><strong>Question 2</strong></h4>
 <p>Let X be a single observation from: <span class="math inline">\(f(x| \theta)=\frac{\theta 2^{\theta}}{x^{\theta+1}}\)</span>, <span class="math inline">\(2 \leq x &lt; \infty\)</span>.</p>
 <ol type="a">
-<li>For the hypothesis <span class="math inline">\(H_0: \theta =2\)</span> vs <span class="math inline">\(H_1: \theta = 3\)</span>, find the <strong>MPT</strong> of size <span class="math inline">\(\alpha\)</span></li>
+<li>For the hypotheses <span class="math inline">\(H_0: \theta =1\)</span> vs <span class="math inline">\(H_1: \theta = 2\)</span>, find the test that minimizes <span class="math inline">\(a\alpha + b\beta\)</span>.</li>
 <li>Find the size and the power of the test for:
-<ol type="1">
-<li><span class="math inline">\(\frac{3 b}{a} &gt; 2\)</span></li>
-<li><span class="math inline">\(\frac{3 b}{a} \leq 2\)</span></li>
+<ol type="a">
+<li><span class="math inline">\(\frac{4 b}{a} &gt; 2\)</span></li>
+<li><span class="math inline">\(\frac{4 b}{a} \leq 2\)</span></li>
 </ol></li>
 </ol>
 <hr>
@@ -106,13 +106,13 @@ H_1&amp;: \theta = \theta_1
 <h4 class="anchored" data-anchor-id="question-3"><strong>Question 3</strong></h4>
 <p>Consider a random sample of size n from a normal distribuition with mean zero and unknown variance <span class="math inline">\(\sigma^2\)</span>. We want to test the hypotheses: <span class="math display">\[
 \begin{aligned}
-H_0:&amp; \sigma^2= 2
-H_1:&amp; \sigma^2 = 3
+H_0&amp;: \sigma^2= 3  \\
+H_1&amp;: \sigma^2 = 5
 \end{aligned}
 \]</span></p>
 <ol type="a">
-<li>Find the most powerful test (MPT) of size <span class="math inline">\(\alpha = 3\)</span> or smaller.</li>
-<li>Determine the test in (a) when <span class="math inline">\(n = 15\)</span>.</li>
+<li>Find the most powerful test (MPT) of size <span class="math inline">\(\alpha = 0.05\)</span> or smaller.</li>
+<li>Determine the test in (a) when <span class="math inline">\(n = 10\)</span>.</li>
 <li>Find the probability of the Type II error.</li>
 </ol>
 <p><strong>Hint</strong> <span class="math display">\[
@@ -131,7 +131,7 @@ H_0: p= 0.51 \\
 H_1: p= 0.21
 \end{aligned}
 \]</span></p>
-<p>Determine the size of the test, and the minimum value of <span class="math inline">\(1 \alpha + 100 \beta\)</span> that can be attained.</p>
+<p>Determine the size of the test, and the minimum value of <span class="math inline">\(1 \alpha + 97 \beta\)</span> that can be attained.</p>
 <p><strong>Hint</strong> If <span class="math inline">\(X_i \sim Geo(p)\text{ then } \sum^r_{i=1}X_i \sim NBin(r,p)\)</span></p>
 <hr>
 </section>
@@ -139,10 +139,10 @@ H_1: p= 0.21
 <h4 class="anchored" data-anchor-id="question-5"><strong>Question 5</strong></h4>
 <p>Suppose we have a random sample from a normal distribution with unkown mean <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2=4\)</span>. We want to test: <span class="math display">\[
 \begin{aligned}
-H_0: \mu = -1 \\
-H_1: \mu = 1
+H_0&amp;: \mu = -1 \\
+H_1&amp;: \mu = 1
 \end{aligned}
-\]</span> Determine the minimum value of <span class="math inline">\(3 \alpha + 1 \beta\)</span> that can be attained for a) <span class="math inline">\(n=13\)</span>, <span class="math inline">\(\alpha=0.01\)</span> b) <span class="math inline">\(n=18\)</span>, <span class="math inline">\(\alpha=0.1\)</span> c) <span class="math inline">\(n=19\)</span>, <span class="math inline">\(\alpha=0.01\)</span></p>
+\]</span> For the <strong>MPT</strong> of size <span class="math inline">\(\alpha\)</span> find <span class="math inline">\(\beta\)</span> for: a) <span class="math inline">\(n=25\)</span>, <span class="math inline">\(\alpha=0.02\)</span> b) <span class="math inline">\(n=24\)</span>, <span class="math inline">\(\alpha=0.005\)</span> c) <span class="math inline">\(n=25\)</span>, <span class="math inline">\(\alpha=0.01\)</span></p>
 <p><strong>Instruction</strong>: Use a sufficient statistic’s density function to get your rejection rule. For MPT’s, we got th1.3 form th1.2. You can get a similar result from th1.1</p>
 <hr>
 </section>

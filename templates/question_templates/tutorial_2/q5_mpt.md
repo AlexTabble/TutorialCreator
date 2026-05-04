@@ -4,11 +4,11 @@ Suppose we have a random sample from a normal distribution with unkown mean $\mu
 We want to test:
 $$
 \begin{aligned}
-H_0: \mu = {{mu0 or u}} \\
-H_1: \mu = {{mu1 or u}}
+H_0&: \mu = {{mu0 or u}} \\
+H_1&: \mu = {{mu1 or u}}
 \end{aligned}
 $$
-Determine the minimum value of ${{alpha_coeff or u}} \alpha + {{beta_coeff or u}} \beta$ that can be attained for
+For the **MPT** of size $\alpha$ find $\beta$ for:
 a) $n={{n_a or u}}$, $\alpha={{sig_a}}$
 b) $n={{n_b or u}}$, $\alpha={{sig_b}}$
 c) $n={{n_c or u}}$, $\alpha={{sig_c}}$

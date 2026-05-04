@@ -1,11 +1,11 @@
-### **Question 3**
+#### **Question 3**
 
 The hypotheses in an $r \times c$ contingency tables: 
 
 $$
 \begin{aligned}
 H_0 &: p_{ij} = p_i p_j, i=1,\dots,r \text{ and } j=1,\dots,c  \\
-H_1 &: \text{not } H_1 {{ticks(1)}}
+H_1 &: \text{not } H_0 {{ticks(1)}}
 \end{aligned} 
 $$
 

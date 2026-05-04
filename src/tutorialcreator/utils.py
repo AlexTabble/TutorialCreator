@@ -19,5 +19,6 @@ cfg_paths = {
         "tutorial 6": PROJECT_ROOT / "configs" / "STSM3714" / "tutorial6.yaml",
         "tutorial 7": PROJECT_ROOT / "configs" / "STSM3714" / "tutorial7.yaml",
         "tutorial 9": PROJECT_ROOT / "configs" / "STSM3714" / "tutorial9.yaml",
+        "practice questions": PROJECT_ROOT / "configs" / "STSM3714" / "practice_questions.yaml"
     },
 }

@@ -4,7 +4,7 @@
 
 $$
 \begin{aligned}
-H_0&: \text{the probability for an accident is the same for all days of the week} 
+H_0&: \text{the probability for an accident is the same for all days of the week}  
 \quad \text{or} \quad \\
 H_0&: p_i = \frac{1}{7}, \quad i = 1, \dots, 7
 \end{aligned}
@@ -18,7 +18,7 @@ H_1&: \text{not } H_0 {{ticks(1)}}
 \end{aligned}
 $$
 
-**Expected counts under  H_0:**  
+**Expected counts under  $H_0$:**  
 Under $H_0$, all days are equally likely. The expected count for each day is:  
 
 $$
@@ -43,7 +43,7 @@ H_1&: \text{not } H_0 {{ticks(1)}}
 \end{aligned}
 $$
 
-**Expected counts under } H_0:**  
+**Expected counts under  $H_0$:**  
 
 - For days 1–6:  
 $$
@@ -71,9 +71,9 @@ Calculated value:  $Q_a = {{Qa}} < {{chi or u}} = \chi^2_{6, {{sig or u}} } \qua
 
 At a {{sig_perc}}% significance level we {{can_or_not_1}} reject the model that assumes that the probability for an accident is the same for all days of the week ${{ticks(1)}}$
 
-(b) Reject $H_0$ if$Q_b > \chi^2_{6, 0.95} \quad {{ticks(1)}}$
+(b) Reject $H_0$ if$Q_b > \chi^2_{6, {{sig}} } \quad {{ticks(1)}}$
 
-$Q_b = {{Qb}} < {{chi}} = \chi^2_{6, 0.95} \quad {{ticks(1)}}$
+$Q_b = {{Qb}} < {{chi}} = \chi^2_{6, {{sig}} } \quad {{ticks(1)}}$
 
 {{decision_b or u}}
 At a {{sig_perc}}% significance level we {{can_or_not_2}} reject the model that assumes that an accident is twice as likely on a Saturday than on any other day ${{ticks(1)}}$

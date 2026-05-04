@@ -1,7 +1,7 @@
 import os
+import re
 import subprocess
 import webbrowser
-from os.path import join
 from pathlib import Path
 from typing import Optional
 
@@ -9,16 +9,17 @@ from jinja2 import Environment
 from jinja2.loaders import FileSystemLoader
 
 from .loader import Loader
+from .logger import logger
 from .question import Question
 from .tutorialconfig import TutorialConfig
-from .logger import logger
-import re
+
 
 class Tutorial:
 
-    def __init__(self, name: str, output_dir: Optional[str], config: TutorialConfig):
-        self.tut_path = join(output_dir, name + ".qmd")
-        self.memo_path = join(output_dir, name + "_memo" + ".qmd")
+    def __init__(self, name: str, output_dir: Optional[Path], config: TutorialConfig):
+
+        self.tut_path = output_dir / f"{name}.qmd"
+        self.memo_path = output_dir / f"{name}_memo.qmd"
         if output_dir is None:
             self.output_dir = os.getcwd()
         else:
@@ -26,8 +27,8 @@ class Tutorial:
 
         self.Questions: list[Question] = []
         self.config = config
-        self.__is_docx : bool = False
-        logger.info(f'Created tutorial {name}')
+        self.__is_docx: bool = False
+        logger.info(f"Created tutorial {name}")
 
     def add_question(self, q: Question):
         self.Questions.append(q)
@@ -37,19 +38,18 @@ class Tutorial:
         tutorial = []
         memo = []
 
-        logger.debug('Starting document content binding')
+        logger.debug("Starting document content binding")
 
         for q in self.Questions:
             q.bind_params(self.config.get_question_params(q.id))
 
-
             question = q.render_question()
             answer = q.render_memo()
             if self.__is_docx:
-                pattern=r"\\textcolor\{(?:red|blue)\}\{.*?\}"
-                answer = re.sub(pattern, '', answer,flags=re.DOTALL)
+                pattern = r"\\textcolor\{(?:red|blue)\}\{.*?\}"
+                answer = re.sub(pattern, "", answer, flags=re.DOTALL)
 
-            logger.debug(f'{q.id} added to tutorial')
+            logger.debug(f"{q.id} added to tutorial")
 
             tutorial.append(question)
             tutorial.append("\n---\n")
@@ -69,7 +69,7 @@ class Tutorial:
 
     # TODO: Add support for custom headers
     def create_header(self) -> str:
-        HEADER_ROOT = Path('templates') / 'header_templates'
+        HEADER_ROOT = Path("templates") / "header_templates"
         env = Environment(
             loader=FileSystemLoader(HEADER_ROOT),
             autoescape=False,
@@ -77,7 +77,7 @@ class Tutorial:
             lstrip_blocks=True,
         )
         template = env.get_template(self.config.header_template)
-        logger.debug(f'Inserting header metadata from {HEADER_ROOT}')
+        logger.debug(f"Inserting header metadata from {HEADER_ROOT}")
         return template.render(**self.config.get_tutorial_header())
 
     def bind_document(self, is_memo: bool = False) -> str:
@@ -92,13 +92,19 @@ class Tutorial:
 
     def create_quarto(self) -> None:
 
+        already_computed = [
+            True if len(q.computed) > 0 else False for q in self.Questions
+        ]
+        if True in already_computed:
+            self.clear_cache()
+
         with open(self.tut_path, "w") as tut:
             tut.write(self.bind_document())
-            logger.debug(f'Creating quarto tutorial')
+            logger.debug(f"Creating quarto tutorial")
 
         with open(self.memo_path, "w") as memo:
             memo.write(self.bind_document(is_memo=True))
-            logger.debug('Creating quarto memo')
+            logger.debug("Creating quarto memo")
 
     def render(self) -> None:
         self.create_quarto()
@@ -144,7 +150,9 @@ class Tutorial:
         webbrowser.open_new_tab(str(self.tut_path).replace(".qmd", ".html"))
         webbrowser.open_new_tab(str(self.memo_path).replace(".qmd", ".html"))
 
-    def add_questions(self, questions: list[tuple[str, str|Path, str|Path, Loader]]) -> None:
+    def add_questions(
+        self, questions: list[tuple[str, str | Path, str | Path, type[Loader]]]
+    ) -> None:
 
         for qid, question_template, memo_template, loader in questions:
             q = Question(
@@ -153,5 +161,10 @@ class Tutorial:
                 memo_template_path=memo_template,
                 loader=loader,
             )
-            logger.debug(f'Adding question: {qid}')
+            logger.debug(f"Adding question: {qid}")
             self.add_question(q)
+
+    def clear_cache(self) -> None:
+        for question in self.Questions:
+            question.clear_cache()
+            logger.debug(f"Cleared cache for question: {question.id}")

@@ -1,0 +1,36 @@
+tutorial:
+  yaml:
+    format: pdf 
+  header:
+    title: "Practice Questions"
+    author: ""
+    university: "University of the Free State"
+    department: "Department of Statistics"
+    module_code: "STSM3714"
+    module_name: "Inference 2"
+    due_date: "N/A"
+    total_marks: 50
+  metadata:
+    seed: 42
+
+questions:
+  Q1:
+    params:
+    
+  Q2:
+    params:
+    
+  Q3:
+    params:
+    
+  Q4:
+    params:
+
+  Q5:
+    params:
+    
+  Q6:
+    params:
+    
+  Q7:
+    params:
