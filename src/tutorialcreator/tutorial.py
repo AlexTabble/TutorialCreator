@@ -15,7 +15,6 @@ from .tutorialconfig import TutorialConfig
 
 
 class Tutorial:
-
     def __init__(self, name: str, output_dir: Optional[Path], config: TutorialConfig):
 
         self.tut_path = output_dir / f"{name}.qmd"
@@ -100,7 +99,7 @@ class Tutorial:
 
         with open(self.tut_path, "w") as tut:
             tut.write(self.bind_document())
-            logger.debug(f"Creating quarto tutorial")
+            logger.debug("Creating quarto tutorial")
 
         with open(self.memo_path, "w") as memo:
             memo.write(self.bind_document(is_memo=True))
@@ -120,22 +119,46 @@ class Tutorial:
         self.create_quarto()
         self.__is_docx = False
 
-        tex_tut = ["quarto", "render", self.tut_path, "--to", "latex"]
-        tex_memo = ["quarto", "render", self.memo_path, "--to", "latex"]
+        # Render directly to docx — avoid the latex intermediate entirely
+        docx_tut = [
+            "quarto",
+            "render",
+            self.tut_path,
+            "--to",
+            "docx",
+        ]  # optional style template
+        docx_memo = [
+            "quarto",
+            "render",
+            self.memo_path,
+            "--to",
+            "docx",
+        ]
 
-        tex_tut_path = str(self.tut_path).replace(".qmd", ".tex")
-        tex_memo_path = str(self.memo_path).replace(".qmd", ".tex")
+        subprocess.run(docx_tut)
+        subprocess.run(docx_memo)
 
-        docx_tut_path = str(self.tut_path).replace(".qmd", ".docx")
-        docx_memo_path = str(self.memo_path).replace(".qmd", ".docx")
-
-        pandoc_tut = ["pandoc", tex_tut_path, "-o", docx_tut_path]
-        pandoc_memo = ["pandoc", tex_memo_path, "-o", docx_memo_path]
-
-        subprocess.run(tex_tut)
-        subprocess.run(tex_memo)
-        subprocess.run(pandoc_tut)
-        subprocess.run(pandoc_memo)
+    # def render_docx(self) -> None:
+    #     self.__is_docx = True
+    #     self.create_quarto()
+    #     self.__is_docx = False
+    #
+    #     tex_tut = ["quarto", "render", self.tut_path, "--to", "latex"]
+    #     tex_memo = ["quarto", "render", self.memo_path, "--to", "latex"]
+    #
+    #     tex_tut_path = str(self.tut_path).replace(".qmd", ".tex")
+    #     tex_memo_path = str(self.memo_path).replace(".qmd", ".tex")
+    #
+    #     docx_tut_path = str(self.tut_path).replace(".qmd", ".docx")
+    #     docx_memo_path = str(self.memo_path).replace(".qmd", ".docx")
+    #
+    #     pandoc_tut = ["pandoc", tex_tut_path, "-o", docx_tut_path]
+    #     pandoc_memo = ["pandoc", tex_memo_path, "-o", docx_memo_path]
+    #
+    #     subprocess.run(tex_tut)
+    #     subprocess.run(tex_memo)
+    #     subprocess.run(pandoc_tut)
+    #     subprocess.run(pandoc_memo)
 
     def preview(self) -> None:
         self.create_quarto()
@@ -151,7 +174,7 @@ class Tutorial:
         webbrowser.open_new_tab(str(self.memo_path).replace(".qmd", ".html"))
 
     def add_questions(
-        self, questions: list[tuple[str, str | Path, str | Path, type[Loader]]]
+        self, questions: list[tuple[str, str | Path, str | Path, Loader]]
     ) -> None:
 
         for qid, question_template, memo_template, loader in questions:

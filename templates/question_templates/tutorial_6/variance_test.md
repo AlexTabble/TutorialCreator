@@ -31,6 +31,7 @@ Copy the table at the top of the next page. Do the following tests.
 
 For the parts done using Data Analysis in Microsoft Excel, write down and fill in the following table:
 
+
 |                         | Test (a) (i) | Test (b) (i) | Test (c) (i) | Test (d) (i) |
 |-------------------------|--------------|--------------|--------------|--------------|
 | Test Statistic          |              |              |              |              |

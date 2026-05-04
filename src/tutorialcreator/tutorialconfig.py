@@ -6,13 +6,12 @@ from .logger import logger
 
 
 class TutorialConfig:
-
     def __init__(self, config_path: str | Path, header_template_path: str):
 
         self.path: str | Path = config_path
         self.__conf: dict = self.__load()
         self.header_template = header_template_path
-        logger.info(f"Created config object")
+        logger.info("Created config object")
 
     def __load(self) -> dict:
         with open(self.path, "r") as fp:

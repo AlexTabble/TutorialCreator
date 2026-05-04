@@ -8,7 +8,6 @@ from .logger import logger
 
 
 class Question:
-
     def __init__(
         self,
         id: str,

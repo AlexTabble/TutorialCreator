@@ -18,7 +18,9 @@ H_1 &: \text{Intelligence and economic level are dependent}
 \end{aligned}
 $$
 
+
 {{counts_table or u}}
+
 
 Under the null hypotheses, the expected counts are given by:
 $$

@@ -156,7 +156,7 @@ $$
 Let $t=\frac{\bar{d}-0}{s_d / \sqrt{n}}$. Reject $H_0$ if $|t| > t_{n-1, 1-\alpha/2} \text{✓}$
 
 $$
-|t| = \frac{ 1.83 - 0}{ 5.06 / \sqrt{ 12 }} = 1.255 \text{✓}
+|t| = \frac{ 2.33 - 0}{ 4.62 / \sqrt{ 12 }} = 1.75 \text{✓}
 $$
 
 $t_{ 11, 0.975 }=2.201$
@@ -184,14 +184,14 @@ Reject $H_0$ if $|t| > t_{n+m-2, 1-\alpha/2} \text{✓}$
 $$
 \begin{aligned}
 s_p^2 &= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
-&= 11.5303
+&= 13.5985
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-|t| &= \frac{|3.8333 - 2.0|}{\sqrt{(\frac{1}{ 12 }+\frac{1}{ 12 }) 11.5303}} \\
-&= 1.3225
+|t| &= \frac{|4.0833 - 1.75|}{\sqrt{(\frac{1}{ 12 }+\frac{1}{ 12 }) 13.5985}} \\
+&= 1.5499
 \end{aligned}
 $$
 
@@ -205,9 +205,9 @@ At a 5% significane level there is Insufficient evidence to say that the mean fo
 
 | Statistic              | Test (a)(i) | Test (b)(i) | Test (c)(i) | Test (d)(i) |
 |------------------------|-------------|-------------|-------------|-------------|
-| Test statistic         | 1.255049 | 1.322503 | 1.322503 | 1.296362 |
-| Critical value         | 2.200985 | 2.073873 | 2.079614 | 1.959964 |
-| P-value                | 0.23547 | 0.199585 | 0.200224 | 0.194851 |
+| Test statistic         | 1.75 | 1.549912 | 1.549912 | 1.649916 |
+| Critical value         | 2.200985 | 2.073873 | 2.085963 | 1.959964 |
+| P-value                | 0.107923 | 0.135429 | 0.136843 | 0.09896 |
 | Reject $H_0$?          | No | No | No | No |
 
 ---

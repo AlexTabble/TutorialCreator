@@ -57,6 +57,7 @@ $$
 
 We use the formulas from $(1)\text{ and } (2)$ to get:
 
+
 | Day | Sunday | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday |
 |-------|-------|---------|--------|----------|----------|---------|---------|
 | $O_i$      | {% for d in days %}{{ d }}{% if not loop.last %} | {% endif %}{% endfor %} |

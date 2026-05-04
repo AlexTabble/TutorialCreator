@@ -19,6 +19,7 @@ In a certain city, the number of car accidents on each day of the week is record
 | Day | Sunday | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday |
 |------|--------|---------|--------|----------|----------|---------|---------|
 | Number |  17 |  17 |  18 |  19 |  18 |  21 |  29 | 
+
 (a) With $\alpha = 0.1$, test the null hypothesis that the probability for an accident is the same for all days of the week.
 
 (b) Test the null hypothesis that an accident is twice as likely on a Saturday than on any other day.
@@ -37,11 +38,15 @@ Of 65 offspring of a certain cross between guinea pigs, 34 were red, 10 were bla
 
 Gilby classified 1875 school children according to intelligence and apparent familty economic level. They were classified as follows:
 
++-------------------+--------+---------------+----------------+
 |                   |   Dull |   Intelligent |   Very Capable |
-|:------------------|-------:|--------------:|---------------:|
++===================+========+===============+================+
 | Very Well Clothed |     91 |           241 |            195 |
++-------------------+--------+---------------+----------------+
 | Well Clothed      |    141 |           310 |            301 |
++-------------------+--------+---------------+----------------+
 | Poorly Clothed    |    131 |           206 |            259 |
++-------------------+--------+---------------+----------------+
 
 Test for independence at a 10.0% level.
 
