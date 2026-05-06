@@ -92,3 +92,4 @@ $$
 $$
 
 Thus the power of the test is $1 - \beta$ = {{mpt_result}} ${{ticks(1)}}$
+

@@ -1,39 +1,30 @@
 ---
-format: pdf
+null
+...
 ---
-\begin{center}
-{\Large \textbf{ University of the Free State }}\\[0.3cm]
-{\large Department of Statistics }\\[0.2cm]
-{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
 
-\textbf{Due date:} 22 March 2026\\
-\textbf{Available marks:} 50
-\end{center}
 
-\vspace{0.5cm}## **Question 1**
+## **Question 1**
 
-We have a sample $X_1,\dots,X_n \sim N(\mu,\sigma^2)$ and want to calculate the sample size $n$ to ensure that the $1-\alpha$ confidence interval for $\mu$ has length at most $\frac{\sigma}{ 3 }$. When $\sigma^2$ is known, the $1-\alpha$ confidence interval for $\mu$ if:
+We have a sample $X_1,\dots,X_n \sim N(\mu,\sigma^2)$ and want to calculate the sample size $n$ to ensure that the $1-\alpha$ confidence interval for $\mu$ has length at most $\frac{\sigma}{ 2 }$. When $\sigma^2$ is known, the $1-\alpha$ confidence interval for $\mu$ if:
 
 $$
 C_{1-\alpha}(X)=\left\{\mu :\bar{X} - z_{1-\alpha/2}\,\frac{\sigma}{\sqrt{n}}\le \mu \le\bar{X} + z_{1-\alpha/2}\,\frac{\sigma}{\sqrt{n}}\right\}
 $$
 
-where $z_{1-\alpha/2}=2.5758293035489004$ for $\alpha=0.01$. Therefore, the length $L$ of the interval is:
+where $z_{1-\alpha/2}=1.959963984540054$ for $\alpha=0.05$. Therefore, the length $L$ of the interval is:
 
 $$
 \begin{aligned}
-L &=2 z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \frac{\sigma}{ 3 } \text{✓} \\
-&= \sqrt{n} \geq 6 z_{1-\alpha/2} \\
-&= n \geq 36 z^2_{1-\alpha/2} \\
-&= n \geq 36 \times 2.5758293035489004^2 \\
-&= n \geq 238.85627763676368 \text{✓}
+L &=2 z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \frac{\sigma}{ 2 } \text{✓} \\
+&= \sqrt{n} \geq 4 z_{1-\alpha/2} \\
+&= n \geq 16 z^2_{1-\alpha/2} \\
+&= n \geq 16 \times 1.959963984540054^2 \\
+&= n \geq 61.463341131106006 \text{✓}
 \end{aligned}
 $$
 
-Because $n$ must be an integer, we have $n \geq 239.0 \text{✓}$ to ensure that the $1-\alpha$ confidence interval for $\mu$ has length at most $\frac{\sigma}{ 3 }$.
-
----
-
+Because $n$ must be an integer, we have $n \geq 62.0 \text{✓}$ to ensure that the $1-\alpha$ confidence interval for $\mu$ has length at most $\frac{\sigma}{ 2 }$.
 ## **Question 2**
 
 a) For a a given $x_1,\dots,x_n$ we chave:
@@ -45,8 +36,8 @@ as a $100(1-\alpha)\%$ CI for $\mu$:
 For our sample this gives:
 $$
 \begin{aligned}
-C(322,209,261,2894,252) &= \{ \mu: 787.6 - t_{4,0.1 } \frac{ 1178.2038448418 }{ \sqrt{ 5 }} \leq \mu \leq 787.6 + t_{4, 0.1 } \frac{ 1178.2038448418 }{ \sqrt{ 5 }} \text{✓}\\
-&= \mu: -335.68878439203434 \leq \mu \leq 1910.8887843920343 \text{✓}
+C(323,210,257,2886,255) &= \{ \mu: 786.2 - t_{4,0.05 } \frac{ 1174.5155171388756 }{ \sqrt{ 5 }} \leq \mu \leq 786.2 + t_{4, 0.05 } \frac{ 1174.5155171388756 }{ \sqrt{ 5 }} \text{✓}\\
+&= \mu: -672.1536329630176 \leq \mu \leq 2244.5536329630177 \text{✓}
 \end{aligned}
 $$
 
@@ -54,8 +45,8 @@ b) An estimate of the 10th percentile is
 $$
 \begin{aligned}
 p_{ 10 } &= \bar{x} + t_{n-1,1-\alpha} \frac{s}{\sqrt{n}} \\
-&= 787.6 + t_{4, 0.9 } \frac{ 1178.2038448418 }{ \sqrt{ 5 }} \\
-&= 787.7197015193265 \text{✓}
+&= 786.2 + t_{4, 0.9 } \frac{ 1174.5155171388756 }{ \sqrt{ 5 }} \\
+&= 786.3197015193265 \text{✓}
 \end{aligned}
 $$
 
@@ -75,158 +66,14 @@ $$
 for our sample this implies:
 
 $$
-C(x)_{ 0.1 } = \{ \sigma : \sqrt{ \frac{ 5552657.200000001 }{\chi^2_{4, 0.95  }} } \leq \sigma^2 \leq \sqrt{ \frac{ 5552657.200000001 }{\chi^2_{4,0.05 }} } \} \text{✓}
+C(x)_{ 0.05 } = \{ \sigma : \sqrt{ \frac{ 5517946.800000002 }{\chi^2_{4, 0.975  }} } \leq \sigma^2 \leq \sqrt{ \frac{ 5517946.800000002 }{\chi^2_{4,0.025 }} } \} \text{✓}
 $$
 
 In other words,
 $$
-C(x)_{ 0.1 } = \{ \sigma^2: 585246.1825663414 \leq \sigma^2 \leq 7812687.971023009 \} \text{✓}
+C(x)_{ 0.05 } = \{ \sigma^2: 495181.2609699481 \leq \sigma^2 \leq 11390865.851983462 \} \text{✓}
 $$
 and
 $$
-C(x)_{ 0.1 }= \sigma : 765.0138446893242 \leq \sigma \leq 2795.118596951301
+C(x)_{ 0.05 }= \sigma : 703.6911687451734 \leq \sigma \leq 3375.035681586709
 $$
-
----
-
-## **Question 3**
-
-Since we're working with paired samples, we first obtain the differences:
-$$
-d = \{ 1,7,-2,1,8,11,0,9 \}
-$$
-Then we calculate $\bar{d}=4.375$ and $s=4.897156609415596$. So our interval is:
-
-$$
-\begin{aligned}
-C(d)_{  } &= \{ \mu_d : 4.375 - t_{7, 0.95 } \frac{ 4.897156609415596 }{\sqrt{8}} \leq \mu \leq 4.375 + t_{7, 0.95 } \frac{ 4.897156609415596 }{\sqrt{8}}  \} \text{✓} \\
-&= \{ \mu_d : 1.0947146227317162 \leq \mu \leq 7.655285377268283 \text{✓}\}
-\end{aligned}
-$$
-
----
-
-## **Question 4**
-
-An interval for $\mu$ is:
-$$
-C_{1-\alpha}(x) = \{ \mu: \bar{x}-z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \mu \leq \bar{x}+z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \}
-$$
-
-And so, an interval for $\mu^2$ is:
-$$
-C_{1-\alpha}(x) = \{ \mu: \big[\bar{x}-z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}}\big]^2 \leq \mu^2 \leq \big[\bar{x}+z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}}\big]^2 \}
-$$
-
-For this sample, the interval is:
-$$
-C_{ 0.9 } = \mu^2: 243.01026745026917 \leq \mu^2 \leq 269.32792548149274 \text{✓}
-$$
-
----
-
-## **Question 5**
-
-$$
-\frac{(n-1)S^2}{\theta } \sim \chi^2_{n-1} \text{✓}
-$$
-
-
-$$
-\begin{aligned}
-1-\alpha &= P\left( \chi^2_{n-1;\alpha / 2} \leq \frac{(n-1)S^2}{\theta } \leq \chi^2_{n-1, \alpha / 2} \right) \text{✓}\\
-&= P\left( \frac{(n-1)S^2}{\chi^2_{n-1; 1-\alpha /2}} \leq \theta \leq \frac{(n-1)S^2}{\chi^2_{n-1; \alpha / 2}} \right) \text{✓}
-\end{aligned}
-$$
-
----
-
-## **Question 6**
-
-a) Now $n=4$ and $y_0=\sum x_i = 3$. According to (3.20), a 95 confidence interval for $\lambda$ is:
-
-$$
-\begin{aligned}
-C(y_0)_{ 0.95 } &= \{ \lambda: \frac{1}{2n} \chi^2_{2y_0, \alpha/2} \leq \lambda \leq \frac{1}{2n} \chi^2_{2(y_0+1),1-\alpha/2}\} \\
-&= \{ \lambda : \frac{1}{8} \chi^2_{ 6,  } \leq \lambda \leq \frac{1}{8} \chi^2_{ 8,  }\} \text{✓}\\ 
-&= \{ \lambda : 0.15466803072390034 \leq \lambda \leq 2.191818267435581 \} \text{✓}
-\end{aligned}
-$$
-
-b) Using the Poisson tables, we want to find $\lambda_1$  so that  
-
-$P[Y \le 3 \mid n\lambda_1] = 0.025$
-
-From the available table we see that the closest we can get to the required probability is when  $n\lambda_1 = 0.6$ , i.e.  
-
-$P[Y \le 3 \mid n\lambda_1 = 0.6] = 0.025$
-
-Similarly, we want $\lambda_2$ so that  
-
-$P[Y \ge 3 \mid n\lambda_2] = 0.025$
-
-i.e.
-
-$P[Y \le 2 \mid n\lambda_2] = 0.975$
-
-and from the tables follows  
-
-$P[Y \le 2 \mid n\lambda_2 = 9.0] = 0.975$
-
-So our confidence interval is not 95, but 0.9499962057, and  
-
-$$
-\begin{aligned}
-C(y_0)_95 &= \{\lambda : 0.6 \le n\lambda \le 9.0 \} \\
-&= \{ \lambda : 0.6 \le 4 \lambda \le 9.0 \} \\
-&= \{ \lambda : 0.2 \le \lambda \le 2.0 \}
-\end{aligned}
-$$
-
----
-
-## **Question 7**
-
-a) You can use $x$ instead of $\sum x_i$ where $x=\sum x_i$ for:
-$$
-X_i \sim Bernoulli(p), i=1, \dots, n \text{ and } X= \sum X_i \sim Bernoulli(n,p)
-$$
-
-We want a confidence interval for $p(1-p)$. The MLE of p is $\hat{p}=\frac{\sum x_i}{n} \text{✓}$
-
-So let $h(p)=p(1-p)=p-p^2$, then $h'(p)=1-2p \text{✓}$
-
-$$
-\begin{aligned}
-ln(L(\theta | x)) &=  \sum x_i ln(p) + (n - \sum x_i) ln(1-p) \\
-&= n\hat{y}ln(np)+n(1-\hat{p})ln(1-p) \\
-\frac{\partial}{\partial p} &= \frac{n\hat{p}}{p} - \frac{n(1-\hat{p})}{1-p} \\
-\frac{\partial^2}{\partial^2 p} ln(L(\theta | x)) &= \frac{n\hat{p}}{p^2} + \frac{n(1-\hat{p})}{(1-p)^2} \\
--\frac{\partial^2}{\partial p^2} ln(L(\theta|x)) |_{p=\hat{p}} &= \frac{n}{\hat{p}} + \frac{n}{1-\hat{p}} \\
-&= \frac{n}{\hat{p}(1-\hat{p})}
-\end{aligned}
-$$
-
-
-$$
-\hat{Var}(h(\hat{p}) |p) \approx \frac{\hat{p}(1-\hat{p})(1-2\hat{p})^2}{n} \text{✓}
-$$
-and the approximate $1-\alpha$ confidence interval is given by
-
-$$
-C(x)_{1-\alpha} = \{ p(1-p): \hat{p}(1-\hat{p})-z_{1-\alpha/2} \sqrt{\frac{\hat{p}(1-\hat{p})(1-2\hat{p})^2}{n}} \leq p(1-p) \leq  \hat{p}(1-\hat{p})+z_{1-\alpha/2} \sqrt{\frac{\hat{p}(1-\hat{p})(1-2\hat{p})^2}{n}}\}
-$$
-
-$\text{✓}$
-
-b)
-$$
-\begin{aligned}
-&2z_{1-\alpha/2}\sqrt{\hat{p}(1-\hat{p})(1-2\hat{p})^2}{n} \\
-&= 2(1.64485)\sqrt{ 0.7 (0.3) (-0.4)^2 }{ 10 } \text{✓} \\
-&= 0.19069 \text{✓}
-\end{aligned}
-$$
-
-
----

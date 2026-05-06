@@ -1,22 +1,16 @@
 ---
-format: pdf
+null
+...
 ---
-\begin{center}
-{\Large \textbf{ University of the Free State }}\\[0.3cm]
-{\large Department of Statistics }\\[0.2cm]
-{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
 
-\textbf{Due date:} 22 March 2026\\
-\textbf{Available marks:} 50
-\end{center}
 
-\vspace{0.5cm}### **Question 1**
+### **Question 1**
 
 a) A metallurgist made five determinations of the melting point of manganese:
 
-$1279, 1276, 1276, 1267, 1272$
+$1279, 1273, 1276, 1269, 1275$
 
-Test the hypothesis that the mean $\mu$ is equal to the published value of 1270.
+Test the hypothesis that the mean $\mu$ is equal to the published value of 1290.
 **Assume normality**. Use $\alpha=0.1$
 
 **Hint**
@@ -27,9 +21,6 @@ b) The metallurgist in (a) decided that his measurements should have a standard 
 **Hint**
 Use the results of ch2 exercise 1 - see Practice Questions 3
 
-
-
----
 
 Let $X_1, \dots, X_{ 9 }$ be a sample from a distribution with pdf:
 $$
@@ -46,32 +37,26 @@ $$
 
 Suppose $\alpha = 0.01$ and our sample is given by the following data:
 
-3.8,  5.3,  4.4,  5.8,  5.8,  4.0,  4.0,  3.7,  4.6
+3.8,  5.1,  4.3,  6.0,  6.0,  3.3,  3.3,  4.1,  5.3
 
 a) Do we reject $H_0$? (Use the result of ch2 exercise 9 - see Practice Q3)
-b) What is the probability that we reject $H_0$ if $\theta$ is actually 1.4?
-
----
-
+b) What is the probability that we reject $H_0$ if $\theta$ is actually 1.1?
 ### Question 3
 
 Suppose the following two samples are drawn from exponential distributions:
 
 $$
-X = \{ 12.5, 14.3, 11.4, 13.2, 12.6, 13.9 \}
+X = \{ 12.5, 15.3, 13.4, 13.2, 13.6, 13.9 \}
 $$
 
 $$
-Y = \{ 14.4, 13.8, 14.3, 13.6, 12.8, 14.3, 12.4 \}
+Y = \{ 13.4, 13.8, 16.3, 13.6, 13.8, 13.3, 12.4 \}
 $$
 
 Test whether the variances of the two populations are equal at significance level  
 $\alpha = 0.1$
 
 **Hint** Use the result of ch2 exercise 9 — see Practice Questions .)
-
----
-
 ### **Question 4**
 
 Two drugs for high blood pressure, $A$ and $B$, must be compared.  
@@ -83,8 +68,8 @@ Assume normality. The paired results are as follows:
 
 | Patient | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---------|---|---|---|---|---|---|---|---|---|---|---|---|
-| Drug A  | 9 | 6 | -1 | 1 | 5 | 2 | 9 | 5 | 10 | 4 | -3 | 2 |
-| Drug B  | -1 | 0 | -5 | 4 | 4 | 6 | 5 | 2 | 4 | 1 | 3 | -2 |
+| Drug A  | 9 | 4 | 1 | 4 | 5 | 4 | 8 | 5 | 7 | 3 | -4 | 4 |
+| Drug B  | 0 | 0 | -4 | 6 | 2 | 6 | 6 | 0 | 2 | 1 | 5 | -3 |
 
 Copy the table at the top of the next page. Do the following tests.
 
@@ -104,11 +89,10 @@ Copy the table at the top of the next page. Do the following tests.
 
 For the parts done using Data Analysis in Microsoft Excel, write down and fill in the following table:
 
+
 |                         | Test (a) (i) | Test (b) (i) | Test (c) (i) | Test (d) (i) |
 |-------------------------|--------------|--------------|--------------|--------------|
 | Test Statistic          |              |              |              |              |
 | Critical Value          |              |              |              |              |
 | P-value                 |              |              |              |              |
 | Do we reject $H_0$?   |              |              |              |              |
-
----

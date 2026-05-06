@@ -11,6 +11,7 @@ class Tutorial:
     def __init__(self, id: str, name: str, output_dir: Path):
 
         self.tid = id
+        self.name = name
         self.tut_path: Path = output_dir / f"{name}.qmd"
         self.memo_path: Path = output_dir / f"{name}_memo.qmd"
         self.output_dir = output_dir

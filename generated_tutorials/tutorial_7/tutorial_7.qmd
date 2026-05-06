@@ -1,16 +1,16 @@
 ---
-format: pdf
+author: ''
+department: Department of Statistics
+due_date: 22 March 2026
+module_code: STSM3714
+module_name: Some Stats Module
+title: Blah
+total_marks: 50
+university: University of the Free State
 ---
-\begin{center}
-{\Large \textbf{ University of the Free State }}\\[0.3cm]
-{\large Department of Statistics }\\[0.2cm]
-{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
 
-\textbf{Due date:} 22 March 2026\\
-\textbf{Available marks:} 50
-\end{center}
 
-\vspace{0.5cm}## **Section A**
+## **Section A**
 
 #### **Question 1**
 
@@ -18,36 +18,28 @@ In a certain city, the number of car accidents on each day of the week is record
 
 | Day | Sunday | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday |
 |------|--------|---------|--------|----------|----------|---------|---------|
-| Number |  17 |  17 |  18 |  19 |  18 |  21 |  29 | 
+| Number |  19 |  17 |  20 |  16 |  16 |  21 |  30 | 
 
-(a) With $\alpha = 0.1$, test the null hypothesis that the probability for an accident is the same for all days of the week.
+(a) With $\alpha = 0.01$, test the null hypothesis that the probability for an accident is the same for all days of the week.
 
 (b) Test the null hypothesis that an accident is twice as likely on a Saturday than on any other day.
 
-
----
-
 #### **Question 2**
 
-Of 65 offspring of a certain cross between guinea pigs, 34 were red, 10 were black, and 21 were white. According to the genetic model, these numbers should be in the ratio 9/3/4. Are the data consistent with the model at the 0.1 level?
-
-
----
+Of 63 offspring of a certain cross between guinea pigs, 34 were red, 11 were black, and 18 were white. According to the genetic model, these numbers should be in the ratio 9/3/4. Are the data consistent with the model at the 0.01 level?
 
 ### **Question 3**
 
-Gilby classified 1875 school children according to intelligence and apparent familty economic level. They were classified as follows:
+Gilby classified 1886 school children according to intelligence and apparent familty economic level. They were classified as follows:
 
 +-------------------+--------+---------------+----------------+
 |                   |   Dull |   Intelligent |   Very Capable |
 +===================+========+===============+================+
-| Very Well Clothed |     91 |           241 |            195 |
+| Very Well Clothed |    106 |           247 |            190 |
 +-------------------+--------+---------------+----------------+
-| Well Clothed      |    141 |           310 |            301 |
+| Well Clothed      |    146 |           313 |            292 |
 +-------------------+--------+---------------+----------------+
-| Poorly Clothed    |    131 |           206 |            259 |
+| Poorly Clothed    |    124 |           201 |            267 |
 +-------------------+--------+---------------+----------------+
 
-Test for independence at a 10.0% level.
-
----
+Test for independence at a 5.0% level.

@@ -1,7 +1,4 @@
 tutorial:
-  yaml:
-    format: pdf
-    
   header:
     title: "Tutorial 2"
     author: ""
@@ -11,22 +8,4 @@ tutorial:
     module_name: "Some Stats Module"
     due_date: "22 March 2026"
     total_marks: 50
-  metadata:
-    seed: 42
-
-questions:
-  Q1:
-    params:
-      default: 0
-    
-  Q2:
-    params:
-      default: 0
-    
-  Q3:
-    params:
-      default: 0
-    
-  Q4:
-    params:
-      default: 0
+seed: 42

@@ -68,16 +68,16 @@ window.Quarto = {
 
 </head>
 
-<body class="quarto-light">
+<body class="fullcontent quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="../../Tutorial_6_memo.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></div>
+
 <main class="content" id="quarto-document-content">
 
 
 
 
+<hr>
 <section id="question-1" class="level3">
 <h3 class="anchored" data-anchor-id="question-1">Question 1</h3>
 <ol type="a">
@@ -90,18 +90,18 @@ H_1 &amp;: \mu \neq \mu_1  \text{✓}
 \end{aligned}
 \]</span> or <span class="math display">\[
 \begin{aligned}
-H_0 &amp;: \mu = 1270\\
-H_1 &amp;: \mu \neq 1270
+H_0 &amp;: \mu = 1290\\
+H_1 &amp;: \mu \neq 1290
 \end{aligned}
 \]</span></p>
 <p>Let <span class="math inline">\(t=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}\)</span>. Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(|t| \geq t_{n-1, 1-\alpha/2}\)</span>.</p>
-<p>n = 5, <span class="math inline">\(\mu_0 = 1270\)</span>, <span class="math inline">\(\bar{x}=1274.0\)</span>, <span class="math inline">\(s^2=21.5\)</span></p>
+<p>n = 5, <span class="math inline">\(\mu_0 = 1290\)</span>, <span class="math inline">\(\bar{x}=1274.4\)</span>, <span class="math inline">\(s^2=13.8\)</span></p>
 <p><span class="math display">\[
-|t| = \left| \frac{ 1274.0 - 1270 }{ \sqrt{ 21.5 } / \sqrt{ 5 }}  \right| = 1.929 \text{✓}
+|t| = \left| \frac{ 1274.4 - 1290 }{ \sqrt{ 13.8 } / \sqrt{ 5 }}  \right| = 9.3901 \text{✓}
 \]</span></p>
-<p><span class="math inline">\(t_{ 4, 1- 0.01/2 } = 2.1318 \text{✓}\)</span></p>
-<p>Do not reject <span class="math inline">\(H_0\)</span> <span class="math inline">\(\text{✓}\)</span></p>
-<p>At a 10% significance level, we have sufficient evidence to say that the mean <span class="math inline">\(\mu\)</span> is not to the published value of 1270</p>
+<p><span class="math inline">\(t_{ 4, 1- 0.1/2 } = 2.1318 \text{✓}\)</span></p>
+<p>Reject <span class="math inline">\(H_0\)</span> <span class="math inline">\(\text{✓}\)</span></p>
+<p>At a 10% significance level, we have sufficient evidence to say that the mean <span class="math inline">\(\mu\)</span> is to the published value of 1290</p>
 <ol start="2" type="a">
 <li>This is the situation of exercise 1 of chapter 2 <span class="math display">\[
 \begin{aligned}
@@ -119,12 +119,11 @@ H_1 &amp;: \sigma^2 &gt; 16
 U = \frac{ \sum (x_i - \bar{x})^2}{\sigma_0^2} = \frac{(n-1)s^2}{\sigma_0^2}
 \]</span></p>
 <p>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(U &gt; \chi^2_{n-1, 1-\alpha/2}\)</span></p>
-<p>n = 5, <span class="math inline">\(\sigma_0^2 = 16\)</span>, <span class="math inline">\(s^2=21.5\)</span></p>
-<p><span class="math inline">\(U= \frac{ 86.0 }{ 16 } = 5.375 \text{✓}\)</span></p>
+<p>n = 5, <span class="math inline">\(\sigma_0^2 = 16\)</span>, <span class="math inline">\(s^2=13.8\)</span></p>
+<p><span class="math inline">\(U= \frac{ 55.2 }{ 16 } = 3.45 \text{✓}\)</span></p>
 <p><span class="math inline">\(\chi^2_{ 4, 0.9 }= 7.7794 \text{✓}\)</span></p>
 <p>Do not reject <span class="math inline">\(H_0\)</span> <span class="math inline">\(\text{✓}\)</span></p>
 <p>At a 10% significance level, we have sufficient evidence to say that his measurements do not have a standard deviation of 5 degrees or less <span class="math inline">\(\text{✓}\)</span></p>
-<hr>
 <section id="question-2" class="level4">
 <h4 class="anchored" data-anchor-id="question-2"><strong>Question 2</strong></h4>
 <ol type="a">
@@ -136,7 +135,7 @@ H_1 &amp;: \theta &gt; 2 \text{✓}
 \]</span></li>
 </ol>
 <p>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(y_1 \geq \frac{\theta_0}{\alpha^{ \frac{1}{2n} }} \text{✓}\)</span></p>
-<p><span class="math inline">\(y_1 = Min(x_i) = 3.7 \text{✓}\)</span></p>
+<p><span class="math inline">\(y_1 = Min(x_i) = 3.3 \text{✓}\)</span></p>
 <p><span class="math inline">\(\theta_0 = 2,n=9\)</span></p>
 <p><span class="math display">\[
 \frac{\theta_0}{\alpha^{\frac{1}{2n}}} = \frac{ 2 }{ 0.01^{\frac{1}{ 18} } }= 2.5831
@@ -149,13 +148,9 @@ H_1 &amp;: \theta &gt; 2 \text{✓}
 <p><span class="math display">\[
 \begin{aligned}
 \pi(\theta) &amp;= \alpha (\theta/\theta_0)^{2n}=0.01(\theta/2)^{ 18 } \\
-\pi(1.4) &amp;= 0.01(1.4 / 2)^{ 18 } = 0.0
+\pi(1.1) &amp;= 0.01(1.1 / 2)^{ 18 } = 0.0
 \end{aligned}
-\]</span></p>
-<hr>
-</section>
-<section id="question-3" class="level4">
-<h4 class="anchored" data-anchor-id="question-3"><strong>Question 3</strong></h4>
+\]</span> #### <strong>Question 3</strong></p>
 <p><span class="math display">\[
 \begin{aligned}
 H_0 &amp;: 1/\theta^2 = 1/\mu^2 \text{ vs } H_1: 1/\theta^2 \neq 1/\mu^2 \text{✓} \text{ is the same as } \\
@@ -164,12 +159,11 @@ H_0 &amp;: \theta = \mu \text{ vs } H_1: \theta \neq \mu \text{ as in ch2 exerci
 \end{aligned}
 \]</span></p>
 <p>Let <span class="math inline">\(t= \frac{\sum x_i}{(\sum x_i + \sum y_i)} \text{✓}\)</span></p>
-<p>t = <span class="math inline">\(\frac{ 77.9 }{ 77.9 + 95.6 } = 0.449\)</span></p>
+<p>t = <span class="math inline">\(\frac{ 81.9 }{ 81.9 + 96.6 } = 0.4588\)</span></p>
 <p>Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(t&lt;Beta(n,m)_{\alpha/2}\)</span> or <span class="math inline">\(t &gt; Beta(n,m)_{1-\alpha/2} \text{✓}\)</span></p>
 <p><span class="math inline">\(Beta(6, 7)_{ 0.1  }=0.2453 \text{✓}\)</span> <span class="math inline">\(Beta(6, 7)_{1- 0.1 }=0.6848 \text{✓}\)</span></p>
 <p>Do not reject <span class="math inline">\(H_0\)</span></p>
 <p>At 10% significance level, we have Insufficient to say that the variance of the two populations are not equal <span class="math inline">\(\text{✓}\)</span></p>
-<hr>
 </section>
 <section id="question-4" class="level4">
 <h4 class="anchored" data-anchor-id="question-4"><strong>Question 4</strong></h4>
@@ -186,7 +180,7 @@ H_1 &amp;: \mu_1 \neq \mu_2 \text{✓}
 \]</span></p>
 <p>Let <span class="math inline">\(t=\frac{\bar{d}-0}{s_d / \sqrt{n}}\)</span>. Reject <span class="math inline">\(H_0\)</span> if <span class="math inline">\(|t| &gt; t_{n-1, 1-\alpha/2} \text{✓}\)</span></p>
 <p><span class="math display">\[
-|t| = \frac{ 2.33 - 0}{ 4.62 / \sqrt{ 12 }} = 1.75 \text{✓}
+|t| = \frac{ 2.42 - 0}{ 4.83 / \sqrt{ 12 }} = 1.7322 \text{✓}
 \]</span></p>
 <p><span class="math inline">\(t_{ 11, 0.975 }=2.201\)</span></p>
 <p>Do not reject <span class="math inline">\(H_0\)</span></p>
@@ -209,13 +203,13 @@ t = \frac{ \bar{x} - \bar{y}}{\sqrt{\frac{1}{n}+\frac{1}{m}} s_p}
 <p><span class="math display">\[
 \begin{aligned}
 s_p^2 &amp;= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
-&amp;= 13.5985
+&amp;= 11.6326
 \end{aligned}
 \]</span></p>
 <p><span class="math display">\[
 \begin{aligned}
-|t| &amp;= \frac{|4.0833 - 1.75|}{\sqrt{(\frac{1}{ 12 }+\frac{1}{ 12 }) 13.5985}} \\
-&amp;= 1.5499
+|t| &amp;= \frac{|4.1667 - 1.75|}{\sqrt{(\frac{1}{ 12 }+\frac{1}{ 12 }) 11.6326}} \\
+&amp;= 1.7356
 \end{aligned}
 \]</span></p>
 <p><span class="math inline">\(t_{ 22, 0.975 } = 2.0739\)</span></p>
@@ -242,24 +236,24 @@ s_p^2 &amp;= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
 <tbody>
 <tr class="odd">
 <td>Test statistic</td>
-<td>1.75</td>
-<td>1.549912</td>
-<td>1.549912</td>
-<td>1.649916</td>
+<td>1.732238</td>
+<td>1.735619</td>
+<td>1.735619</td>
+<td>1.708841</td>
 </tr>
 <tr class="even">
 <td>Critical value</td>
 <td>2.200985</td>
 <td>2.073873</td>
-<td>2.085963</td>
+<td>2.079614</td>
 <td>1.959964</td>
 </tr>
 <tr class="odd">
 <td>P-value</td>
-<td>0.107923</td>
-<td>0.135429</td>
-<td>0.136843</td>
-<td>0.09896</td>
+<td>0.111139</td>
+<td>0.096619</td>
+<td>0.097283</td>
+<td>0.08748</td>
 </tr>
 <tr class="even">
 <td>Reject <span class="math inline">\(H_0\)</span>?</td>
@@ -270,7 +264,6 @@ s_p^2 &amp;= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
 </tr>
 </tbody>
 </table>
-<hr>
 </section>
 </section>
 

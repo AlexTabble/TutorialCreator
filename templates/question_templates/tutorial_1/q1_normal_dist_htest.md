@@ -15,3 +15,4 @@ $$
 1. Find the **power function** of this test.  
 2. What is the probability of (correctly) rejecting $H_0$ if $\mu = {{mu_b}}$?  
 3. What is the probability of (incorrectly) rejecting $H_0$ if $\mu = {{mu_c}}$?  
+

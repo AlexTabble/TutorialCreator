@@ -30,3 +30,4 @@ $$
 Finally:
 
 If $\theta < {{yn_crit_reg}} \text{ then } \pi(\theta) = P(Y_n < {{yn_crit_reg}} | \theta) =1 {{ticks(1)}}$  
+

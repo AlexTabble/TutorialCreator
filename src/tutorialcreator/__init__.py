@@ -1,29 +1,27 @@
-from .logger import logger
-import importlib
-import yaml
-from pathlib import Path
-from .utils import PKG_ROOT
-from .core import Tutorial
-from .config import TutorialConfig
-from .renderer import OutputFormat, TemplateInjector, QuartoRenderer
-
 import importlib
 import logging
+import webbrowser
 from pathlib import Path
-from types import ModuleType
 
 import yaml
+
+from .config import TutorialConfig
+from .core import Tutorial
+from .logger import logger
+from .renderer import OutputFormat, QuartoRenderer, TemplateInjector
+from .utils import PKG_ROOT
 
 logger = logging.getLogger(__name__)
 
+
 def _load_registry() -> dict:
-    path = PKG_ROOT /'tutorials'/'registry.yaml'
+    path = PKG_ROOT / "tutorials" / "registry.yaml"
     with path.open(encoding="utf-8") as f:
         raw = yaml.safe_load(f)
     return raw
 
 
-def select_tutorial(subject: str, tutorial_id: str) -> ModuleType:
+def select_tutorial(subject: str, tutorial_id: str) -> tuple[Tutorial,TutorialConfig]:
     registry = _load_registry()
 
     if subject not in registry:
@@ -52,7 +50,9 @@ def select_tutorial(subject: str, tutorial_id: str) -> ModuleType:
 
     logger.debug(
         "Importing '%s' from subject '%s' at '%s'.",
-        tutorial_id, subject, module_path,
+        tutorial_id,
+        subject,
+        module_path,
     )
 
     try:
@@ -65,17 +65,43 @@ def select_tutorial(subject: str, tutorial_id: str) -> ModuleType:
 
     logger.info("Selected '%s' under subject '%s'.", tutorial_id, subject)
 
-    return module
+    return (module.tut,module.conf)
 
-def list_tutorials(module='STSM3714') -> list[str]:
+
+def list_tutorials(module="STSM3714") -> list[str]:
     registry = _load_registry()
 
-    return [item['id'] for item in registry[module]]
+    return [item["id"] for item in registry[module]]
 
-def build_tutorial(tutorial : Tutorial, cfg : TutorialConfig, fmt : OutputFormat) -> None:
-    injector = TemplateInjector(tutorial,cfg)
+
+def open_in_browser(output_dir: Path, tutorial_name: str) -> None:
+    tut_path = output_dir / f"{tutorial_name}.html"
+    memo_path = output_dir / f"{tutorial_name}_memo.html"
+
+    if not tut_path.exists():
+        raise FileNotFoundError(
+            f"No rendered HTML found at '{tut_path}'. "
+            "Run the render step before previewing."
+        )
+    if not memo_path.exists():
+        raise FileNotFoundError(
+            f"No rendered HTML found at '{memo_path}'. "
+            "Run the render step before previewing."
+        )
+
+    webbrowser.open(tut_path.absolute().as_uri())
+    webbrowser.open(memo_path.absolute().as_uri())
+
+
+def build(tutorial: Tutorial, cfg: TutorialConfig, fmt: OutputFormat) -> None:
+    injector = TemplateInjector(tutorial, cfg)
+
+    injector.clear()
 
     injector.inject_header()
     injector.inject()
 
-    QuartoRenderer().render(tutorial,fmt)
+    QuartoRenderer().render(tutorial, fmt)
+
+    if fmt == OutputFormat.HTML:
+        open_in_browser(tutorial.output_dir, tutorial.name)

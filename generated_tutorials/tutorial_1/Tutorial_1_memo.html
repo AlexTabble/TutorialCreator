@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="">
 
-<title>tutorial_1_memo</title>
+<title>Tutorial 1</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -75,29 +76,39 @@ window.Quarto = {
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="../../Tutorial_1_memo.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></div>
 <main class="content" id="quarto-document-content">
 
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Tutorial 1</h1>
+</div>
 
 
 
-<section id="stsm3714---tutorial-1---due-22-march-2026" class="level3">
-<h3 class="anchored" data-anchor-id="stsm3714---tutorial-1---due-22-march-2026">STSM3714 - Tutorial 1 - Due: 22 March 2026</h3>
-<ul>
-<li>Start working on the tutorials before the tutorial period.</li>
-<li>The tutorial session will be held 14:10-17:00 in Modlec Lab B4.</li>
-<li>Attend the tutorial from the start i.e.&nbsp;14:10 (or 16:10 for those with clashes), as the student assistants may leave when the last student leaves. (If you finish the tutorial at home and have no questions to ask, then you can just hand your tutorial in at 14:10 at the tutorial session and then leave.)</li>
-<li>Hand your completed tutorial in to the student assistant before the end of the tutorial session. #### <strong>Question 1</strong></li>
-</ul>
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="question-1" class="level4">
+<h4 class="anchored" data-anchor-id="question-1"><strong>Question 1</strong></h4>
 <ol type="a">
 <li>The power function is:</li>
 </ol>
 <p><span class="math display">\[
 \begin{aligned}
 \pi(\mu) &amp;= P(\text{Reject } H_0 \mid \mu) \\
-&amp;=P(\bar{X} &lt; 1.75 \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 4.123 })) \\
-&amp;=P\Big(Z &lt; \frac{ 3.73 - \mu }{ \sqrt{ 4 / 17 }}\Big) \\
-&amp;=P(Z &lt; \frac{ 3.73 - \mu }{ 2.0 / 4.123 }) \\
-&amp;=P(Z &lt; 7.69  -2.062 \mu | \mu) \\
-&amp;= P(Z &lt; 7.69 -2.062 \mu | \mu) \\
-&amp;= \Phi(7.69 -2.062 \mu) \text{✓}
+&amp;=P(\bar{X} &lt;  \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 5.385 })) \\
+&amp;=P\Big(Z &lt; \frac{ 1.77 - \mu }{ \sqrt{  / 29 }}\Big) \\
+&amp;=P(Z &lt; \frac{ 1.77 - \mu }{ 2.0 / 5.385 }) \\
+&amp;=P(Z &lt; 4.766  -2.693 \mu | \mu) \\
+&amp;= P(Z &lt; 4.766 -2.693 \mu | \mu) \\
+&amp;= \Phi(4.766 -2.693 \mu) \text{✓}
 \end{aligned}
 \]</span></p>
 <ol start="2" type="a">
@@ -105,23 +116,23 @@ window.Quarto = {
 </ol>
 <p><span class="math display">\[
 \begin{aligned}
-\pi(1.3) &amp;= \Phi(7.69  -2.062(1.3)) \\
-&amp;= \Phi(5.01) \\
-&amp;= 1.0 \text{✓}
+\pi(1.3) &amp;= \Phi(4.766  -2.693(1.3)) \\
+&amp;= \Phi(1.27) \\
+&amp;= 0.8972 \text{✓}
 \end{aligned}
 \]</span></p>
 <ol start="3" type="a">
-<li>For <span class="math inline">\(\mu = 2.6\)</span>:</li>
+<li>For <span class="math inline">\(\mu = 2.5\)</span>:</li>
 </ol>
 <p><span class="math display">\[
 \begin{aligned}
-\pi(2.6) &amp;= \Phi(7.69 -2.062(2.6)) \\
-&amp;= \Phi(2.33) \\
-&amp;= 0.9901 \text{✓}
+\pi(2.5) &amp;= \Phi(4.766 -2.693(2.5)) \\
+&amp;= \Phi(-1.97) \\
+&amp;= 0.0247 \text{✓}
 \end{aligned}
 \]</span></p>
 <p><strong>Note</strong> <span class="math inline">\(\Phi(\cdot)\)</span> can be obtained from the standard normal table or with <code>=NORM.S.DIST(..., TRUE)</code> in Excel. Students must know both ways!</p>
-<hr>
+</section>
 <section id="question-2" class="level4">
 <h4 class="anchored" data-anchor-id="question-2"><strong>Question 2</strong></h4>
 <p>Let <span class="math inline">\(Y_n = \max(X_1, \dots, X_n)\)</span>. The density of <span class="math inline">\(Y_n\)</span> is:</p>
@@ -138,15 +149,14 @@ f_{Y_n}(y) &amp;= n f_X(y) [F_X(y)]^{n-1} \\
 <p><span class="math inline">\(X_i \sim Uniform(0, \theta)\)</span> Thus the power function is:</p>
 <p><span class="math display">\[
 \begin{aligned}
-\pi(\theta) &amp;= P(Y_n &lt; 1.5 | \theta) \\  
-&amp;= \int^{ 1.5 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
-&amp;= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 1.5 }_0 \\
-&amp;= (\frac{ 1.5 }{\theta})^n \text{ for } \theta \geq 1.5 \text{✓}
+\pi(\theta) &amp;= P(Y_n &lt; 1.7 | \theta) \\  
+&amp;= \int^{ 1.7 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
+&amp;= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 1.7 }_0 \\
+&amp;= (\frac{ 1.7 }{\theta})^n \text{ for } \theta \geq 1.7 \text{✓}
 \end{aligned}
 \]</span></p>
 <p>Finally:</p>
-<p>If <span class="math inline">\(\theta &lt; 1.5 \text{ then } \pi(\theta) = P(Y_n &lt; 1.5 | \theta) =1 \text{✓}\)</span></p>
-<hr>
+<p>If <span class="math inline">\(\theta &lt; 1.7 \text{ then } \pi(\theta) = P(Y_n &lt; 1.7 | \theta) =1 \text{✓}\)</span></p>
 </section>
 <section id="question-3" class="level4">
 <h4 class="anchored" data-anchor-id="question-3"><strong>Question 3</strong></h4>
@@ -177,41 +187,40 @@ f(y) &amp;= n fx(y)(F_x(y))^{n-1} \\
 \end{aligned}
 \]</span></p>
 <p>If <span class="math inline">\(\theta&lt;2.2\)</span> then <span class="math inline">\(\pi(\theta)=P(Y &gt; 2.2 | \theta) = 0\text{✓}\)</span></p>
-<hr>
 </section>
 <section id="question-4" class="level4">
 <h4 class="anchored" data-anchor-id="question-4"><strong>Question 4</strong></h4>
 </section>
 <section id="a-minimizing-aalpha-bbeta" class="level4">
 <h4 class="anchored" data-anchor-id="a-minimizing-aalpha-bbeta">a) Minimizing <span class="math inline">\(a\alpha + b\beta\)</span></h4>
-<p>According to Theorem 1.1, the test that minimizes the <strong>linear combination</strong> <span class="math inline">\(a \alpha + b \beta = 4 \alpha + 3 \beta\)</span> <strong>rejects the null Hypothesis</strong> <span class="math inline">\(H_0: \theta = 0\)</span> if</p>
+<p>According to Theorem 1.1, the test that minimizes the <strong>linear combination</strong> <span class="math inline">\(a \alpha + b \beta = 3 \alpha + 2 \beta\)</span> <strong>rejects the null Hypothesis</strong> $H_0: = $ if</p>
 <p><span class="math display">\[
-\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} &lt; \frac{b}{a} = \frac{ 3 }{ 4 }
+\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} &lt; \frac{b}{a} = \frac{ 2 }{ 3 }
 \]</span></p>
 <p>But</p>
 <p><span class="math display">\[
-\frac{L(0 | x)}{L(0.7999999999999999 | x)} = \frac{ 1 }{ 1.6 x + 0.2000000000000001 }
+\frac{L( | x)}{L(0.6 | x)} = \frac{ 1 }{ 1.2 x + 0.4 }
 \]</span></p>
 <p>Therefore we reject <span class="math inline">\(H_0\)</span> if</p>
 <p><span class="math display">\[
 \begin{aligned}
-&amp; \frac{1}{ 1.6 x + 0.2000000000000001 } &lt; \frac{ 3 }{ 4 } \text{✓}\\
-&amp; x &gt; 0.708 \text{✓}
+&amp; \frac{1}{ 1.2 x + 0.4 } &lt; \frac{ 2 }{ 3 } \text{✓}\\
+&amp; x &gt; 0.917 \text{✓}
 \end{aligned}
 \]</span></p>
-<p>Now we calculate <span class="math inline">\(4 \alpha + 3 \beta\)</span></p>
+<p>Now we calculate <span class="math inline">\(3 \alpha + 2 \beta\)</span></p>
 </section>
 <section id="type-1-error-alpha" class="level4">
 <h4 class="anchored" data-anchor-id="type-1-error-alpha"><strong>Type 1 Error: </strong> <span class="math inline">\(\alpha\)</span></h4>
 <p><span class="math display">\[
 \begin{aligned}
 \alpha &amp;= P(\text{Reject} H_0 | H_0 \text{ true}) \\
-&amp;= P(x &gt; \frac{ 3 }{ 4 } | \theta = 0) \text{✓} \\
-&amp;= P(x &gt; 0.708 | \theta = 0) \\
-&amp;= \int^1_{ 0.708 } f(x|\theta=0)dx \\
-&amp;= \int^1_{ 0.708 } 1 dx \\
-&amp;= 1 - 0.708 \\
-&amp;= 0.292 \text{✓}
+&amp;= P(x &gt; \frac{ 2 }{ 3 } | \theta = ) \text{✓} \\
+&amp;= P(x &gt; 0.917 | \theta = 0) \\
+&amp;= \int^1_{ 0.917 } f(x|\theta=0)dx \\
+&amp;= \int^1_{ 0.917 } 1 dx \\
+&amp;= 1 - 0.917 \\
+&amp;= 0.083 \text{✓}
 \end{aligned}
 \]</span></p>
 </section>
@@ -220,21 +229,21 @@ f(y) &amp;= n fx(y)(F_x(y))^{n-1} \\
 <p><span class="math display">\[
 \begin{aligned}
 \beta &amp;= P(\text{Do not reject } H_0 | H_1 \text{ true}) \\
-&amp;= P(x \leq 0.708 | \theta = 2) \text{✓}\\
-&amp;= \int^{ 0.708 }_0 (1.6 x + 0.2000000000000001) dx \\
-&amp;= 0.543 \text{✓}
+&amp;= P(x \leq 0.917 | \theta = 2) \text{✓}\\
+&amp;= \int^{ 0.917 }_0 (1.2 x + 0.4) dx \\
+&amp;= 0.871 \text{✓}
 \end{aligned}
 \]</span></p>
-<p>Therefore <span class="math inline">\(4 \alpha + 3 \beta = 4(0.292)+3(0.543) = 2.796 \text{✓}\)</span></p>
+<p>Therefore <span class="math inline">\(3 \alpha + 2 \beta = 3(0.083)+2(0.871) = 1.992 \text{✓}\)</span></p>
 </section>
 <section id="b-neymanpearson-most-powerful-test-mpt" class="level4">
 <h4 class="anchored" data-anchor-id="b-neymanpearson-most-powerful-test-mpt">b) Neyman–Pearson Most Powerful Test (MPT)</h4>
 <p><span class="math display">\[
 \begin{aligned}
 \frac{L(\theta_0 | x)}{L(\theta_1 | x)} &amp;&lt; k \text{✓}\\
-\frac{1}{ 1.6 x + 0.2000000000000001 } &amp;&lt; k \\
-\frac{1}{k} &amp;&lt; 1.6 x + 0.2000000000000001 \\
-x &gt; \frac{0.125 \left(5.0 - k\right)}{k} &amp;= c \text{✓}
+\frac{1}{ 1.2 x + 0.4 } &amp;&lt; k \\
+\frac{1}{k} &amp;&lt; 1.2 x + 0.4 \\
+x &gt; \frac{0.166666666666667 \left(5.0 - 2.0 k\right)}{k} &amp;= c \text{✓}
 \end{aligned}
 \]</span></p>
 <p>Now we must find c such that <span class="math inline">\(\alpha = 0.2\)</span>:</p>
@@ -252,15 +261,13 @@ x &gt; \frac{0.125 \left(5.0 - k\right)}{k} &amp;= c \text{✓}
 <p><span class="math display">\[
 \begin{aligned}
 \beta &amp;= P(\text{Do not reject} H_0 | H_1 \text{ true}) \\
-&amp;= P(x \leq 0.8 | \theta = 0.7999999999999999) \text{✓}\\
-&amp;= \int_0^{ 0.8 } f(x|\theta = 0.7999999999999999) dx \\
-&amp;= \int_0^{ 0.8 } 1.6 x + 0.2000000000000001 dx \\
-&amp;= 0.672 \text{✓}
+&amp;= P(x \leq 0.8 | \theta = 0.6) \text{✓}\\
+&amp;= \int_0^{ 0.8 } f(x|\theta = 0.6) dx \\
+&amp;= \int_0^{ 0.8 } 1.2 x + 0.4 dx \\
+&amp;= 0.704 \text{✓}
 \end{aligned}
 \]</span></p>
-<p>Thus the power of the test is <span class="math inline">\(1 - \beta\)</span> = 0.328 <span class="math inline">\(\text{✓}\)</span></p>
-<hr>
-</section>
+<p>Thus the power of the test is <span class="math inline">\(1 - \beta\)</span> = 0.296 <span class="math inline">\(\text{✓}\)</span></p>
 </section>
 
 </main>

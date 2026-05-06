@@ -33,3 +33,4 @@ $$
 $$
 
 If $\theta<{{y_crit}}$ then $\pi(\theta)=P(Y > {{y_crit}} | \theta) = 0{{ticks(1)}}$
+

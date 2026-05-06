@@ -19,3 +19,4 @@ R = \{ x : Y > {{y_crit}} \}
 $$
 
 1. Derive the **power function** of this test.
+

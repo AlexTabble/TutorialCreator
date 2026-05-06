@@ -1,16 +1,10 @@
 ---
-format: pdf
+null
+...
 ---
-\begin{center}
-{\Large \textbf{ University of the Free State }}\\[0.3cm]
-{\large Department of Statistics }\\[0.2cm]
-{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
 
-\textbf{Due date:} 22 March 2026\\
-\textbf{Available marks:} 50
-\end{center}
 
-\vspace{0.5cm}### Question 1
+### Question 1
 
 a) This is a situation of example 2.4 i.e. the on sample test on the mean of a normal distribution (variance unkown) (known as a **t-test**)
 
@@ -23,25 +17,25 @@ $$
 or 
 $$
 \begin{aligned}
-H_0 &: \mu = 1270\\
-H_1 &: \mu \neq 1270
+H_0 &: \mu = 1290\\
+H_1 &: \mu \neq 1290
 \end{aligned}
 $$
 
 Let $t=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}$. Reject $H_0$ if $|t| \geq t_{n-1, 1-\alpha/2}$.
 
-n = 5, $\mu_0 = 1270$, $\bar{x}=1274.0$, $s^2=21.5$
+n = 5, $\mu_0 = 1290$, $\bar{x}=1274.4$, $s^2=13.8$
 
 $$
-|t| = \left| \frac{ 1274.0 - 1270 }{ \sqrt{ 21.5 } / \sqrt{ 5 }}  \right| = 1.929 \text{✓}
+|t| = \left| \frac{ 1274.4 - 1290 }{ \sqrt{ 13.8 } / \sqrt{ 5 }}  \right| = 9.3901 \text{✓}
 $$
 
-$t_{ 4, 1- 0.01/2 } = 2.1318 \text{✓}$
+$t_{ 4, 1- 0.1/2 } = 2.1318 \text{✓}$
 
-Do not reject $H_0$ $\text{✓}$
+Reject $H_0$ $\text{✓}$
 
 At a 10% significance level, we have sufficient evidence to say that the mean $\mu$ 
-is not to the published value of 1270
+is  to the published value of 1290
 
 b) This is the situation of exercise 1 of chapter 2
 $$
@@ -65,9 +59,9 @@ $$
 
 Reject $H_0$ if $U > \chi^2_{n-1, 1-\alpha/2}$
 
-n = 5, $\sigma_0^2 = 16$, $s^2=21.5$
+n = 5, $\sigma_0^2 = 16$, $s^2=13.8$
 
-$U= \frac{ 86.0 }{ 16 } = 5.375 \text{✓}$
+$U= \frac{ 55.2 }{ 16 } = 3.45 \text{✓}$
 
 $\chi^2_{ 4, 0.9 }= 7.7794 \text{✓}$
 
@@ -76,9 +70,6 @@ Do not reject $H_0$ $\text{✓}$
 At a 10% significance level, we have sufficient evidence to say that his measurements
 do not  have a standard deviation of 5 degrees or less $\text{✓}$
 
-
-
----
 
 #### **Question 2**
 
@@ -92,7 +83,7 @@ $$
 
 Reject $H_0$ if $y_1 \geq \frac{\theta_0}{\alpha^{ \frac{1}{2n} }} \text{✓}$
 
-$y_1 = Min(x_i) = 3.7 \text{✓}$
+$y_1 = Min(x_i) = 3.3 \text{✓}$
 
 $\theta_0 = 2,n=9$
 
@@ -109,12 +100,9 @@ b) In ch2 exercise 9 we also found the power function, which is the probability 
 $$
 \begin{aligned}
 \pi(\theta) &= \alpha (\theta/\theta_0)^{2n}=0.01(\theta/2)^{ 18 } \\
-\pi(1.4) &= 0.01(1.4 / 2)^{ 18 } = 0.0
+\pi(1.1) &= 0.01(1.1 / 2)^{ 18 } = 0.0
 \end{aligned}
 $$
-
----
-
 #### **Question 3**
 
 $$
@@ -127,7 +115,7 @@ $$
 
 Let $t= \frac{\sum x_i}{(\sum x_i + \sum y_i)} \text{✓}$
 
-t = $\frac{ 77.9 }{ 77.9 + 95.6 } = 0.449$
+t = $\frac{ 81.9 }{ 81.9 + 96.6 } = 0.4588$
 
 Reject $H_0$ if $t<Beta(n,m)_{\alpha/2}$ or $t > Beta(n,m)_{1-\alpha/2} \text{✓}$
 
@@ -137,9 +125,6 @@ $Beta(6, 7)_{1- 0.1 }=0.6848 \text{✓}$
 Do not reject $H_0$
 
 At 10% significance level, we have Insufficient to say that the variance of the two populations are not equal $\text{✓}$
-
-
----
 
 #### **Question 4**
 
@@ -156,7 +141,7 @@ $$
 Let $t=\frac{\bar{d}-0}{s_d / \sqrt{n}}$. Reject $H_0$ if $|t| > t_{n-1, 1-\alpha/2} \text{✓}$
 
 $$
-|t| = \frac{ 2.33 - 0}{ 4.62 / \sqrt{ 12 }} = 1.75 \text{✓}
+|t| = \frac{ 2.42 - 0}{ 4.83 / \sqrt{ 12 }} = 1.7322 \text{✓}
 $$
 
 $t_{ 11, 0.975 }=2.201$
@@ -184,14 +169,14 @@ Reject $H_0$ if $|t| > t_{n+m-2, 1-\alpha/2} \text{✓}$
 $$
 \begin{aligned}
 s_p^2 &= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
-&= 13.5985
+&= 11.6326
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-|t| &= \frac{|4.0833 - 1.75|}{\sqrt{(\frac{1}{ 12 }+\frac{1}{ 12 }) 13.5985}} \\
-&= 1.5499
+|t| &= \frac{|4.1667 - 1.75|}{\sqrt{(\frac{1}{ 12 }+\frac{1}{ 12 }) 11.6326}} \\
+&= 1.7356
 \end{aligned}
 $$
 
@@ -205,9 +190,7 @@ At a 5% significane level there is Insufficient evidence to say that the mean fo
 
 | Statistic              | Test (a)(i) | Test (b)(i) | Test (c)(i) | Test (d)(i) |
 |------------------------|-------------|-------------|-------------|-------------|
-| Test statistic         | 1.75 | 1.549912 | 1.549912 | 1.649916 |
-| Critical value         | 2.200985 | 2.073873 | 2.085963 | 1.959964 |
-| P-value                | 0.107923 | 0.135429 | 0.136843 | 0.09896 |
+| Test statistic         | 1.732238 | 1.735619 | 1.735619 | 1.708841 |
+| Critical value         | 2.200985 | 2.073873 | 2.079614 | 1.959964 |
+| P-value                | 0.111139 | 0.096619 | 0.097283 | 0.08748 |
 | Reject $H_0$?          | No | No | No | No |
-
----

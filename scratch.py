@@ -1,11 +1,6 @@
 import tutorialcreator as tc
 from tutorialcreator import OutputFormat
 
+tut,conf= tc.select_tutorial(subject='STSM3714',tutorial_id='Tutorial_9')
 
-module = tc.select_tutorial(subject='STSM3714',tutorial_id='Tutorial_1')
-
-registry = tc._load_registry()
-
-module.tut
-
-tc.build_tutorial(module.tut,module.conf,OutputFormat.HTML)
+tc.build(tut,conf,OutputFormat.HTML)

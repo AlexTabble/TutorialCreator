@@ -1,7 +1,5 @@
-tutorial:
-  yaml:
+header:
     format: pdf 
-  header:
     title: "Tutorial 1"
     author: ""
     university: "University of the Free State"
@@ -10,35 +8,4 @@ tutorial:
     module_name: "Inference 2"
     due_date: "22 March 2026"
     total_marks: 50
-  metadata:
-    seed: 42
-
-questions:
-  Q1:
-    params:
-      # n: 25
-      variance: 4
-      # hvalue: 2
-      # crit_region: 1.75
-      # mu_b: 1.6
-      # mu_c: 2.2
-      x_crit: 1.75
-
-  Q2:
-    params:
-      # htest_uniform: 3
-      # yn_crit_reg: 2.8
-  Q3:
-    params:
-      # hvalue: 3
-      # y_crit: 2.6
-
-  Q4:
-    params:
-      theta_coeff: 2
-      theta_0: 0 # DO NOT CHANGE
-      # theta_1: 2
-      # alpha_max: 0.6
-      # alpha_coeff: 3
-      # beta_coeff : 100
-
+seed: 42

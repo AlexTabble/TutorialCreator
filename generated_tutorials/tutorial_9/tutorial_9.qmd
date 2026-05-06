@@ -1,78 +1,19 @@
 ---
-format: pdf
----
-\begin{center}
-{\Large \textbf{ University of the Free State }}\\[0.3cm]
-{\large Department of Statistics }\\[0.2cm]
-{\large \textbf{ STSM3714 -- Some Stats Module }}\\[0.3cm]
-
-\textbf{Due date:} 22 March 2026\\
-\textbf{Available marks:} 50
-\end{center}
-
-\vspace{0.5cm}## **Question 1**
-
-How large a sample must be taken from a normal distribution if the length of a 99% confidence interval must be not larger than 1/3? Assume $\sigma^2$ is known.
-
+null
+...
 ---
 
+
+## **Question 1**
+
+How large a sample must be taken from a normal distribution if the length of a 95% confidence interval must be not larger than 1/2? Assume $\sigma^2$ is known.
 ## **Question 2**
 
 The breaking strengths in kg of five specimens of manila rope were found to be:  
-[322, 209, 261, 2894, 252]
+[323, 210, 257, 2886, 255]
 
-**a)** Find a  90%  confidence interval for the mean breaking strength, assuming normality.
+**a)** Find a  95%  confidence interval for the mean breaking strength, assuming normality.
 
 **b)** Estimate the point at which only 10% of such specimens are expected to break.
 
-**c)** Find a 90% confidence interval for $\mu$ and $\sigma$.
-
----
-
-## **Question 3**
-
-To test two new lines of hybrid corn under normal farming conditions, a seed company selected eight farms at random and planted both lines in experimental plots on each farm. The yield for the eight locations were:  
-
-Line A :  84   87   55   93   87   93   76   75  
-Line B :  83   80   57   92   79   82   76   66  
-
-Assuming joint normality, estimate the difference between the mean yields by a 90% confidence interval.
-
----
-
-## **Question 4**
-
-One side of a square field is measured 16 times. The measuring instrument has a measurement error that is normally distributed with standard deviation one when the true distance is approximately 15 meters. The mean length obtained from the 16 measurements is 16 meters.  
-
-Find an approximate 90% confidence interval for the area of the field.
-
----
-
-## **Question 5**
-
-Let $X_1, \dots, X_n \sim N(\mu, \sigma^2)$.  
-
-Give an example of a pivotal quantity for $\sigma^2$ that has a $\chi^2$-distribution, and obtain from it a $1 - \alpha$ confidence interval.
-
----
-
-## **Question 6**
-
-Suppose the following data was obtained from a Poisson population:  
-[0, 1, 0, 2]
-
-**a)** Find a 95% confidence interval for the mean.
-
-**b)** Find an approximate 95% confidence interval for the mean using an exact method.
-
----
-
-## **Question 7**
-
-Consider a sample $X_1, \dots, X_n$ from a Bernoulli($p$) distribution.
-
-**a)** Find an approximate Maximum Likelihood Interval for $p(1-p)$.
-
-**b)** Calculate the length of this interval if we observe 7 successes out of 10 trials and $\alpha = 0.1$.
-
----
+**c)** Find a 95% confidence interval for $\mu$ and $\sigma$.

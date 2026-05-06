@@ -24,3 +24,4 @@ Y_n < {{ yn_crit_reg }}
 $$
 
 Find the **power function** of this test.
+

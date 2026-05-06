@@ -1,7 +1,11 @@
+from tutorialcreator.renderer import OutputFormat
 import streamlit as st
+import logging
 
 import tutorialcreator as tc
-from tutorialcreator.logger import logger
+
+logger = logging.getLogger(__name__)
+
 
 logger.info('Starting GUI')
 
@@ -28,13 +32,13 @@ with st.container():
         st.subheader("Seed")
         selected_seed = st.text_input("Seed", value="42")
 
-        selected_meta = tc.select_tutorial(
-            module=selected_module, tutorial=selected_tutorial
+        tut,cfg= tc.select_tutorial(
+            subject=selected_module, tutorial_id=selected_tutorial
         )
 
-        header = selected_meta.cfg.get_tutorial_header()
+        header = cfg.get_header()
 
-        selected_meta.tut.config.set_seed(seed=int(selected_seed))
+        cfg.set_seed(seed=int(selected_seed))
 
         def render_click() -> None:
 
@@ -43,13 +47,13 @@ with st.container():
             with st.spinner("Rendering Tutorial ..."):
                 if selected_output_format == "pdf":
                     logger.info('Rendering to pdf')
-                    selected_meta.tut.render()
+                    tc.build(tut,cfg,OutputFormat.PDF)
                 elif selected_output_format == "html":
                     logger.info('Rendering to html')
-                    selected_meta.tut.preview()
+                    tc.build(tut,cfg,OutputFormat.HTML)
                 else:
                     logger.info('Rendering to docx')
-                    selected_meta.tut.render_docx()
+                    tc.build(tut,cfg,OutputFormat.WORD)
 
         st.button(label="Render", on_click=render_click)
 
@@ -59,6 +63,8 @@ with st.container():
 
     with col1.container():
         st.subheader("Set Header")
+
+        header = cfg.get_header()
 
         selected_title = st.text_input(label="title", value=header["title"])
         selected_author = st.text_input(label="author", value=header["author"])
@@ -80,10 +86,8 @@ with st.container():
             "total_marks": selected_tm,
         }
 
-        selected_meta.cfg.set_header(**new_header_ctx)
+        cfg.set_header(**new_header_ctx)
 
         with col2.container():
 
-            st.write(selected_meta.cfg.get_tutorial_header())
-            st.write(selected_meta.cfg.get_tutorial_metadata())
-
+            st.write(cfg.get_header())

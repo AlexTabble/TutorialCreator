@@ -42,9 +42,9 @@ class TutorialConfig:
 
     def set_header(self, **kwargs) -> None:
         for key, value in kwargs.items():
-            if self.__conf["tutorial"]["header"].get(key) is None:
+            if self.__conf["header"].get(key) is None:
                 continue
             logger.debug(
-                f"Updated {key}:{self.__conf['tutorial']['header'][key]} to {value}"
+                f"Updated {key}:{self.__conf['header'][key]} to {value}"
             )
-            self.__conf["tutorial"]["header"][key] = value
+            self.__conf["header"][key] = value

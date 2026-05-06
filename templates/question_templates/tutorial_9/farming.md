@@ -7,4 +7,4 @@ Line A : {% for a in yield_data.A %} {{a}}  {% endfor %}
 Line B : {% for b in yield_data.B %} {{b}}  {% endfor %}
 
 
-Assuming joint normality, estimate the difference between the mean yields by a {{ confidence_level or u}}% confidence interval.
+Assuming joint normality, estimate the difference between the mean yields by a {{ confidence_level or u }}% confidence interval.

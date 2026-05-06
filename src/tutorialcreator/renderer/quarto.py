@@ -23,9 +23,9 @@ class QuartoRenderer:
 
         for qmd_path in (tutorial.tut_path, tutorial.memo_path):
             logger.info("Rendering '%s' → %s", qmd_path.name, fmt.value)
-            handler(qmd_path, tutorial.output_dir)
+            handler(qmd_path)
 
-    def _render_html(self, qmd_path: Path, output_dir: Path) -> None:
+    def _render_html(self, qmd_path: Path) -> None:
         """
         Render QMD to a self-contained HTML file.
 
@@ -40,12 +40,10 @@ class QuartoRenderer:
                 str(qmd_path),
                 "--to",
                 "html",
-                "--output-dir",
-                str(output_dir),
             ]
         )
 
-    def _render_pdf(self, qmd_path: Path, output_dir: Path) -> None:
+    def _render_pdf(self, qmd_path: Path) -> None:
         """
         Render QMD to PDF via XeLaTeX engine.
 
@@ -62,12 +60,10 @@ class QuartoRenderer:
                 "pdf",
                 "--pdf-engine",
                 "xelatex",
-                "--output-dir",
-                str(output_dir),
             ]
         )
 
-    def _render_docx(self, qmd_path: Path, output_dir: Path) -> None:
+    def _render_docx(self, qmd_path: Path) -> None:
         """
         Render QMD to DOCX using the project reference template.
 
@@ -82,8 +78,6 @@ class QuartoRenderer:
                 str(qmd_path),
                 "--to",
                 "docx",
-                "--output-dir",
-                str(output_dir),
             ]
         )
 

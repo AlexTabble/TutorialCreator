@@ -19,13 +19,10 @@ class TemplateInjector:
     def inject_header(self) -> None:
 
         header_dict = self.cfg.get_header()
-        header = yaml.safe_dump(header_dict)
+        header = f"---\n{yaml.safe_dump(header_dict)}---\n\n"
 
-        with open(self.tut.tut_path,'w') as fp:
-            fp.write(header)
-
-        with open(self.tut.memo_path,'w') as fp:
-            fp.write(header)
+        self.tut.tut_path.write_text(header, encoding="utf-8")
+        self.tut.memo_path.write_text(header, encoding="utf-8")
 
 
     def _inject_template(self, template_path: Path, context: dict) -> str:
@@ -48,17 +45,22 @@ class TemplateInjector:
         env.globals["tag"] = memo_macros.tag
 
         template = env.get_template(template_name)
-        return template.render(**context)
+        return template.render(**context, **{'u' : 'UNDEFINED'})
 
     def _inject_question(self, context: str):
         path = self.tut.tut_path
-        with open(path, "w") as fp:
-            fp.write(context)
+        with open(path, "a") as fp:
+            fp.write("\n"+context)
 
     def _inject_question_memo(self, context: str):
         path = self.tut.memo_path
-        with open(path, "w") as fp:
-            fp.write(context)
+        with open(path, "a") as fp:
+            fp.write("\n"+context)
+
+    def clear(self) -> None:
+
+        self.tut.tut_path.write_text("",encoding='utf-8')
+        self.tut.memo_path.write_text("",encoding='utf-8')
 
     def inject(self) -> None:
         questions = self.tut.Questions
