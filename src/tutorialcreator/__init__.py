@@ -13,6 +13,8 @@ from .utils import PKG_ROOT
 
 logger = logging.getLogger(__name__)
 
+__version__ = '0.1'
+
 
 def _load_registry() -> dict:
     path = PKG_ROOT / "tutorials" / "registry.yaml"
