@@ -5,7 +5,7 @@ from .utils import PROJECT_ROOT
 LOG_PATH = PROJECT_ROOT / "tutorialcreator.log"
 
 
-#WARNING: Stolen from ChatGPT to save time. Learn logging properly later
+# WARNING: Stolen from ChatGPT to save time. Learn logging properly later
 def get_logger(name: str = __name__, log_file: str = LOG_PATH, level=logging.DEBUG):
     """
     Returns a logger for the package.

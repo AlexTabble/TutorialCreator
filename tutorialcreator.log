@@ -12881,3 +12881,43 @@
 2026-05-05 00:28:29,384 - tutorialcreator - DEBUG - Updated module_name:Some Stats Module to Some Stats Module
 2026-05-05 00:28:29,384 - tutorialcreator - DEBUG - Updated due_date:22 March 2026 to 22 March 2026
 2026-05-05 00:28:29,384 - tutorialcreator - DEBUG - Updated total_marks:50 to 50
+2026-05-05 13:13:08,542 - tutorialcreator - INFO - Starting GUI
+2026-05-05 13:13:09,627 - tutorialcreator.config.tutorialconfig - INFO - Created config object
+2026-05-05 13:13:09,627 - tutorialcreator.core.tutorial - INFO - Created tutorial Tutorial_1
+2026-05-05 13:13:09,628 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q1
+2026-05-05 13:13:09,628 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q2
+2026-05-05 13:13:09,628 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q3
+2026-05-05 13:13:09,628 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q4
+2026-05-06 20:03:57,605 - tutorialcreator - INFO - Starting GUI
+2026-05-06 20:03:59,636 - tutorialcreator.config.tutorialconfig - INFO - Created config object
+2026-05-06 20:03:59,636 - tutorialcreator.core.tutorial - INFO - Created tutorial Tutorial_1
+2026-05-06 20:03:59,637 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q1
+2026-05-06 20:03:59,637 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q2
+2026-05-06 20:03:59,637 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q3
+2026-05-06 20:03:59,637 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q4
+2026-05-06 20:04:41,098 - tutorialcreator - INFO - Starting GUI
+2026-05-06 20:04:42,538 - tutorialcreator.config.tutorialconfig - INFO - Created config object
+2026-05-06 20:04:42,539 - tutorialcreator.core.tutorial - INFO - Created tutorial Tutorial_1
+2026-05-06 20:04:42,539 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q1
+2026-05-06 20:04:42,539 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q2
+2026-05-06 20:04:42,539 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q3
+2026-05-06 20:04:42,539 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q4
+2026-05-06 20:33:26,193 - tutorialcreator - DEBUG - Importing 'Tutorial_1' from subject 'STSM3714' at 'tutorialcreator.tutorials.tutorial_1'.
+2026-05-06 20:34:25,886 - tutorialcreator - DEBUG - Importing 'Tutorial_1' from subject 'STSM3714' at 'tutorialcreator.tutorials.STSM3714.tutorial_1'.
+2026-05-06 20:34:26,958 - tutorialcreator.config.tutorialconfig - INFO - Created config object
+2026-05-06 20:34:26,958 - tutorialcreator.core.tutorial - INFO - Created tutorial Tutorial_1
+2026-05-06 20:34:26,958 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q1
+2026-05-06 20:34:26,959 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q2
+2026-05-06 20:34:26,959 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q3
+2026-05-06 20:34:26,959 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q4
+2026-05-06 20:34:26,959 - tutorialcreator - INFO - Selected 'Tutorial_1' under subject 'STSM3714'.
+2026-05-06 20:34:35,034 - tutorialcreator - DEBUG - Importing 'Tutorial_1' from subject 'STSM3714' at 'tutorialcreator.tutorials.STSM3714.tutorial_1'.
+2026-05-06 20:34:35,034 - tutorialcreator - INFO - Selected 'Tutorial_1' under subject 'STSM3714'.
+2026-05-06 20:35:56,212 - tutorialcreator - DEBUG - Importing 'Tutorial_1' from subject 'STSM3714' at 'tutorialcreator.tutorials.STSM3714.tutorial_1'.
+2026-05-06 20:35:57,293 - tutorialcreator.config.tutorialconfig - INFO - Created config object
+2026-05-06 20:35:57,293 - tutorialcreator.core.tutorial - INFO - Created tutorial Tutorial_1
+2026-05-06 20:35:57,294 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q1
+2026-05-06 20:35:57,294 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q2
+2026-05-06 20:35:57,294 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q3
+2026-05-06 20:35:57,294 - tutorialcreator.core.tutorial - DEBUG - Adding question: Q4
+2026-05-06 20:35:57,294 - tutorialcreator - INFO - Selected 'Tutorial_1' under subject 'STSM3714'.

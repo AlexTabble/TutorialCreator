@@ -1,8 +1,9 @@
 from pathlib import Path
 
 import yaml
+import logging
 
-from .logger import logger
+logger = logging.getLogger(__name__)
 
 
 class TutorialConfig:
@@ -17,28 +18,26 @@ class TutorialConfig:
         with open(self.path, "r") as fp:
             return yaml.safe_load(fp)
 
-    def get_question_params(self, id: str) -> dict:
-        params = self.__conf["questions"].get(id)["params"]
-        if params is None:
-            return {"default": 0}
-        return params
+    def get_header(self) -> dict | None:
+        cfg = self.get_config()
 
-    def get_tutorial_yaml(self) -> dict:
-        return self.__conf["tutorial"]["yaml"]
+        return cfg.get("header", None)
 
-    def get_tutorial_metadata(self) -> dict:
-        return self.__conf["tutorial"]["metadata"]
+    def get_seed(self) -> int:
 
-    def get_tutorial_header(self) -> dict:
-        return self.__conf["tutorial"]["header"]
+        cfg = self.get_config()
+
+        return cfg.get("seed", 42)
 
     def get_config(self) -> dict:
         return self.__conf
 
     def set_seed(self, seed=42) -> None:
-        metadata = self.__conf["tutorial"]["metadata"]
-        old = metadata["seed"]
-        metadata["seed"] = seed
+
+        old = self.get_seed()
+
+        self.__conf["seed"] = seed
+
         logger.debug(f"Updated seed from {old} to {seed}")
 
     def set_header(self, **kwargs) -> None:
