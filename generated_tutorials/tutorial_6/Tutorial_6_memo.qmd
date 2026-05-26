@@ -1,0 +1,211 @@
+---
+author: ''
+department: Department of Statistics
+due_date: 22 March 2026
+module_code: STSM3714
+module_name: Inference II
+title: Tutorial 6
+total_marks: 50
+university: University of the Free State
+---
+
+\begin{center}
+{\Large \textbf{ University of the Free State }}\\[0.3cm]
+{\large Department of Statistics }\\[0.2cm]
+{\large \textbf{ STSM3714 -- Inference II }}\\[0.3cm]
+
+\textbf{Due date:} 22 March 2026\\
+\textbf{Available marks:} 50
+\end{center}
+
+\vspace{0.5cm}
+### Question 1
+
+a) This is a situation of example 2.4 i.e. the on sample test on the mean of a normal distribution (variance unkown) (known as a **t-test**)
+
+$$
+\begin{aligned}
+H_0 &: \mu = \mu_0 \\
+H_1 &: \mu \neq \mu_1  \text{✓}
+\end{aligned}
+$$
+or 
+$$
+\begin{aligned}
+H_0 &: \mu = 1290\\
+H_1 &: \mu \neq 1290
+\end{aligned}
+$$
+
+Let $t=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}$. Reject $H_0$ if $|t| \geq t_{n-1, 1-\alpha/2}$.
+
+n = 5, $\mu_0 = 1290$, $\bar{x}=1274.4$, $s^2=13.8$
+
+$$
+|t| = \left| \frac{ 1274.4 - 1290 }{ \sqrt{ 13.8 } / \sqrt{ 5 }}  \right| = 9.3901 \text{✓}
+$$
+
+$t_{ 4, 1- 0.1/2 } = 2.1318 \text{✓}$
+
+Reject $H_0$ $\text{✓}$
+
+At a 10% significance level, we have sufficient evidence to say that the mean $\mu$ 
+is  to the published value of 1290
+
+b) This is the situation of exercise 1 of chapter 2
+$$
+\begin{aligned}
+H_0 &: \sigma^2 \leq \sigma^2_0 \\
+H_1 &: \sigma^2 > \sigma^2_1
+\end{aligned}
+$$
+or 
+$$
+\begin{aligned}
+H_0 &: \sigma^2 \leq 16\\
+H_1 &: \sigma^2 > 16
+\end{aligned}
+$$
+
+Let:
+$$
+U = \frac{ \sum (x_i - \bar{x})^2}{\sigma_0^2} = \frac{(n-1)s^2}{\sigma_0^2}
+$$
+
+Reject $H_0$ if $U > \chi^2_{n-1, 1-\alpha/2}$
+
+n = 5, $\sigma_0^2 = 16$, $s^2=13.8$
+
+$U= \frac{ 55.2 }{ 16 } = 3.45 \text{✓}$
+
+$\chi^2_{ 4, 0.9 }= 7.7794 \text{✓}$
+
+Do not reject $H_0$ $\text{✓}$
+
+At a 10% significance level, we have sufficient evidence to say that his measurements
+do not  have a standard deviation of 5 degrees or less $\text{✓}$
+
+
+#### **Question 2**
+
+a) This is the situation of ch2 exercise 9
+$$
+\begin{aligned}
+H_0 &: \theta \leq 2 \\
+H_1 &: \theta > 2 \text{✓}
+\end{aligned}
+$$
+
+Reject $H_0$ if $y_1 \geq \frac{\theta_0}{\alpha^{ \frac{1}{2n} }} \text{✓}$
+
+$y_1 = Min(x_i) = 3.3 \text{✓}$
+
+$\theta_0 = 2,n=9$
+
+$$
+\frac{\theta_0}{\alpha^{\frac{1}{2n}}} = \frac{ 2 }{ 0.01^{\frac{1}{ 18} } }= 2.5831
+$$
+
+Reject $H_0$ $\text{✓}$
+
+At a 1% significance level, we have sufficient evidence to say that $\theta$ is greater than than 2 $\text{✓}$
+
+b) In ch2 exercise 9 we also found the power function, which is the probability of rejecting $H_0$ as a function of $\theta$.
+
+$$
+\begin{aligned}
+\pi(\theta) &= \alpha (\theta/\theta_0)^{2n}=0.01(\theta/2)^{ 18 } \\
+\pi(1.1) &= 0.01(1.1 / 2)^{ 18 } = 0.0
+\end{aligned}
+$$
+#### **Question 3**
+
+$$
+\begin{aligned}
+H_0 &: 1/\theta^2 = 1/\mu^2 \text{ vs } H_1: 1/\theta^2 \neq 1/\mu^2 \text{✓} \text{ is the same as } \\
+H_0 &: 1/\theta = 1/\mu \text{ vs } H_1: 1/\theta \neq 1/\mu \\
+H_0 &: \theta = \mu \text{ vs } H_1: \theta \neq \mu \text{ as in ch2 exercise 7}
+\end{aligned}
+$$
+
+Let $t= \frac{\sum x_i}{(\sum x_i + \sum y_i)} \text{✓}$
+
+t = $\frac{ 81.9 }{ 81.9 + 96.6 } = 0.4588$
+
+Reject $H_0$ if $t<Beta(n,m)_{\alpha/2}$ or $t > Beta(n,m)_{1-\alpha/2} \text{✓}$
+
+$Beta(6, 7)_{ 0.1  }=0.2453 \text{✓}$
+$Beta(6, 7)_{1- 0.1 }=0.6848 \text{✓}$
+
+Do not reject $H_0$
+
+At 10% significance level, we have Insufficient to say that the variance of the two populations are not equal $\text{✓}$
+
+#### **Question 4**
+
+a) (ii)
+This is the situation of ch2 exercise 9 i.e. the two sample (dependent samples) tests on the means of normal distribution (variances equal but known)
+
+$$
+\begin{aligned}
+H_0 &: \mu_1 = \mu_2 \\
+H_1 &: \mu_1 \neq \mu_2 \text{✓}
+\end{aligned}
+$$
+
+Let $t=\frac{\bar{d}-0}{s_d / \sqrt{n}}$. Reject $H_0$ if $|t| > t_{n-1, 1-\alpha/2} \text{✓}$
+
+$$
+|t| = \frac{ 2.42 - 0}{ 4.83 / \sqrt{ 12 }} = 1.7322 \text{✓}
+$$
+
+$t_{ 11, 0.975 }=2.201$
+
+Do not reject $H_0$
+
+At a 5% significance level, there is Insufficient evidence to say that the mean for drug A is not equal to the mean of drug B
+
+b) (ii)
+
+This is the situation of example 2.6 i.e. the two sample (independent samples) test on the mean of normal distributions (variances equal but unkown)
+
+$$
+\begin{aligned}
+H_0 &: \mu_1 = \mu_2 \\
+H_1 &: \mu_1 \neq \mu_2 \text{✓}
+\end{aligned}
+$$
+
+$$
+t = \frac{ \bar{x} - \bar{y}}{\sqrt{\frac{1}{n}+\frac{1}{m}} s_p}
+$$
+Reject $H_0$ if $|t| > t_{n+m-2, 1-\alpha/2} \text{✓}$ 
+
+$$
+\begin{aligned}
+s_p^2 &= \frac{(n-1)s_n^2 + (m-1)s_m^2}{n+m-2} \\
+&= 11.6326
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+|t| &= \frac{|4.1667 - 1.75|}{\sqrt{(\frac{1}{ 12 }+\frac{1}{ 12 }) 11.6326}} \\
+&= 1.7356
+\end{aligned}
+$$
+
+$t_{ 22, 0.975 } = 2.0739$
+
+Do not reject $H_0$
+
+At a 5% significane level there is Insufficient evidence to say that the mean for drug A is nog equal to the mean of drug B
+
+((ii))
+
+| Statistic              | Test (a)(i) | Test (b)(i) | Test (c)(i) | Test (d)(i) |
+|------------------------|-------------|-------------|-------------|-------------|
+| Test statistic         | 1.732238 | 1.735619 | 1.735619 | 1.708841 |
+| Critical value         | 2.200985 | 2.073873 | 2.079614 | 1.959964 |
+| P-value                | 0.111139 | 0.096619 | 0.097283 | 0.08748 |
+| Reject $H_0$?          | No | No | No | No |
