@@ -11,3 +11,4 @@ $$
 &= P\left( \frac{(n-1)S^2}{\chi^2_{n-1; 1-\alpha /2}} \leq \theta \leq \frac{(n-1)S^2}{\chi^2_{n-1; \alpha / 2}} \right) {{ticks(1)}}
 \end{aligned}
 $$
+

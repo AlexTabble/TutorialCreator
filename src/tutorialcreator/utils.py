@@ -1,13 +1,5 @@
 from pathlib import Path
 
-import yaml
-
-
-def load_params(path: str) -> dict:
-    with open(path, "r") as fp:
-        return yaml.safe_load(fp)
-
-
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 PKG_ROOT = Path(__file__).resolve().parent

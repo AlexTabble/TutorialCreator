@@ -1,5 +1,4 @@
 import importlib
-import logging
 import webbrowser
 from pathlib import Path
 
@@ -11,9 +10,9 @@ from .logger import logger
 from .renderer import OutputFormat, QuartoRenderer, TemplateInjector
 from .utils import PKG_ROOT
 
-logger = logging.getLogger(__name__)
+logger.debug("Imported TutorialCreator Package")
 
-__version__ = '0.1'
+__version__ = "1.0"
 
 
 def _load_registry() -> dict:
@@ -23,7 +22,7 @@ def _load_registry() -> dict:
     return raw
 
 
-def select_tutorial(subject: str, tutorial_id: str) -> tuple[Tutorial,TutorialConfig]:
+def select_tutorial(subject: str, tutorial_id: str) -> tuple[Tutorial, TutorialConfig]:
     registry = _load_registry()
 
     if subject not in registry:
@@ -35,7 +34,6 @@ def select_tutorial(subject: str, tutorial_id: str) -> tuple[Tutorial,TutorialCo
 
     subject_tutorials = registry[subject]
 
-    # Find the matching entry in the list
     entry = next(
         (t for t in subject_tutorials if t["id"] == tutorial_id),
         None,
@@ -67,7 +65,7 @@ def select_tutorial(subject: str, tutorial_id: str) -> tuple[Tutorial,TutorialCo
 
     logger.info("Selected '%s' under subject '%s'.", tutorial_id, subject)
 
-    return (module.tut,module.conf)
+    return (module.tut, module.cfg)
 
 
 def list_tutorials(module="STSM3714") -> list[str]:
@@ -106,4 +104,5 @@ def build(tutorial: Tutorial, cfg: TutorialConfig, fmt: OutputFormat) -> None:
     QuartoRenderer().render(tutorial, fmt)
 
     if fmt == OutputFormat.HTML:
+        logger.debug(f"Opening html files in browser preview for {tutorial.name}")
         open_in_browser(tutorial.output_dir, tutorial.name)

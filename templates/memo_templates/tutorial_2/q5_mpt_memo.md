@@ -78,3 +78,5 @@ $$
 **Note**
 You can either use table C and D or use excel with the following command:
 `NORM.S.DIST(NORM.S.INV(1-alpha)-SQRT(n))`
+
+

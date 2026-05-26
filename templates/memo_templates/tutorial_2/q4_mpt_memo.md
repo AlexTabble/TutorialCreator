@@ -41,3 +41,5 @@ Finally:
 $$
 {{alpha_coeff}} \alpha + {{beta_coeff}} \beta = {{alpha_coeff}}({{alpha_val}}) + {{beta_coeff}}({{beta_val}})={{final_ans}} {{ticks(1)}}
 $$
+
+

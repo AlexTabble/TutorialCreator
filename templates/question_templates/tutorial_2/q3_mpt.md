@@ -8,7 +8,7 @@ H_1&: \sigma^2 = {{sigma_2 or u}}
 \end{aligned}
 $$
 
-a) Find the most powerful test (MPT) of size $\alpha = {{alpha_max or u}}$ or smaller.
+a) Find the most powerful test (MPT) of size $\alpha = 0.05$ or smaller.
 b) Determine the test in (a) when $n = {{n or u}}$. 
 c) Find the probability of the Type II error.
 
@@ -19,4 +19,5 @@ $$
 \text{So if } X_i \sim N(0, \sigma^2) \text{ then } \sum X_i^2 / \sigma^2 \sim  X_n^2
 \end{aligned}
 $$
+
 

@@ -50,3 +50,5 @@ c) $$
 &= {{chi_dist}}
 \end{aligned}
 $$
+
+

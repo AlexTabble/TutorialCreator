@@ -8,3 +8,4 @@ The breaking strengths in kg of five specimens of manila rope were found to be:
 **b)** Estimate the point at which only {{ percentile or u}}% of such specimens are expected to break.
 
 **c)** Find a {{ confidence_level or u}}% confidence interval for $\mu$ and $\sigma$.
+

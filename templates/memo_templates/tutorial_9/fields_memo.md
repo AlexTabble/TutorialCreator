@@ -14,3 +14,4 @@ For this sample, the interval is:
 $$
 C_{ {{sig}} } = \mu^2: {{mu_lb}} \leq \mu^2 \leq {{mu_ub}} {{ticks(1)}}
 $$
+

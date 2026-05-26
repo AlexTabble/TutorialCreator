@@ -12,3 +12,4 @@ $$
 Prove that the value ${{alpha_coeff or u}} \alpha + {{beta_coeff or u}} \beta$ is minimized
 by a test procedure which rejects $H_0$ when $\bar{X} > RHS$ and derive the formula
 for RHS.
+

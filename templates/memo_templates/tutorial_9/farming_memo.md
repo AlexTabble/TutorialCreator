@@ -12,3 +12,4 @@ C(d)_{ {{alpha}} } &= \{ \mu_d : {{dm}} - t_{7, {{sig}} } \frac{ {{s}} }{\sqrt{8
 &= \{ \mu_d : {{mud_lb}} \leq \mu \leq {{mud_ub}} {{ticks(1)}}\}
 \end{aligned}
 $$
+

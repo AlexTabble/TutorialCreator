@@ -21,6 +21,7 @@ class QuartoRenderer:
         if handler is None:
             raise ValueError(f"Unsupported output format: {fmt}")
 
+        logger.debug(f'Rendering {tutorial.name} to {fmt}')
         for qmd_path in (tutorial.tut_path, tutorial.memo_path):
             logger.info("Rendering '%s' → %s", qmd_path.name, fmt.value)
             handler(qmd_path)
