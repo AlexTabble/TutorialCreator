@@ -11,3 +11,5 @@ n ln\Big( \frac{\theta_0}{\theta_1} \Big) + \Big( \theta_1 - \theta_0 \Big) \sum
 \bar{x} < \text{RHS where RHS } &= \frac{ln {{b_a or u}} -n ln\Big(\frac{\theta_0}{\theta_1}\Big)}{n\Big(\theta_1 - \theta_0\Big)} {{ticks(1)}} 
 \end{aligned}
 $$
+
+

@@ -19,3 +19,4 @@ L &=2 z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \frac{\sigma}{ {{denominator o
 $$
 
 Because $n$ must be an integer, we have $n \geq {{n_ans_int or u}} {{ticks(1)}}$ to ensure that the $1-\alpha$ confidence interval for $\mu$ has length at most $\frac{\sigma}{ {{denominator or u}} }$.
+

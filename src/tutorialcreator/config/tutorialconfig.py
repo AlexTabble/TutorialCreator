@@ -7,7 +7,7 @@ logger = logging.getLogger(__name__)
 
 
 class TutorialConfig:
-    def __init__(self, config_path: str | Path, header_template_path: str):
+    def __init__(self, config_path: str | Path, header_template_path: Path):
 
         self.path: str | Path = config_path
         self.__conf: dict = self.__load()

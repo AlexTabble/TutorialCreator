@@ -50,3 +50,4 @@ and
 $$
 C(x)_{ {{alpha}} }= \sigma : {{std_lb}} \leq \sigma \leq {{std_ub}}
 $$
+

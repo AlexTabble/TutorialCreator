@@ -43,3 +43,4 @@ $$
 $$
 
 Power of the test is: $1-\beta = 1-0=1$
+

@@ -5,7 +5,6 @@ from .utils import PROJECT_ROOT
 LOG_PATH = PROJECT_ROOT / "tutorialcreator.log"
 
 
-# WARNING: Stolen from ChatGPT to save time. Learn logging properly later
 def get_logger(name: str = __name__, log_file: str = LOG_PATH, level=logging.DEBUG):
     """
     Returns a logger for the package.
@@ -18,9 +17,7 @@ def get_logger(name: str = __name__, log_file: str = LOG_PATH, level=logging.DEB
     logger = logging.getLogger(name)
     logger.setLevel(level)
 
-    # Avoid adding multiple handlers if logger is reused
     if not logger.hasHandlers():
-        # Console handler
         ch = logging.StreamHandler()
         ch.setLevel(level)
         ch_formatter = logging.Formatter(
@@ -41,5 +38,4 @@ def get_logger(name: str = __name__, log_file: str = LOG_PATH, level=logging.DEB
     return logger
 
 
-# Package-level default logger
 logger = get_logger(name="tutorialcreator")

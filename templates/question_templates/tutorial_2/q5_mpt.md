@@ -1,6 +1,6 @@
 #### **Question 5**
 
-Suppose we have a random sample from a normal distribution with unkown mean $\mu$ and $\sigma^2={{sigma2 or u}}$.
+Suppose we have a random sample from a normal distribution with unkown mean $\mu$ and $\sigma^2=4$.
 We want to test:
 $$
 \begin{aligned}
@@ -15,3 +15,5 @@ c) $n={{n_c or u}}$, $\alpha={{sig_c}}$
 
 **Instruction**: Use a sufficient statistic's density function to get your rejection rule.
 For MPT's, we got th1.3 form th1.2. You can get a similar result from th1.1
+
+

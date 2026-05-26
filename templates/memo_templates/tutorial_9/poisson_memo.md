@@ -39,3 +39,4 @@ C(y_0)_{{ confidence_level}} &= \{\lambda : {{ n_lambda_lower or u}} \le n\lambd
 &= \{ \lambda : {{ lambda_lower or u}} \le \lambda \le {{ lambda_upper or u}} \}
 \end{aligned}
 $$
+
