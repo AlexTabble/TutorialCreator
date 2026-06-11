@@ -27,15 +27,15 @@ $$
 C_{1-\alpha}(X)=\left\{\mu :\bar{X} - z_{1-\alpha/2}\,\frac{\sigma}{\sqrt{n}}\le \mu \le\bar{X} + z_{1-\alpha/2}\,\frac{\sigma}{\sqrt{n}}\right\}
 $$
 
-where $z_{1-\alpha/2}=2.5758293035489004$ for $\alpha=0.01$. Therefore, the length $L$ of the interval is:
+where $z_{1-\alpha/2}=2.5758$ for $\alpha=0.01$. Therefore, the length $L$ of the interval is:
 
 $$
 \begin{aligned}
 L &=2 z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \frac{\sigma}{ 3 } \text{✓} \\
 &= \sqrt{n} \geq 6 z_{1-\alpha/2} \\
 &= n \geq 36 z^2_{1-\alpha/2} \\
-&= n \geq 36 \times 2.5758293035489004^2 \\
-&= n \geq 238.85627763676368 \text{✓}
+&= n \geq 36 \times 2.5758^2 \\
+&= n \geq 238.8563 \text{✓}
 \end{aligned}
 $$
 
@@ -52,8 +52,9 @@ as a $100(1-\alpha)\%$ CI for $\mu$:
 For our sample this gives:
 $$
 \begin{aligned}
-C(322,209,261,289,525) &= \{ \mu: 321.2 - t_{4,0.1 } \frac{ 121.22788458106493 }{ \sqrt{ 5 }} \leq \mu \leq 321.2 + t_{4, 0.1 } \frac{ 121.22788458106493 }{ \sqrt{ 5 }} \text{✓}\\
-&= \mu: 205.6224420912778 \leq \mu \leq 436.7775579087222 \text{✓}
+C(322,209,261,289,525) &= \{ \mu: 321.2 - t_{4,0.95 } \frac{ 121.2279 }{ \sqrt{ 5 }} \leq \mu \leq 321.2 + t_{4, 0.95 } \frac{ 121.2279 }{ \sqrt{ 5 }} \text{✓}\\
+&= \{ \mu: 321.2 - 2.1318468 \cdot \frac{ 121.2279 }{ \sqrt{ 5 }} \leq \mu \leq 321.2 + 2.1318468 \cdot \frac{ 121.2279 }{ \sqrt{ 5 }} \text{✓}\\
+&= \mu: 205.6224 \leq \mu \leq 436.7776 \text{✓}
 \end{aligned}
 $$
 
@@ -61,8 +62,9 @@ b) An estimate of the 10th percentile is
 $$
 \begin{aligned}
 p_{ 10 } &= \bar{x} + t_{n-1,1-\alpha} \frac{s}{\sqrt{n}} \\
-&= 321.2 + t_{4, 0.9 } \frac{ 121.22788458106493 }{ \sqrt{ 5 }} \\
-&= 321.31970151932643 \text{✓}
+&= 321.2 + t_{4, 0.9 } \frac{ 121.2279 }{ \sqrt{ 5 }} \\
+&= 321.2 + -1.5332063 \frac{ 121.2279 }{ \sqrt{ 5 }} \\
+&= 319.8287 \text{✓}
 \end{aligned}
 $$
 
@@ -82,16 +84,19 @@ $$
 for our sample this implies:
 
 $$
-C(x)_{ 0.1 } = \{ \sigma : \sqrt{ \frac{ 58784.799999999996 }{\chi^2_{4, 0.95  }} } \leq \sigma^2 \leq \sqrt{ \frac{ 58784.799999999996 }{\chi^2_{4,0.05 }} } \} \text{✓}
+\begin{aligned}
+C(x)_{ 0.9 } &= \{ \sigma^2 :  \frac{ 58784.799999999996 }{\chi^2_{4, 0.95  }}  \leq \sigma^2 \leq  \frac{ 58784.799999999996 }{\chi^2_{4,0.05 }}  \} \text{✓}
+&= \{ \sigma^2 :  \frac{ 58784.799999999996 }{ 9.487729  \leq \sigma^2 \leq  \frac{ 58784.799999999996 }{ 0.710723 }  \} \text{✓}
+\end{aligned}
 $$
 
 In other words,
 $$
-C(x)_{ 0.1 } = \{ \sigma^2: 6195.876776424421 \leq \sigma^2 \leq 82711.26476869367 \} \text{✓}
+C(x)_{ 0.9 } = \{ \sigma^2: 6195.876776424421 \leq \sigma^2 \leq 82711.26476869367 \} \text{✓}
 $$
 and
 $$
-C(x)_{ 0.1 }= \sigma : 78.71389188970662 \leq \sigma \leq 287.59566194345433
+C(x)_{ 0.9 }= \sigma : 78.71389188970662 \leq \sigma \leq 287.59566194345433
 $$
 
 ## **Question 3**
@@ -100,11 +105,11 @@ Since we're working with paired samples, we first obtain the differences:
 $$
 d = \{ 1,7,-2,1,8,11,0,9 \}
 $$
-Then we calculate $\bar{d}=4.375$ and $s=4.897156609415596$. So our interval is:
+Then we calculate $\bar{d}=4.375$ and $s=4.8972$. So our interval is:
 
 $$
 \begin{aligned}
-C(d)_{  } &= \{ \mu_d : 4.375 - t_{7, 0.95 } \frac{ 4.897156609415596 }{\sqrt{8}} \leq \mu \leq 4.375 + t_{7, 0.95 } \frac{ 4.897156609415596 }{\sqrt{8}}  \} \text{✓} \\
+C(d)_{  } &= \{ \mu_d : 4.375 - t_{7, 0.95 } \frac{ 4.8972 }{\sqrt{8}} \leq \mu \leq 4.375 + t_{7, 0.95 } \frac{ 4.8972 }{\sqrt{8}}  \} \text{✓} \\
 &= \{ \mu_d : 1.0947146227317162 \leq \mu \leq 7.655285377268283 \text{✓}\}
 \end{aligned}
 $$
@@ -158,7 +163,7 @@ $P[Y \le 3 \mid n\lambda_1] = 0.025$
 
 From the available table we see that the closest we can get to the required probability is when  $n\lambda_1 = 0.6$ , i.e.  
 
-$P[Y \le 3 \mid n\lambda_1 = 0.6] = 0.025$
+$P[Y \le 3 \mid n\lambda_1 = 9.0] = 0.025$
 
 Similarly, we want $\lambda_2$ so that  
 
@@ -170,7 +175,7 @@ $P[Y \le 2 \mid n\lambda_2] = 0.975$
 
 and from the tables follows  
 
-$P[Y \le 2 \mid n\lambda_2 = 9.0] = 0.975$
+$P[Y \le 2 \mid n\lambda_2 = 0.6] = 0.975$
 
 So our confidence interval is not 95, but 0.9499962057, and  
 
@@ -220,7 +225,7 @@ b)
 $$
 \begin{aligned}
 &2z_{1-\alpha/2}\sqrt{\hat{p}(1-\hat{p})(1-2\hat{p})^2}{n} \\
-&= 2(1.64485)\sqrt{ 0.7 (0.3) (-0.4)^2 }{ 10 } \text{✓} \\
+&= 2(1.644854)\sqrt{ 0.7 (0.3) (-0.4)^2 }{ 10 } \text{✓} \\
 &= 0.19069 \text{✓}
 \end{aligned}
 $$

@@ -100,14 +100,14 @@ window.Quarto = {
 <p><span class="math display">\[
 C_{1-\alpha}(X)=\left\{\mu :\bar{X} - z_{1-\alpha/2}\,\frac{\sigma}{\sqrt{n}}\le \mu \le\bar{X} + z_{1-\alpha/2}\,\frac{\sigma}{\sqrt{n}}\right\}
 \]</span></p>
-<p>where <span class="math inline">\(z_{1-\alpha/2}=2.5758293035489004\)</span> for <span class="math inline">\(\alpha=0.01\)</span>. Therefore, the length <span class="math inline">\(L\)</span> of the interval is:</p>
+<p>where <span class="math inline">\(z_{1-\alpha/2}=2.5758\)</span> for <span class="math inline">\(\alpha=0.01\)</span>. Therefore, the length <span class="math inline">\(L\)</span> of the interval is:</p>
 <p><span class="math display">\[
 \begin{aligned}
 L &amp;=2 z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \frac{\sigma}{ 3 } \text{✓} \\
 &amp;= \sqrt{n} \geq 6 z_{1-\alpha/2} \\
 &amp;= n \geq 36 z^2_{1-\alpha/2} \\
-&amp;= n \geq 36 \times 2.5758293035489004^2 \\
-&amp;= n \geq 238.85627763676368 \text{✓}
+&amp;= n \geq 36 \times 2.5758^2 \\
+&amp;= n \geq 238.8563 \text{✓}
 \end{aligned}
 \]</span></p>
 <p>Because <span class="math inline">\(n\)</span> must be an integer, we have <span class="math inline">\(n \geq 239.0 \text{✓}\)</span> to ensure that the <span class="math inline">\(1-\alpha\)</span> confidence interval for <span class="math inline">\(\mu\)</span> has length at most <span class="math inline">\(\frac{\sigma}{ 3 }\)</span>.</p>
@@ -121,16 +121,18 @@ C(X)=\left\{\mu :\bar{X} - t_{n-1,\,1-\alpha/2}\,\frac{s}{\sqrt{n}}\le \mu \le\b
 </ol>
 <p>For our sample this gives: <span class="math display">\[
 \begin{aligned}
-C(322,209,261,289,525) &amp;= \{ \mu: 321.2 - t_{4,0.1 } \frac{ 121.22788458106493 }{ \sqrt{ 5 }} \leq \mu \leq 321.2 + t_{4, 0.1 } \frac{ 121.22788458106493 }{ \sqrt{ 5 }} \text{✓}\\
-&amp;= \mu: 205.6224420912778 \leq \mu \leq 436.7775579087222 \text{✓}
+C(322,209,261,289,525) &amp;= \{ \mu: 321.2 - t_{4,0.95 } \frac{ 121.2279 }{ \sqrt{ 5 }} \leq \mu \leq 321.2 + t_{4, 0.95 } \frac{ 121.2279 }{ \sqrt{ 5 }} \text{✓}\\
+&amp;= \{ \mu: 321.2 - 2.1318468 \cdot \frac{ 121.2279 }{ \sqrt{ 5 }} \leq \mu \leq 321.2 + 2.1318468 \cdot \frac{ 121.2279 }{ \sqrt{ 5 }} \text{✓}\\
+&amp;= \mu: 205.6224 \leq \mu \leq 436.7776 \text{✓}
 \end{aligned}
 \]</span></p>
 <ol start="2" type="a">
 <li><p>An estimate of the 10th percentile is <span class="math display">\[
 \begin{aligned}
 p_{ 10 } &amp;= \bar{x} + t_{n-1,1-\alpha} \frac{s}{\sqrt{n}} \\
-&amp;= 321.2 + t_{4, 0.9 } \frac{ 121.22788458106493 }{ \sqrt{ 5 }} \\
-&amp;= 321.31970151932643 \text{✓}
+&amp;= 321.2 + t_{4, 0.9 } \frac{ 121.2279 }{ \sqrt{ 5 }} \\
+&amp;= 321.2 + -1.5332063 \frac{ 121.2279 }{ \sqrt{ 5 }} \\
+&amp;= 319.8287 \text{✓}
 \end{aligned}
 \]</span></p></li>
 <li><p>We know that: <span class="math display">\[
@@ -145,22 +147,25 @@ C_{1-\alpha}(\sigma)&amp;=\left\{\sigma :\sqrt{\frac{(n-1)S^{2}}{\chi^{2}_{n-1,\
 \]</span></p>
 <p>for our sample this implies:</p>
 <p><span class="math display">\[
-C(x)_{ 0.1 } = \{ \sigma : \sqrt{ \frac{ 58784.799999999996 }{\chi^2_{4, 0.95  }} } \leq \sigma^2 \leq \sqrt{ \frac{ 58784.799999999996 }{\chi^2_{4,0.05 }} } \} \text{✓}
+\begin{aligned}
+C(x)_{ 0.9 } &amp;= \{ \sigma^2 :  \frac{ 58784.799999999996 }{\chi^2_{4, 0.95  }}  \leq \sigma^2 \leq  \frac{ 58784.799999999996 }{\chi^2_{4,0.05 }}  \} \text{✓}
+&amp;= \{ \sigma^2 :  \frac{ 58784.799999999996 }{ 9.487729  \leq \sigma^2 \leq  \frac{ 58784.799999999996 }{ 0.710723 }  \} \text{✓}
+\end{aligned}
 \]</span></p>
 <p>In other words, <span class="math display">\[
-C(x)_{ 0.1 } = \{ \sigma^2: 6195.876776424421 \leq \sigma^2 \leq 82711.26476869367 \} \text{✓}
+C(x)_{ 0.9 } = \{ \sigma^2: 6195.876776424421 \leq \sigma^2 \leq 82711.26476869367 \} \text{✓}
 \]</span> and <span class="math display">\[
-C(x)_{ 0.1 }= \sigma : 78.71389188970662 \leq \sigma \leq 287.59566194345433
+C(x)_{ 0.9 }= \sigma : 78.71389188970662 \leq \sigma \leq 287.59566194345433
 \]</span></p>
 </section>
 <section id="question-3" class="level2">
 <h2 class="anchored" data-anchor-id="question-3"><strong>Question 3</strong></h2>
 <p>Since we’re working with paired samples, we first obtain the differences: <span class="math display">\[
 d = \{ 1,7,-2,1,8,11,0,9 \}
-\]</span> Then we calculate <span class="math inline">\(\bar{d}=4.375\)</span> and <span class="math inline">\(s=4.897156609415596\)</span>. So our interval is:</p>
+\]</span> Then we calculate <span class="math inline">\(\bar{d}=4.375\)</span> and <span class="math inline">\(s=4.8972\)</span>. So our interval is:</p>
 <p><span class="math display">\[
 \begin{aligned}
-C(d)_{  } &amp;= \{ \mu_d : 4.375 - t_{7, 0.95 } \frac{ 4.897156609415596 }{\sqrt{8}} \leq \mu \leq 4.375 + t_{7, 0.95 } \frac{ 4.897156609415596 }{\sqrt{8}}  \} \text{✓} \\
+C(d)_{  } &amp;= \{ \mu_d : 4.375 - t_{7, 0.95 } \frac{ 4.8972 }{\sqrt{8}} \leq \mu \leq 4.375 + t_{7, 0.95 } \frac{ 4.8972 }{\sqrt{8}}  \} \text{✓} \\
 &amp;= \{ \mu_d : 1.0947146227317162 \leq \mu \leq 7.655285377268283 \text{✓}\}
 \end{aligned}
 \]</span></p>
@@ -206,13 +211,13 @@ C(y_0)_{ 0.95 } &amp;= \{ \lambda: \frac{1}{2n} \chi^2_{2y_0, \alpha/2} \leq \la
 </ol>
 <p><span class="math inline">\(P[Y \le 3 \mid n\lambda_1] = 0.025\)</span></p>
 <p>From the available table we see that the closest we can get to the required probability is when <span class="math inline">\(n\lambda_1 = 0.6\)</span> , i.e.&nbsp;</p>
-<p><span class="math inline">\(P[Y \le 3 \mid n\lambda_1 = 0.6] = 0.025\)</span></p>
+<p><span class="math inline">\(P[Y \le 3 \mid n\lambda_1 = 9.0] = 0.025\)</span></p>
 <p>Similarly, we want <span class="math inline">\(\lambda_2\)</span> so that</p>
 <p><span class="math inline">\(P[Y \ge 3 \mid n\lambda_2] = 0.025\)</span></p>
 <p>i.e.</p>
 <p><span class="math inline">\(P[Y \le 2 \mid n\lambda_2] = 0.975\)</span></p>
 <p>and from the tables follows</p>
-<p><span class="math inline">\(P[Y \le 2 \mid n\lambda_2 = 9.0] = 0.975\)</span></p>
+<p><span class="math inline">\(P[Y \le 2 \mid n\lambda_2 = 0.6] = 0.975\)</span></p>
 <p>So our confidence interval is not 95, but 0.9499962057, and</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -252,7 +257,7 @@ C(x)_{1-\alpha} = \{ p(1-p): \hat{p}(1-\hat{p})-z_{1-\alpha/2} \sqrt{\frac{\hat{
 <li><span class="math display">\[
 \begin{aligned}
 &amp;2z_{1-\alpha/2}\sqrt{\hat{p}(1-\hat{p})(1-2\hat{p})^2}{n} \\
-&amp;= 2(1.64485)\sqrt{ 0.7 (0.3) (-0.4)^2 }{ 10 } \text{✓} \\
+&amp;= 2(1.644854)\sqrt{ 0.7 (0.3) (-0.4)^2 }{ 10 } \text{✓} \\
 &amp;= 0.19069 \text{✓}
 \end{aligned}
 \]</span></li>

@@ -44,9 +44,16 @@ def validate_environment():
     logger.info("All dependencies OK")
 
 def start_gui():
+    """
+    This function can be changed based on gui preference. Then this file is
+    executed via a .bat file
+    """
 
     logger.info('Starting Streamlit GUI')
+
+    # Choose whichever option you prefer
     subprocess.run([sys.executable,'-m','streamlit','run','st.py'])
+    # subprocess.run([sys.executable,'-m','gui.py'])
 
 def main():
     try:

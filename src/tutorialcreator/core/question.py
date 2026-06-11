@@ -41,3 +41,4 @@ class Question:
     def clear_cache(self) -> None:
         if len(self.computed) > 0:
             self.computed = {}
+
