@@ -10,6 +10,7 @@ For our sample this gives:
 $$
 \begin{aligned}
 C({{data}}) &= \{ \mu: {{mu}} - t_{4,{{alpha}} } \frac{ {{s}} }{ \sqrt{ {{n}} }} \leq \mu \leq {{mu}} + t_{4, {{alpha}} } \frac{ {{s}} }{ \sqrt{ {{n}} }} {{ticks(1)}}\\
+&= \{ \mu: {{mu}} - {{tval or u}} \cdot \frac{ {{s}} }{ \sqrt{ {{n}} }} \leq \mu \leq {{mu}} + {{tval or u}} \cdot \frac{ {{s}} }{ \sqrt{ {{n}} }} {{ticks(1)}}\\
 &= \mu: {{mu_lb}} \leq \mu \leq {{mu_ub}} {{ticks(1)}}
 \end{aligned}
 $$
@@ -19,6 +20,7 @@ $$
 \begin{aligned}
 p_{ {{percentile}} } &= \bar{x} + t_{n-1,1-\alpha} \frac{s}{\sqrt{n}} \\
 &= {{mu}} + t_{4, {{alpha_perc}} } \frac{ {{s}} }{ \sqrt{ {{n}} }} \\
+&= {{mu}} + {{t_b or u}} \frac{ {{s}} }{ \sqrt{ {{n}} }} \\
 &= {{b_ans}} {{ticks(1)}}
 \end{aligned}
 $$
@@ -39,15 +41,18 @@ $$
 for our sample this implies:
 
 $$
-C(x)_{ {{alpha}} } = \{ \sigma : \sqrt{ \frac{ {{ns}} }{\chi^2_{4, {{chi_alpha_lb}}  }} } \leq \sigma^2 \leq \sqrt{ \frac{ {{ns}} }{\chi^2_{4,{{chi_alpha_ub}} }} } \} {{ticks(1)}}
+\begin{aligned}
+C(x)_{ {{alpha_c}} } &= \{ \sigma^2 :  \frac{ {{ns}} }{\chi^2_{4, {{chi_alpha_lb}}  }}  \leq \sigma^2 \leq  \frac{ {{ns}} }{\chi^2_{4,{{chi_alpha_ub}} }}  \} {{ticks(1)}}
+&= \{ \sigma^2 :  \frac{ {{ns}} }{ {{chi_v_lb or u}} }  \leq \sigma^2 \leq  \frac{ {{ns}} }{ {{chi_v_ub or u}} }  \} {{ticks(1)}}
+\end{aligned}
 $$
 
 In other words,
 $$
-C(x)_{ {{alpha}} } = \{ \sigma^2: {{var_lb}} \leq \sigma^2 \leq {{var_ub}} \} {{ticks(1)}}
+C(x)_{ {{alpha_c}} } = \{ \sigma^2: {{var_lb}} \leq \sigma^2 \leq {{var_ub}} \} {{ticks(1)}}
 $$
 and
 $$
-C(x)_{ {{alpha}} }= \sigma : {{std_lb}} \leq \sigma \leq {{std_ub}}
+C(x)_{ {{alpha_c}} }= \sigma : {{std_lb}} \leq \sigma \leq {{std_ub}}
 $$
 

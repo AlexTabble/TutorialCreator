@@ -9,8 +9,37 @@ logger = logging.getLogger(__name__)
 
 
 class QuartoRenderer:
+    """
+    Renderer for converting Quarto (.qmd) tutorials into multiple output formats.
+
+    This class uses the Quarto CLI to render tutorial and memo files into:
+    - HTML
+    - PDF (via XeLaTeX)
+    - DOCX
+
+    It operates on a Tutorial object and renders both:
+    - main tutorial file
+    - memo file
+
+    Attributes:
+        None
+    """
 
     def render(self, tutorial: Tutorial, fmt: OutputFormat) -> None:
+        """
+        Render a tutorial into the specified output format.
+
+        This method dispatches to the appropriate renderer based on format
+        and processes both the tutorial and memo QMD files.
+
+        Args:
+            tutorial (Tutorial): The tutorial containing QMD file paths.
+            fmt (OutputFormat): Desired output format (HTML, PDF, DOCX).
+
+        Raises:
+            ValueError: If an unsupported output format is provided.
+            subprocess.CalledProcessError: If Quarto rendering fails.
+        """
         dispatch = {
             OutputFormat.HTML: self._render_html,
             OutputFormat.PDF: self._render_pdf,

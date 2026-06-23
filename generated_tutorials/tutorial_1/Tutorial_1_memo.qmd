@@ -1,0 +1,221 @@
+---
+author: ''
+department: Department of Statistics
+due_date: 22 March 2026
+format: pdf
+module_code: STSM3714
+module_name: Inference 2
+title: Tutorial 1
+total_marks: 50
+university: University of the Free State
+---
+
+### STSM3714 - Tutorial 1 - Due: 22 March 2026
+
+- Start working on the tutorials before the tutorial period.
+- The tutorial session will be held 14:10-17:00 in Modlec Lab B4. 
+- Attend the tutorial from the start i.e. 14:10 (or 16:10 for those with clashes), as the student assistants may leave when the last student leaves. (If you finish the tutorial at home and have no questions to ask, then you can just hand your tutorial in at 14:10 at the tutorial session and then leave.) 
+- Hand your completed tutorial in to the student assistant before the end of the tutorial session. 
+
+#### **Question 1**
+
+a) The power function is:
+
+$$
+\begin{aligned}
+\pi(\mu) &= P(\text{Reject } H_0 \mid \mu) \\
+&=P(\bar{X} <  \mid \bar{X} \sim N(\mu, \frac{ 2.0 }{ 5.385 })) \\
+&=P\Big(Z < \frac{ 1.77 - \mu }{ \sqrt{  / 29 }}\Big) \\
+&=P(Z < \frac{ 1.77 - \mu }{ 2.0 / 5.385 }) \\
+&=P(Z < 4.766  -2.693 \mu | \mu) \\
+&= P(Z < 4.766 -2.693 \mu | \mu) \\
+&= \Phi(4.766 -2.693 \mu) \text{✓}
+\end{aligned}
+$$
+
+b) For $\mu = 1.3$:
+
+$$
+\begin{aligned}
+\pi(1.3) &= \Phi(4.766  -2.693(1.3)) \\
+&= \Phi(1.27) \\
+&= 0.8972 \text{✓}
+\end{aligned}
+$$
+
+c) For $\mu = 2.5$:
+
+$$
+\begin{aligned}
+\pi(2.5) &= \Phi(4.766 -2.693(2.5)) \\
+&= \Phi(-1.97) \\
+&= 0.0247 \text{✓}
+\end{aligned}
+$$
+
+**Note**
+ $\Phi(\cdot)$ can be obtained from the standard normal table or with `=NORM.S.DIST(..., TRUE)` in Excel. Students must know both ways!
+ 
+#### **Question 2**
+
+Let $Y_n = \max(X_1, \dots, X_n)$. The density of $Y_n$ is:
+
+$$
+\begin{aligned}
+f_{Y_n}(y) &= n f_X(y) [F_X(y)]^{n-1} \\
+&= n \frac{1}{\theta}(\int^{y_n}_{0} \frac{1}{\theta} dx)^{n-1} \\
+&= n \frac{1}{\theta}(\frac{1}{\theta})^{n-1}(\left[x \right]^{y_n}_0)^{n-1} \\
+&= \frac{ny_n^{n-1}}{\theta^n} \text{✓} \text{ for } 0 \leq y_n \leq \theta
+\end{aligned}
+$$
+
+$Y_n = X_{(n)}$, i.e. the $n^{th}$ order statistic. We need the density of $Y_n$:
+
+for $0 \leq y_n \leq \theta \text{✓}$
+
+$X_i \sim Uniform(0, \theta)$
+Thus the power function is:
+
+$$
+\begin{aligned}
+\pi(\theta) &= P(Y_n < 1.7 | \theta) \\  
+&= \int^{ 1.7 }_0  \frac{n y^{n-1}_n}{\theta^n} dy_n \\
+&= \frac{n}{\theta^n} [\frac{y^n_n}{n}]^{ 1.7 }_0 \\
+&= (\frac{ 1.7 }{\theta})^n \text{ for } \theta \geq 1.7 \text{✓}
+\end{aligned}
+$$
+
+Finally:
+
+If $\theta < 1.7 \text{ then } \pi(\theta) = P(Y_n < 1.7 | \theta) =1 \text{✓}$  
+
+#### **Question 3**
+
+The power function is:
+
+$$
+\pi(\theta) = P(\text{Reject } H_0 \mid \theta) 
+= P(X_{(n)} > 2.2 \mid \theta) 
+= P(Y > 2.2 \mid \theta) \text{✓}
+$$
+
+where $Y = X_{(n)}$ is the $n$th order statistic. The density of $Y$ is:
+
+$$
+\begin{aligned}
+f(y) &= n fx(y)(F_x(y))^{n-1} \\
+&= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big[\int^y_0  \Big( \frac{x}{\theta} \Big)^{\theta - 1} dx \Big)\Big]^{n-1} \\
+&= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big([ (\frac{1}{\theta^{\theta} -1}) \frac{1}{\theta} x^{\theta} ]_0^y \Big)^{n-1} \\
+&= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big(\Big( \frac{y}{\theta}  \Big)^{\theta}\Big)^{n-1} \\
+&= n \Big( \frac{y}{\theta} \Big)^{\theta - 1} \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} \\
+&= n \Big( \frac{y}{\theta} \Big)^{n \theta - 1} \text{✓} \text{ for } 0 \leq y \leq \theta \text{✓}
+\end{aligned}
+$$
+
+Thus the power function:
+
+$$
+\begin{aligned}
+\pi(\theta) &= 1-P(Y \leq 2.2 | \theta) \\
+&= 1-\int^{ 2.2 }_0 n \Big( \frac{y}{\theta} \Big)^{n \theta - \theta} dy \text{ for } 0 \leq y \leq \theta  \\
+&= 1-\Big[n \Big(\frac{1}{\theta} \Big)^{n \theta - \theta} \Big( \frac{y^{n \theta}}{n \theta} \Big)\Big]^ { 2.2 }_0 \\
+    &= 1-\Big( \frac{ 2.2 }{\theta} \Big)^{n \theta} \text{✓} \text{ for } \theta \geq 2.2 \text{✓}
+\end{aligned}
+$$
+
+If $\theta<2.2$ then $\pi(\theta)=P(Y > 2.2 | \theta) = 0\text{✓}$
+
+#### **Question 4**
+
+#### a) Minimizing $a\alpha + b\beta$ 
+
+According to Theorem 1.1, the test that minimizes the **linear combination** 
+$a \alpha + b \beta = 3 \alpha + 2 \beta$ **rejects the
+null Hypothesis** $H_0: \theta = $ if
+
+$$
+\frac{ L(\theta_0 | x)}{L (\theta_1 | x)} < \frac{b}{a} = \frac{ 2 }{ 3 }
+$$
+
+But
+
+$$
+\frac{L( | x)}{L(0.6 | x)} = \frac{ 1 }{ 1.2 x + 0.4 }
+$$
+
+Therefore we reject $H_0$ if 
+
+$$
+\begin{aligned}
+& \frac{1}{ 1.2 x + 0.4 } < \frac{ 2 }{ 3 } \text{✓}\\
+& x > 0.917 \text{✓}
+\end{aligned}
+$$
+
+Now we calculate $3 \alpha + 2 \beta$
+
+#### **Type 1 Error: ** $\alpha$
+
+$$
+\begin{aligned}
+\alpha &= P(\text{Reject} H_0 | H_0 \text{ true}) \\
+&= P(x > \frac{ 2 }{ 3 } | \theta = ) \text{✓} \\
+&= P(x > 0.917 | \theta = 0) \\
+&= \int^1_{ 0.917 } f(x|\theta=0)dx \\
+&= \int^1_{ 0.917 } 1 dx \\
+&= 1 - 0.917 \\
+&= 0.083 \text{✓}
+\end{aligned}
+$$
+
+#### **Type 2 Error: ** $\beta$
+
+$$
+\begin{aligned}
+\beta &= P(\text{Do not reject } H_0 | H_1 \text{ true}) \\
+&= P(x \leq 0.917 | \theta = 2) \text{✓}\\
+&= \int^{ 0.917 }_0 (1.2 x + 0.4) dx \\
+&= 0.871 \text{✓}
+\end{aligned}
+$$
+
+Therefore $3 \alpha + 2 \beta = 3(0.083)+2(0.871) = 1.992 \text{✓}$
+
+#### b) Neyman–Pearson Most Powerful Test (MPT)
+
+$$
+\begin{aligned}
+\frac{L(\theta_0 | x)}{L(\theta_1 | x)} &< k \text{✓}\\
+\frac{1}{ 1.2 x + 0.4 } &< k \\
+\frac{1}{k} &< 1.2 x + 0.4 \\ 
+x > \frac{0.166666666666667 \left(5.0 - 2.0 k\right)}{k} &= c \text{✓}
+\end{aligned}
+$$
+
+
+Now we must find c such that $\alpha = 0.2$:
+
+$$
+\begin{aligned}
+0.2 &= P(\text{Reject} H_0 | H_0 true) \\
+&= P(x > c | \theta =0) \text{✓}\\
+&= \int^1_c f(x|\theta = 0) dx \\
+&- \int^1_c 1 dx \\
+&= 1 - c \text{✓}
+&= 0.8 \text{✓}
+\end{aligned}
+$$
+
+Finally we calculate $\beta$ for this test (with $c = 0.8$)
+
+$$
+\begin{aligned}
+\beta &= P(\text{Do not reject} H_0 | H_1 \text{ true}) \\
+&= P(x \leq 0.8 | \theta = 0.6) \text{✓}\\
+&= \int_0^{ 0.8 } f(x|\theta = 0.6) dx \\
+&= \int_0^{ 0.8 } 1.2 x + 0.4 dx \\
+&= 0.704 \text{✓}
+\end{aligned}
+$$
+
+Thus the power of the test is $1 - \beta$ = 0.296 $\text{✓}$

@@ -16,7 +16,7 @@ $P[Y \le {{ y0 }} \mid n\lambda_1] = {{ alpha_over_2  or u}}$
 
 From the available table we see that the closest we can get to the required probability is when  $n\lambda_1 = {{ n_lambda_lower or u}}$ , i.e.  
 
-$P[Y \le {{ y0 }} \mid n\lambda_1 = {{ n_lambda_lower or u}}] = {{ p_lower or u}}$
+$P[Y \le {{ y0 }} \mid n\lambda_1 = {{ n_lambda_upper or u}}] = {{ p_lower or u}}$
 
 Similarly, we want $\lambda_2$ so that  
 
@@ -28,7 +28,7 @@ $P[Y \le {{ y0 - 1 }} \mid n\lambda_2] = {{ one_minus_alpha_over_2 or u}}$
 
 and from the tables follows  
 
-$P[Y \le {{ y0 - 1 }} \mid n\lambda_2 = {{ n_lambda_upper or u}}] = {{ p_upper or u}}$
+$P[Y \le {{ y0 - 1 }} \mid n\lambda_2 = {{ n_lambda_lower or u}}] = {{ p_upper or u}}$
 
 So our confidence interval is not {{ confidence_level }}, but {{ achieved_conf }}, and  
 

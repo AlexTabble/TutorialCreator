@@ -11,8 +11,8 @@ wheels/
 .venv
 
 #Private files
-tutorials
-generated_tutorials/*
+# tutorials
+# generated_tutorials/*
 # templates/memo_templates/*
 # templates/question_templates/*
 src/tutorialcreator/tutorials

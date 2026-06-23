@@ -23,6 +23,13 @@ def _load_registry() -> dict:
 
 
 def select_tutorial(subject: str, tutorial_id: str) -> tuple[Tutorial, TutorialConfig]:
+    """
+    Select a Tutorial and its Configuration object 
+
+    args:
+        subject: Module code identifier
+        tutorial_id: Typically the tutorial name as identifier
+    """
     registry = _load_registry()
 
     if subject not in registry:
@@ -69,12 +76,31 @@ def select_tutorial(subject: str, tutorial_id: str) -> tuple[Tutorial, TutorialC
 
 
 def list_tutorials(module="STSM3714") -> list[str]:
+    """
+    Return all tutorial_id identifiers for a given module id
+
+    args:
+        module: Module Code identifier
+
+    returns:
+        list of tutorial ids associated with Module Code
+    """
     registry = _load_registry()
 
     return [item["id"] for item in registry[module]]
 
 
 def open_in_browser(output_dir: Path, tutorial_name: str) -> None:
+    """
+    Opens the HTML tutorial and memo in the default browser set in PATH
+
+    args:
+        output_dir: output path (typically generated tutorials)
+        tutorial_name: filepath name of the HTML files at the output directory
+
+    returns:
+        None
+    """
     tut_path = output_dir / f"{tutorial_name}.html"
     memo_path = output_dir / f"{tutorial_name}_memo.html"
 
@@ -94,6 +120,20 @@ def open_in_browser(output_dir: Path, tutorial_name: str) -> None:
 
 
 def build(tutorial: Tutorial, cfg: TutorialConfig, fmt: OutputFormat) -> None:
+    """
+    Orchestrate the build process of a selected tutorial with a given config and
+    output format.
+
+    1. Injects templates for all question and answers filled with randomised values
+    2. Renders .qmd files to specified output format
+    3. Opens file in browser if the output format is HTML
+
+    args:
+        tutorial: Tutorial object
+        cfg: TutorialConfig object
+        fmt: OutputFormat enum
+
+    """
     injector = TemplateInjector(tutorial, cfg)
 
     injector.clear()

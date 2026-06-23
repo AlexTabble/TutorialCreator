@@ -1,0 +1,68 @@
+site_name: Tutorial Creator
+
+nav:
+  - Home: index.md
+
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Usage: getting-started/using-the-program.md
+      - Configuration: getting-started/configuration.md
+
+  - Architecture:
+      - Overview: architecture/overview.md
+      - Object Relationships: architecture/object-relationships.md
+      - Project Layout: architecture/project-layout.md
+
+  - Creating Tutorials:
+      - Overview: creating-tutorials/overview.md
+      - Adding Config Paths: creating-tutorials/add-cfg-paths.md
+      - Template Creation: creating-tutorials/create-templates.md
+      - Program File: creating-tutorials/create-tutorial-logic.md
+  - API:
+      - Core:
+          - Tutorial: api/core/tutorial.md
+          - Question: api/core/question.md
+          - Loader: api/core/loader.md
+          - Seed: api/core/seed.md
+
+      - Config:
+          - Tutorial Config API: api/config/tutorialconfig-api.md
+
+      - Renderer:
+          - Injector: api/renderer/injector.md
+          - Output Format: api/renderer/outputformat.md
+          - Quarto: api/renderer/quarto.md
+
+
+
+theme:
+  name: material
+
+  palette:
+  - scheme: default
+    toggle:
+      icon: material/brightness-7
+      name: Switch to dark mode
+
+  - scheme: slate
+    toggle:
+      icon: material/brightness-4
+      name: Switch to light mode
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_javascript:
+  - https://unpkg.com/mermaid@10/dist/mermaid.min.js
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: numpy
