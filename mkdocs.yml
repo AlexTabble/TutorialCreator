@@ -18,6 +18,20 @@ nav:
       - Adding Config Paths: creating-tutorials/add-cfg-paths.md
       - Template Creation: creating-tutorials/create-templates.md
       - Program File: creating-tutorials/create-tutorial-logic.md
+  - API:
+      - Core:
+          - Tutorial: api/core/tutorial.md
+          - Question: api/core/question.md
+          - Loader: api/core/loader.md
+          - Seed: api/core/seed.md
+
+      - Config:
+          - Tutorial Config API: api/config/tutorialconfig-api.md
+
+      - Renderer:
+          - Injector: api/renderer/injector.md
+          - Output Format: api/renderer/outputformat.md
+          - Quarto: api/renderer/quarto.md
 
 
 
@@ -44,3 +58,11 @@ markdown_extensions:
 
 extra_javascript:
   - https://unpkg.com/mermaid@10/dist/mermaid.min.js
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: numpy
